@@ -302,6 +302,12 @@
    "tex": "thmlib/gband.tex",
    "check": "kernel",
    "lean_text": "in \\nolinkurl{Q2/Band.lean}: \\nolinkurl{NoisyTournament.Q2.card_Ext_band}, \\nolinkurl{NoisyTournament.Q2.fR_band}, \\nolinkurl{NoisyTournament.Q2.loss_band_ge}, \\nolinkurl{NoisyTournament.Q2.loss_band_unbounded}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "gpendantcor",
+   "tex": "thmlib/gpendantcor.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{NoisyTournament.Q2.delta_le_log_of_loss_le} in \\nolinkurl{Q2/PendantCount.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,

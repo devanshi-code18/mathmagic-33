@@ -6,7 +6,7 @@ V = json.load(open('verified.json'))
 vals = json.load(open('values.json'))
 T = {(v['obj'], v['K'], v['N']): F(v['num'], v['den']) for v in vals}
 FR = {(v['obj'], v['K'], v['N']) for v in vals if v['friedman']}
-CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gband',
+CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gpendantcor', 'gband',
          'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3prop6', 'w3break', 'relaxed', 'k3liar',
          'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarUpper', 'liarOne', 'liarW3', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3err', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
 thms = sorted(V['theorems'], key=lambda t: CANON.index(t['id']) if t['id'] in CANON else 99)
@@ -24,7 +24,7 @@ def norm_block(txt, tid):
     txt = re.sub(r'\\begin\{(proposition)\}', r'\\begin{theorem}', txt)
     txt = re.sub(r'\\end\{(proposition)\}', r'\\end{theorem}', txt)
     if r'\label{thm:%s}' % tid not in txt:
-        e = max(txt.rfind(r'\end{theorem}'), txt.rfind(r'\end{lemma}'))
+        e = max(txt.rfind(r'\end{theorem}'), txt.rfind(r'\end{lemma}'), txt.rfind(r'\end{corollary}'))
         k = txt.rindex(r'\label{', 0, e)
         k2 = txt.index('}', k) + 1
         txt = txt[:k2] + r'\label{thm:%s}' % tid + txt[k2:]
@@ -39,7 +39,7 @@ for t in thms:
     else:
         lean = r"\par\noindent{\small\sloppy\textsf{Lean:} %s in %s; axioms: %s; %s.%s}\par" % (
             tt(t['lean']), tt(t['file']), tt(t['axioms']), CHECK[t['check']], (' ' + t['note']) if t.get('note') else '')
-    e = max(block.rfind(r'\end{theorem}'), block.rfind(r'\end{lemma}'))
+    e = max(block.rfind(r'\end{theorem}'), block.rfind(r'\end{lemma}'), block.rfind(r'\end{corollary}'))
     if t.get('lean_after_first'):
         e = block.find(r'\end{theorem}')
     k = block.index('}', e) + 1

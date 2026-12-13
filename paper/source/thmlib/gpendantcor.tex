@@ -1,0 +1,6 @@
+\begin{corollary}[bounded insertion loss gives a logarithmic gap]\label{thm:gpendantcor}
+If there is a constant $C$ with $\lambda(Y_k)\le C$ and $\lambda(Y_k+A_1)\le C$ for every $k$, then $\log_2K!-g(K)\le C\,\lfloor\log_2K\rfloor$ for every $K\ge1$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:gpendant} with $m=0$ and $m=1$, $\delta(2k)\le\delta(k)+C$ and $\delta(2k+1)\le\delta(k)+C$, and $\delta(1)=0$. Induction on $\lfloor\log_2K\rfloor$ gives $\delta(K)\le C\lfloor\log_2K\rfloor$.
+\end{proof}

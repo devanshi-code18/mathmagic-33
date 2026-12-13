@@ -185,6 +185,16 @@ Counting: each of the $k$ decided pairs halves the number of linear extensions, 
 \end{proof}
 
 
+\begin{corollary}[bounded insertion loss gives a logarithmic gap]\label{thm:gpendantcor}
+If there is a constant $C$ with $\lambda(Y_k)\le C$ and $\lambda(Y_k+A_1)\le C$ for every $k$, then $\log_2K!-g(K)\le C\,\lfloor\log_2K\rfloor$ for every $K\ge1$.
+\end{corollary}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.Q2.delta_le_log_of_loss_le} in \nolinkurl{Q2/PendantCount.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+By Theorem~\ref{thm:gpendant} with $m=0$ and $m=1$, $\delta(2k)\le\delta(k)+C$ and $\delta(2k+1)\le\delta(k)+C$, and $\delta(1)=0$. Induction on $\lfloor\log_2K\rfloor$ gives $\delta(K)\le C\lfloor\log_2K\rfloor$.
+\end{proof}
+
+
 \begin{theorem}[a nearly sorted family with unbounded loss]\label{thm:gband}
 For $n\ge0$ let $B_n$ be the partial order on players $0,\dots,n-1$ in which $i$ is below $j$ whenever $i+2\le j$, so that only neighbours $i,i+1$ are uncompared. Then $e(B_n)=F_{n+1}$, the $(n+1)$-st Fibonacci number, and $f(B_n)=\lfloor n/2\rfloor$. Hence $\lambda(B_n)=\log_2F_{n+1}-\lfloor n/2\rfloor$, which satisfies $\lambda(B_{n+1})\ge n(\log_23-1)-\frac{n+1}2$ and is unbounded.
 \end{theorem}
