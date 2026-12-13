@@ -43,8 +43,8 @@ name = "MM33LB"
 roots = []
 globs = ["MM33LB.Basic", "MM33LB.Bound", "MM33LB.GCert.Lists", "MM33LB.GCert.Poset", "MM33LB.GCert.Count"]
 
-# Q4 (phase 3): volume-bound obstruction (Theorem C), high-p order of contact (Theorem A)
+# Q4 (phase 3): volume-bound obstruction (Theorem C), high-p order of contact (Theorem A), near-1/2 first order (Theorem B)
 [[lean_lib]]
 name = "MM33Q4"
 roots = []
-globs = ["NoisyTournaments.VolumeBound", "MM33LC.VBObstruction", "MM33LC.VBObstructionCells", "MM33LC.HighP"]
+globs = ["NoisyTournaments.VolumeBound", "MM33LC.VBObstruction", "MM33LC.VBObstructionCells", "MM33LC.HighP", "MM33LC.NearHalf"]
