@@ -110,7 +110,17 @@ hard-first priority by D(λ_c). This is a single policy for every K. Its certifi
 (scripts/q1/maskgraph3.cpp: initial Ford–Johnson leaves, exit drift j - d, board-tree zero
 phases) has maximum label S(K) for K = 5, 6, 7, 8 (K = 8: 1,124,917 masks, 26,127,325 edges,
 107 shapes), i.e. it reproves N_K(e) <= K e + S(K) for K <= 8 with fewer masks than the shipped
-optimal-first certificates (1,937,327 at K = 8). K = 9 is running (layer 23 of 36 at the time of writing, max label 19 so far). The local invariant
+optimal-first certificates (1,937,327 at K = 8). K = 9: maximum label 19 = S(9) (peak 114,595,320 live masks, 4,371,585,092 edges, 234 board
+shapes, 37 CPU-min, scripts/q1/maskgraph3.cpp). So N_9(e) = 9e + 19 for every e is CHECKED by one
+computation (Lean has the lower bound and S(9) = 19); a second independent implementation is pending. The local invariant
 B <= S - F(P) of section 2 fails on 1/9158 (K=6), 2/391641 (K=7), 16/26127325 (K=8) transitions of this
 policy (scripts/q1/maskgraph4.cpp): typically the cheap swap of the bottom pair moves a heavily
 compared element down, so other boards grow (F: 0 -> 1) while B stays far below S.
+
+## 8. S(12) = 30 in Lean (section of milestone 4)
+
+Refuting depth 29 for 12 players is small because 12!/2^29 = 0.89: almost every comparison must
+split the extension set evenly. Searching with the larger child first and isomorphism reduction
+(colour refinement + backtracking) gives 4,106 posets and 7,977 witnesses; the Lean check
+(`MM33LC/SortTwelve.lean`) takes about 10 minutes. The same search for 13 players and depth 33
+(13!/2^33 = 0.72) is much larger (over 36,000 posets and still running at the time of writing).

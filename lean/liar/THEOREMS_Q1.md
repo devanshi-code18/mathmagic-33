@@ -49,3 +49,24 @@
 - **Cost:** 110 evaluations of about 350–420 s each (13.8M single-lie runs per chunk), about 12
   CPU-hours, 37 min wall in batches of 22 on an x86-64 worker. Table: 235 board shapes
   (`MM33LC/liarone/zl11.txt`), Ford–Johnson robust on all 39,916,800 leaves (`scripts/q1/shapes2.cpp`).
+
+## sortTwelve: S(12) = 30 lower bound (Wells 1965)
+- **Lean:** `MM33LC.SortLower.sortingNumber_twelve_ge` (`MM33LC/SortTwelve.lean`).
+- **Statement (as formalized):** `30 ≤ NoisyTournament.sortingNumber 12`
+  (no comparison tree of depth 29 sorts 12 players; the matching upper bound comes with the K = 12
+  one-lie theorem, or from Ford–Johnson).
+- **Backend:** one compiled evaluation (`check12`, 640 s on a loaded x86-64 worker) of the
+  certificate checker `checkS` (`MM33LCEval/SortCheck.lean`); soundness `lt_S_of_check` is kernel-only.
+- **Audit:** `axioms_sort12.txt` ([propext, Classical.choice, Quot.sound] plus
+  `check12._native.native_decide.ax_1_1`; `lt_S_of_check` kernel-only).
+- **Certificate:** `MM33LC/sortcert/S12.txt`, 4,106 posets (up to isomorphism) with depth labels and
+  7,977 child witnesses (pair, side, entry index, relabelling permutation); children with more than
+  2^(r-1) linear extensions need no witness. Generator `scripts/q1/scert.cpp` (untrusted, 1 min).
+- **Soundness (`MM33LC/SortLower.lean`):** `not_sorts`, by induction on tree height: a leaf cannot
+  sort ≥ 2 extensions; a query on a related pair passes the whole extension set to one subtree; an
+  unrelated pair splits it into the two Warshall-closed children (`closureAdd_spec`); a child with
+  more than 2^h extensions defeats a subtree of height h (`card_le_of_sorts`, leaf count); a
+  relabelled child transports through `relabelTree` (`sorts_relabel`, LB's `extA_child_eq`).
+  Linear-extension counts via LB's `count_eq_card`. LB's modules `MM33LB/Basic`, `Bound`,
+  `GCert/Lists`, `GCert/Poset`, `GCert/Count` and `LBCore/Checker` are copied byte-identical from
+  lean/bounds (lakefile libs `LBCore`, `MM33LB`), so the liar project stays self-contained.

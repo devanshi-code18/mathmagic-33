@@ -1,0 +1,6 @@
+'MM33LC.SortLower.sortingNumber_twelve_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.SortLower.check12._native.native_decide.ax_1_1✝]
+'MM33LC.SortLower.lt_S_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+MM33LC.SortLower.sortingNumber_twelve_ge : 30 ≤ NoisyTournament.sortingNumber 12
