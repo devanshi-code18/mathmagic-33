@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """Generate NoisyTournaments/Friedman.lean: Friedman's published tables, all 118 entries exactly optimal."""
+import argparse
 import re
 from fractions import Fraction
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+project = Path(__file__).resolve().parent.parent
+repository = project.parent.parent
+parser.add_argument('--ranking-results', type=Path, default=repository / 'computation/ranking_dp/results/friedman_compare.txt')
+parser.add_argument('--winner-values', type=Path, default=repository / 'computation/winner_dp/data/friedman_W.txt')
+parser.add_argument('--out', type=Path, default=project / 'NoisyTournaments/Friedman.lean')
+args = parser.parse_args()
 fr = {}
-for line in open('/tmp/src_m1_final/results/friedman_compare.txt'):
+for line in args.ranking_results.read_text().splitlines():
     m = re.match(r'K=(\d+) N=(\d+)\s+opt=\S+\s+friedman=(\S+)', line)
     if m: fr[('R', int(m[1]), int(m[2]))] = Fraction(m[3])
-for line in open('/tmp/src_mm33_M3_m6/data/friedman_W.txt'):
+for line in args.winner_values.read_text().splitlines():
     if line.startswith('#') or not line.strip(): continue
     k, n, v = line.split(); fr[('W', int(k), int(n))] = Fraction(v)
 R = sorted(k for k in fr if k[0] == 'R'); W = sorted(k for k in fr if k[0] == 'W')
@@ -34,5 +44,5 @@ theorem friedman{tag}_exact : ∀ e ∈ friedman{tag}, {opt} (2 / 3 : ℚ) e.1 e
 """)
 L.append("theorem friedman_count : friedmanR.length + friedmanW.length = 118 := by decide\n")
 L.append("end NoisyTournament.Tables\n")
-open('/var/twsvcscm/mm33/LA/NoisyTournaments/Friedman.lean', 'w').write("\n".join(L))
+args.out.write_text("\n".join(L))
 print("ok")

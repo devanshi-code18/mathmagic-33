@@ -181,3 +181,5 @@
  Quot.sound,
  NoisyTournament.P1.Results.lexDP_K4_N26_910_23._native.native_decide.ax_1_1,
  NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]
+'NoisyTournament.P1.optimalAtR_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.margin_def' depends on axioms: [propext, Classical.choice, Quot.sound]

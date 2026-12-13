@@ -55,4 +55,10 @@ Lean 4 v4.36.0 with Mathlib (commit fc4f59e). Kernel-checked proofs use only Lea
 | `computation/` | exact solvers, an independent verifier, bounds beyond exact search, the g(K) search |
 | `notes/` | theory notes and referee reports (not part of the paper) |
 
-To build a Lean project: `cd lean/<project> && lake exe cache get && lake build`. Each project's `THEOREMS.md` lists every theorem with its file and axioms, and `reproduce.sh` rebuilds it from scratch.
+From the repository root, run `bash lean/<project>/reproduce.sh` with the pinned Lean toolchain available (for example, via [elan](https://github.com/leanprover/elan)). Each `THEOREMS.md` identifies the corresponding Lean declarations and axiom audit.
+
+For a build without the audit, enter `lean/<project>` and run `lake exe cache get && lake build`. There are three exceptions:
+
+- **`liar`:** Run `bash prepare.sh` before `lake build`. It uses `zstd` to unpack and verify the bundled eight-player certificate. The full check takes about 13 minutes on the verification worker.
+- **`bounds`:** Use `bash reproduce.sh` for the full build. It needs a C++17 compiler, Python 3, and at least 16 GB of free disk. It generates the untracked certificates and checks the large modules in batches; lower `JOBS` if memory is limited. Use `bash prepare.sh` if you only want to generate the certificates before a manual build, or `bash reproduce.sh --core-only` for the poset proofs, the bundled 11-player regression, and their axiom snapshot without generating the large inputs.
+- **`tables`:** Plain `lake build` builds the core library only. Use `bash reproduce.sh` for all table modules, strategies, and both axiom reports. The largest checks are documented at about 16 GB peak resident memory; run them sequentially as the script does.

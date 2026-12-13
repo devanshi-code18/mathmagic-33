@@ -68,3 +68,5 @@
  g9_pos_check._native.native_decide.ax_1_1]
 'NoisyTournament.LB.GCert.negChunksMod_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.LB.GCert.countA_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.g2_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.gNR_lt_of_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Math Magic 33: verified ranking and winner error exponents
 
-Lean v4.36.0; Mathlib v4.36.0, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The Lake manifest pins transitive dependencies. Run `./reproduce.sh` from the repository root (optionally use `lake exe cache get` first). `AXIOMS.txt` records Lean's axiom dependencies for every exported theorem and lemma; no new axioms or compiled evaluation are used.
+Lean v4.36.0; Mathlib v4.36.0, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The Lake manifest pins transitive dependencies. Run `./reproduce.sh` from this Lean project (or `bash lean/exponents/reproduce.sh` from the repository root). `AXIOMS.txt` records Lean's axiom dependencies for every exported theorem and lemma; no new axioms or compiled evaluation are used.
 
 - `LE.error_eq_one_sub_success` (`LE/Finite.lean`): finite path error is one minus uniform-prior success.
 - `LE.Tree.exp_score_moment` (`LE/Finite.lean`), `LE.tournament_tilt_moment` (`LE/Tilt.lean`): exact finite exponential moment for a fixed schedule under an adaptive comparison tree. The schedule may depend on the query and time, but is fixed before taking the expectation.

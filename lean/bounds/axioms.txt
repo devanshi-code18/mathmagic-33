@@ -5,6 +5,7 @@
 'NoisyTournament.P3.two_pow_fE_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P3.fE_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P3.fR_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.succ_le_fR_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P3.fR_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P3.canReach_osum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P3.fR_osum' depends on axioms: [propext, Classical.choice, Quot.sound]

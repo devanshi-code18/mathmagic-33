@@ -2,8 +2,8 @@
 
 Pin: Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Model: the shared
 `NoisyTournaments/Defs.lean` (LA, artifact 1193356093368443), copied verbatim. All values over any
-linearly ordered field `F` (`ℚ`, `ℝ`). No `sorry`, no new axioms, no `native_decide`: every
-theorem below depends only on `[propext, Classical.choice, Quot.sound]` (`lake env lean Audit.lean`).
+linearly ordered field `F` (`ℚ`, `ℝ`). No `sorry`, no new axioms, no `native_decide`. All audited
+declarations use only `[propext, Classical.choice, Quot.sound]` or a subset (`lake env lean Audit.lean`, snapshot `axioms.txt`).
 All finite case checks are kernel `decide` or `omega`.
 
 Players `A = 0, B = 1, C = 2`. For an order `σ` and a state (net wins `d`), `S_σ` = (games

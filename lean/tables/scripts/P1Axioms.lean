@@ -81,3 +81,5 @@ import NoisyTournaments.P1.PDepK4Ext
 #print axioms NoisyTournament.P1.Results.K4_N24_no_common_optimal
 #print axioms NoisyTournament.P1.Results.K4_N25_no_common_optimal
 #print axioms NoisyTournament.P1.Results.K4_N26_no_common_optimal
+#print axioms NoisyTournament.P1.optimalAtR_iff
+#print axioms NoisyTournament.P1.margin_def

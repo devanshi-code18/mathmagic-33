@@ -22,6 +22,9 @@
 'NoisyTournament.Impl.phiRFast_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.success_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.exists_depth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Impl.leafR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Impl.leafW_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Impl.hStratValA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.Tables.friedmanR_exact' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,

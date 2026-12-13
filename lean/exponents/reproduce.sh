@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+lake exe cache get
 lake build
 axlog=$(mktemp)
 trap 'rm -f "$axlog"' EXIT

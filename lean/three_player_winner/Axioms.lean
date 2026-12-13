@@ -25,6 +25,7 @@ open MM33P2
 #print axioms MM33P2.liarPickable_three_iff
 #print axioms MM33P2.liarPickNumber_three
 #print axioms MM33P2.card_upsets_eq
+#print axioms MM33P2.acoef_le
 #print axioms MM33P2.successW_eq_acoef
 #print axioms MM33P2.liarPicks_iff_acoef
 #print axioms MM33P2.w3_prop6

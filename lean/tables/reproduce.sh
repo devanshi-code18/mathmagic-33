@@ -21,5 +21,8 @@ for m in NoisyTournaments.P1.GenP NoisyTournaments.P1.Lex NoisyTournaments.P1.Le
          NoisyTournaments.P1.PDepK4Ext; do
   echo "== $m"; lake build "$m"
 done
-lake env lean scripts/P1Axioms.lean > axioms.txt
-cat axioms.txt
+axlog=$(mktemp)
+trap 'rm -f -- "$axlog"' EXIT
+lake env lean scripts/P1Axioms.lean | tee "$axlog"
+diff -u axioms.txt "$axlog"
+bash reproduce_LA.sh

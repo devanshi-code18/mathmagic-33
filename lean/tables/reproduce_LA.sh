@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# Reproduce agent LA's results. Needs elan with Lean v4.36.0 and network (or a Mathlib cache) for `lake exe cache get`.
+# Reproduce the foundational theorems, tables and explicit strategies.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd -- "$(dirname -- "$0")"
 lake exe cache get
-# Library: model, Bellman/DP theorems, VB, checker, last-game lemma, fast evaluators (kernel proofs)
 lake build
-# Tables (native_decide = compiled evaluation): every module under NoisyTournaments/Tables
-for f in NoisyTournaments/Tables/*.lean; do
-  m=$(echo "${f%.lean}" | tr / .)
-  echo "== $m"; lake build "$m"
-done
-# Axioms of every exported theorem
-lake env lean --load-dynlib=.lake/build/lib/libNoisyTournaments_NoisyKernel.so scripts/Axioms.lean
+lake build NoisyKernel:shared
+# The audit's imports are the complete list (including the extended tables and
+# explicit strategies). Build them one by one to bound peak memory.
+while read -r module; do
+  printf '== %s\n' "$module"
+  lake build "$module"
+done < <(awk '$1 == "import" { print $2 }' scripts/Axioms.lean)
+axlog=$(mktemp)
+trap 'rm -f -- "$axlog"' EXIT
+lake env lean --load-dynlib=.lake/build/lib/libNoisyTournaments_NoisyKernel.so scripts/Axioms.lean | tee "$axlog"
+diff -u axioms_LA.txt "$axlog"

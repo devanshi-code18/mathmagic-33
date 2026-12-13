@@ -4,6 +4,7 @@ open NoisyTournament LB GCert P3
 
 -- P3(b): poset theory (kernel)
 #print axioms fE_univ
+#print axioms fR_antichain
 #print axioms succ_le_fE_iff
 #print axioms fE_eq_zero_of_card_le_one
 #print axioms two_pow_fE_le

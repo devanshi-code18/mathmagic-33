@@ -1,31 +1,44 @@
 #!/usr/bin/env bash
-# Copy verified extension modules (sources + build artifacts) from runner copies into LA; rebuild ext_ranges.txt.
-set -u
-LA=/var/twsvcscm/mm33/LA
-mkdir -p $LA/NoisyTournaments/Tables/Ext $LA/.lake/build/lib/lean/NoisyTournaments/Tables/Ext $LA/.lake/build/ir/NoisyTournaments/Tables/Ext
-: > /tmp/ext_ok_all.txt
-for R in /var/twsvcscm/mm33/LA_run1 /var/twsvcscm/mm33/LA_run2; do
-  [ -f $R/logs/ext_summary.txt ] || continue
-  for n in $(awk '$2=="OK"{print $1}' $R/logs/ext_summary.txt); do
-    cp $R/NoisyTournaments/Tables/Ext/$n.lean $LA/NoisyTournaments/Tables/Ext/
-    cp $R/.lake/build/lib/lean/NoisyTournaments/Tables/Ext/$n.* $LA/.lake/build/lib/lean/NoisyTournaments/Tables/Ext/ 2>/dev/null
-    cp $R/.lake/build/ir/NoisyTournaments/Tables/Ext/$n.* $LA/.lake/build/ir/NoisyTournaments/Tables/Ext/ 2>/dev/null
-    grep "^$n OK" $R/logs/ext_summary.txt >> /tmp/ext_ok_all.txt
-  done
-done
-python3 - <<'PY'
+# Copy extension sources from any number of verified runner checkouts. Rebuild
+# locally rather than copying Lake build outputs/configuration across checkouts.
+set -euo pipefail
+if [[ $# == 0 ]]; then
+  printf 'usage: %s <runner directory> [<runner directory> ...]\n' "$0" >&2
+  exit 2
+fi
+project=$(cd -- "$(dirname -- "$0")/.." && pwd)
+python3 - "$project" "$@" <<'PY'
+from pathlib import Path
 import re
-seen={}
-for l in open('/tmp/ext_ok_all.txt'):
-    p=l.split(); seen[p[0]]=p
-rows=[]
-for n,p in seen.items():
-    m=re.match(r'([RW])(\d+)_(\d+)_(\d+)',n)
-    rows.append((m[1],int(m[2]),int(m[3]),int(m[4]),n,p[2]))
-rows.sort()
-out=["# Extension tables verified in Lean (native_decide): objective, K, N range (p = 2/3; exact optimum over all adaptive strategies of horizon exactly N)"]
-for o,K,lo,hi,n,t in rows:
-    out.append(f"{o} K={K} N={lo}..{hi}  check: NoisyTournament.Tables.Ext.hDP_{n}  entries: NoisyTournament.Tables.Ext.opt{o}_{K}_N  file: NoisyTournaments/Tables/Ext/{n}.lean  ({t})")
-open('/var/twsvcscm/mm33/LA/ext_ranges.txt','w').write("\n".join(out)+"\n")
-print("\n".join(out))
+import shutil
+import sys
+
+project = Path(sys.argv[1])
+seen = {}
+ledger = project / 'ext_ranges.txt'
+if ledger.exists():
+    for line in ledger.read_text().splitlines():
+        match = re.fullmatch(r'([RW]) K=(\d+) N=(\d+)\.\.(\d+).* \(([^()]*)\)', line)
+        if match:
+            o, k, lo, hi, elapsed = match.groups()
+            name = f'{o}{k}_{lo}_{hi}'
+            seen[name] = o, int(k), int(lo), int(hi), name, elapsed
+for runner in map(Path, sys.argv[2:]):
+    for line in (runner / 'logs/ext_summary.txt').read_text().splitlines():
+        fields = line.split()
+        if len(fields) < 3 or fields[1] != 'OK':
+            continue
+        name, _, elapsed = fields[:3]
+        m = re.fullmatch(r'([RW])(\d+)_(\d+)_(\d+)', name)
+        if m is None:
+            raise ValueError(f'invalid extension module in {runner}: {name}')
+        path = Path('NoisyTournaments/Tables/Ext') / f'{name}.lean'
+        shutil.copyfile(runner / path, project / path)
+        objective, k, lo, hi = m.groups()
+        seen[name] = objective, int(k), int(lo), int(hi), name, elapsed
+
+out = ['# Extension tables verified in Lean (native_decide): objective, K, N range (p = 2/3; exact optimum over all adaptive strategies of horizon exactly N)']
+for o, k, lo, hi, name, elapsed in sorted(seen.values()):
+    out.append(f'{o} K={k} N={lo}..{hi}  check: NoisyTournament.Tables.Ext.hDP_{name}  entries: NoisyTournament.Tables.Ext.opt{o}_{k}_N  file: NoisyTournaments/Tables/Ext/{name}.lean  ({elapsed})')
+(project / 'ext_ranges.txt').write_text('\n'.join(out) + '\n')
 PY

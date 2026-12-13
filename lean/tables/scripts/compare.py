@@ -4,11 +4,14 @@ P = v / (K! 3^N). Usage: compare.py vals.txt  (lines: R|W K N v)"""
 import sys, re
 from fractions import Fraction
 from math import factorial
+from pathlib import Path
+
+repository = Path(__file__).resolve().parents[3]
 fr = {}
-for line in open('/tmp/src_m1_final/results/friedman_compare.txt'):
+for line in (repository / 'computation/ranking_dp/results/friedman_compare.txt').read_text().splitlines():
     m = re.match(r'K=(\d+) N=(\d+)\s+opt=\S+\s+friedman=(\S+)', line)
     if m: fr[('R', int(m[1]), int(m[2]))] = Fraction(m[3])
-for line in open('/tmp/src_mm33_M3_m6/data/friedman_W.txt'):
+for line in (repository / 'computation/winner_dp/data/friedman_W.txt').read_text().splitlines():
     if line.startswith('#') or not line.strip(): continue
     k, n, v = line.split(); fr[('W', int(k), int(n))] = Fraction(v)
 seen = set()

@@ -91,6 +91,9 @@ import NoisyTournaments.Strategies.W7
 #print axioms NoisyTournament.Impl.phiRFast_spec
 #print axioms NoisyTournament.success_pad
 #print axioms NoisyTournament.exists_depth_eq
+#print axioms NoisyTournament.Impl.leafR_eq
+#print axioms NoisyTournament.Impl.leafW_eq
+#print axioms NoisyTournament.Impl.hStratValA_eq
 #print axioms NoisyTournament.Tables.friedmanR_exact
 #print axioms NoisyTournament.Tables.friedmanW_exact
 #print axioms NoisyTournament.Tables.hDP_R2_0_7

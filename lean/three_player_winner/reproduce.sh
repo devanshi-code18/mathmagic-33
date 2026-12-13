@@ -5,4 +5,7 @@ cd "$(dirname "$0")"
 command -v lake >/dev/null || { curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y --default-toolchain none; export PATH=$HOME/.elan/bin:$PATH; }
 lake exe cache get
 lake build MM33P2
-lake env lean Axioms.lean   # prints the axioms of every P2 theorem (expected: axioms.txt)
+axlog=$(mktemp)
+trap 'rm -f -- "$axlog"' EXIT
+lake env lean Axioms.lean | tee "$axlog"
+diff -u axioms.txt "$axlog"

@@ -3,8 +3,10 @@
 Model: LA's shared `NoisyTournaments/Defs.lean` (namespace `NoisyTournament`, artifact 1193356093368443) and
 LB's `canReach` / `gNR` (`MM33LB/Bound.lean`; `gNR_eq_notes`: `gNR K` is the notes' g(K)). This repo extends
 LB's final bundle (1873635406977882; LB's own theorems: `THEOREMS_LB.md`, `AXIOMS_LB.txt`, `reproduce_LB.sh`).
-Toolchain: Lean v4.36.0, Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842). No `sorry`, no new
-axioms. Axiom lines: `lake env lean MM33P3/Axioms.lean` (`axioms.txt`). "kernel" = axioms
+Toolchain: Lean v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+`bash reproduce.sh` prepares missing inputs and builds in bounded batches (default `JOBS=4`).
+`axioms.txt` records the poset proofs, split-checker regression, and the bounds and values stated in the paper. The full script also prints additional diagnostics and compares the LB results with `AXIOMS_LB.txt`.
+No `sorry`, no new axioms. "kernel" = axioms
 `[propext, Classical.choice, Quot.sound]` only; "native_decide" = compiled evaluation of a verified checker
 (`<thm>._native.native_decide.ax_1_1`), checker soundness proved in the kernel.
 

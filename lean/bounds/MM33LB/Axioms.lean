@@ -23,3 +23,5 @@ open NoisyTournament LB GCert
 #print axioms gValues_2_13
 #print axioms negChunksMod_sound
 #print axioms countA_eq_card
+#print axioms NoisyTournament.LB.GCert.g2_ge
+#print axioms NoisyTournament.LB.GCert.gNR_lt_of_factorial
