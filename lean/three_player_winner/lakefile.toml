@@ -1,0 +1,23 @@
+name = "MM33P2"
+defaultTargets = ["MM33P2"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "NoisyKernel"
+precompileModules = true
+
+[[lean_lib]]
+name = "NoisyTournaments"
+
+[[lean_lib]]
+name = "MM33LD"
+
+[[lean_lib]]
+name = "MM33P2"

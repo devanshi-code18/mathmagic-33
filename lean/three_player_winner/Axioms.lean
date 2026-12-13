@@ -1,0 +1,30 @@
+import MM33P2
+open MM33P2
+#print axioms MM33P2.w3_switch_points_accumulate
+#print axioms MM33P2.w3_no_switch_small
+#print axioms MM33P2.theta_kbonacci
+#print axioms MM33P2.theta_strictMonoOn
+#print axioms MM33P2.theta_tendsto
+#print axioms MM33P2.hk_nonpos_iff
+#print axioms MM33P2.lemma1
+#print axioms MM33P2.duel_posterior
+#print axioms MM33P2.piW_eq_sig
+#print axioms MM33P2.successW_eq_duel
+#print axioms MM33P2.w3_duel_reduction
+#print axioms MM33P2.cmp_const
+#print axioms MM33P2.dp_poly
+#print axioms MM33P2.mem_optFirst_iff
+#print axioms MM33P2.thm9_optFirst
+#print axioms MM33P2.thm9_optGuess
+#print axioms MM33P2.optimal_high_odds
+#print axioms MM33P2.w3_thm9
+#print axioms MM33P2.w3_thm9_guess
+#print axioms MM33P2.w3_high_odds
+#print axioms MM33P2.ub_picks
+#print axioms MM33P2.not_picks_of_le
+#print axioms MM33P2.liarPickable_three_iff
+#print axioms MM33P2.liarPickNumber_three
+#print axioms MM33P2.card_upsets_eq
+#print axioms MM33P2.successW_eq_acoef
+#print axioms MM33P2.liarPicks_iff_acoef
+#print axioms MM33P2.w3_prop6

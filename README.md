@@ -50,6 +50,7 @@ Lean 4 v4.36.0 with Mathlib (commit fc4f59e). Kernel-checked proofs use only Lea
 | `lean/bounds` | two players, the ceiling and g(K), knockout, last game |
 | `lean/liar` | sorting when results can be flipped |
 | `lean/three_players` | three-player ranking and best-player theorems |
+| `lean/three_player_winner` | three-player best player: independent-duel reduction, switch points accumulating at p = 2/3, high-p results, best of 3 against e lies in 3e+2 games |
 | `lean/exponents` | error-rate bounds and limits for every K |
 | `computation/` | exact solvers, an independent verifier, bounds beyond exact search, the g(K) search |
 | `notes/` | theory notes and referee reports (not part of the paper) |
