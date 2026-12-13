@@ -75,7 +75,7 @@ For three players, guessing the winner is a problem about three separate duels. 
 
 When upsets are very unlikely the optimal play no longer depends on $p$: with $r$ games left after the next one, the best next games are the same for all $p/q>C\cdot2^{r+1}$, where $C$ is the largest number of orders for which one guess can be right ($1$ for ranking, $(K-1)!$ for the winner); this holds for every $K$ (Theorem~\ref{thm:w3thm9}). For three players and $p/q>2^{N+1}$ one fixed tournament is optimal, and it names the best player correctly whenever there are at most $\lfloor(N-2)/3\rfloor$ upsets, the most that any tournament can guarantee (Theorems~\ref{thm:w3prop6} and~\ref{thm:liarW3}).
 
-For $9$ to $36$ games the optimal winner probability has a kink at $p=2/3$: it is not differentiable there, so no single polynomial in $p$ gives it on both sides (Theorem~\ref{thm:w3break}).
+For $9$ to $62$ games the optimal winner probability has a kink at $p=2/3$: it is not differentiable there, so no single polynomial in $p$ gives it on both sides (Theorem~\ref{thm:w3break}).
 
 \subsection{Guessing the winner: a knockout start}
 Splitting $2m$ players into $m$ first-round pairs and then playing optimally among the $m$ winners gives exactly $p$ times the $m$-player optimum with $N-m$ games (Theorem~\ref{thm:knockout}): the best player survives the first round with probability $p$, and the winners are then a fresh $m$-player problem. For four players and three games (``A vs B, C vs D, winners play'') this gives $\frac23\cdot\frac23=\frac49$, which is Friedman's verified value (Table~\ref{tab:verW}).
