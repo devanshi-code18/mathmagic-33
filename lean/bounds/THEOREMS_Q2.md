@@ -32,6 +32,25 @@ loser into `2k−1` places), `log2 (2k)! = k + log2 k! + log2 (2k−1)!!`, and
 `δ(2k) ≤ δ(k) + λ(Y_k)` and `δ(2k+1) ≤ δ(k) + λ(Y_{k+1})`.
 Consequence: if `λ(Y_k) ≤ C` for all `k` then `δ(K) ≤ C log2 K + O(1)`.
 
+## Q2.1b Counting and the loss recursion (kernel)
+
+| Lean name | file | check |
+|---|---|---|
+| `NoisyTournament.Q2.card_Ext_Ypend` | Q2/PendantCount.lean | kernel |
+| `NoisyTournament.Q2.card_Ext_Ypend_zero` | Q2/PendantCount.lean | kernel |
+| `NoisyTournament.Q2.delta_pairs_le` | Q2/PendantCount.lean | kernel |
+
+* `card_Ext_Ypend`: for all `k, m`, `2^k · k! · e(Y_k + A_m) = (2k + m)!` (`e` = number of linear
+  extensions, `(Ext (Ypend k m)).card`). Proof: the `k` free pairs halve `e` each
+  (`card_Ext_pend_univ`), and the winners' relative order splits the remaining extensions into `k!`
+  relabelled copies of `Y_k + A_m` (`card_Ext_pend_univ_eq`, via `Tuple.sort`).
+* `card_Ext_Ypend_zero`: `e(Y_k) = (2k − 1)!!` (`Nat.doubleFactorial (2 * k - 1)`).
+* `delta_pairs_le`: for all `k, m`,
+  `log₂ (2k+m)! − g(2k+m) ≤ (log₂ k! − g(k)) + λ(Y_k + A_m)` with `λ = loss` (P3:
+  `loss r = log₂ e(r) − f(r)`, `Real.logb 2`). For `m = 0` this is `δ(2k) ≤ δ(k) + λ(Y_k)`; for
+  `m = 1`, `Y_k + A_1` has the same `e` and `f` as `Y_{k+1}` (`Y_{k+1} = (Y_k + A_1) ⊕ {top}`, hand
+  proof, refereed), so `δ(2k+1) ≤ δ(k) + λ(Y_{k+1})`.
+
 ## Q2.2 Split positive certificates (kernel soundness)
 
 | Lean name | file | check |

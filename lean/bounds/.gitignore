@@ -9,3 +9,4 @@ certs/g16.neg
 certs/g16*
 certs/split/g16*
 certs/.prepare.*/
+certs/q2/

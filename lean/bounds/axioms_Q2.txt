@@ -1,5 +1,8 @@
 'NoisyTournament.Q2.canReach_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.Q2.gNR_pairs_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.card_Ext_Ypend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.card_Ext_Ypend_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.delta_pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.LB.GCert.le_gNR_of_psplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.LB.GCert.g16h_ge' depends on axioms: [propext,
  Classical.choice,
