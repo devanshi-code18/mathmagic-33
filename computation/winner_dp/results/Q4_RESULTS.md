@@ -3,7 +3,7 @@
 ## Values (p = 2/3)
 | cell | value | decimal | status | run |
 |---|---|---|---|---|
-| W(10,15) | 895888/2657205 | 0.337154265478 | CHECKED | `wsolve_q4 10 15 40`, 44-thread devvm, 1 h 40 min, 3.9 GB |
+| W(10,15) | 895888/2657205 | 0.337154265478 | CHECKED | `wsolve_q4 10 15 40`, 44-thread Linux server, 1 h 40 min, 3.9 GB |
 | W(10,16) | 23567898224/67798585575 | 0.347616370225 | CHECKED | `wsolve_q4 10 16 170`, 174-thread AMD EPYC, 1 h 59 min, 18.3 GB |
 
 - Upper side: exact DP (this solver). Lower side: the same value is attained by M5's explicit top-m strategies
