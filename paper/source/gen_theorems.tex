@@ -79,7 +79,7 @@ As for Theorem~\ref{thm:friedmanR}: the sound table checker confirms the root va
 
 
 \begin{theorem}[the volume bound is attained]\label{thm:vbattained}
-At $p=2/3$ the optimal ranking success equals the volume bound of Theorem~\ref{thm:vb}, $\PR(K,N)=\frac1{K!}\,T_N(K!)$, for $K=6$, $N=10,11,12$; $K=7$, $N=13,14,15$; $K=8$, $N=16,17,18$; $K=9$, $N=19,20,21$; and $K=10$, $N=22,23$. The values for $K=6$ and $K=7$ appear in the ranking tables of Section~\ref{sec:tables}; those for $K\ge8$ are:
+At $p=2/3$ the optimal ranking success equals the volume bound of Theorem~\ref{thm:vb}, $\PR(K,N)=\frac1{K!}\,T_N(K!)$, for $K=6$, $N=10,11,12$; $K=7$, $N=13,14,15$; $K=8$, $N=16,17,18$; $K=9$, $N=19,20,21$; and $K=10$, $N=22,23,24$. The values for $K=6$ and $K=7$ appear in the ranking tables of Section~\ref{sec:tables}; those for $K\ge8$ are:
 \begin{center}\small
 \begin{tabular}{rrll}\toprule
 $K$ & $N$ & $\PR(K,N)$ & decimal\\ \midrule
@@ -91,15 +91,26 @@ $K$ & $N$ & $\PR(K,N)$ & decimal\\ \midrule
 9 & 21 & $20152582144/29655101330505$ & 0.000679565\\
 10 & 22 & $64086867968/444826519957575$ & 0.000144072\\
 10 & 23 & $196893212672/1334479559872725$ & 0.000147543\\
+10 & 24 & $668664332288/4003438679618175$ & 0.000167022\\
 \bottomrule\end{tabular}
 \end{center}
 \end{theorem}
-\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{NoisyTournaments/P4/VB/R7_13.lean}, \dots, \nolinkurl{NoisyTournaments/P4/VB/R10_23.lean}: \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_K_N} and \nolinkurl{NoisyTournament.P4.VB.optR_K_N}; \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_10}, \dots, \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_12} in \nolinkurl{NoisyTournaments/P4/VB/InTable.lean}; kernel-checked tools \nolinkurl{NoisyTournament.Impl.isOptimalR_of_vb}, \nolinkurl{NoisyTournament.Impl.successR_decodeR}, \nolinkurl{NoisyTournament.Impl.vbR_value} in \nolinkurl{NoisyTournaments/P4/VBStrat.lean}, with \nolinkurl{vb_R} (Theorem~\ref{thm:vb}); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{NoisyTournaments/P4/VB/R7_13.lean}, \dots, \nolinkurl{NoisyTournaments/P4/VB/R10_24.lean}: \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_K_N} and \nolinkurl{NoisyTournament.P4.VB.optR_K_N}; \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_10}, \dots, \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_12} in \nolinkurl{NoisyTournaments/P4/VB/InTable.lean}; kernel-checked tools \nolinkurl{NoisyTournament.Impl.isOptimalR_of_vb}, \nolinkurl{NoisyTournament.Impl.successR_decodeR}, \nolinkurl{NoisyTournament.Impl.vbR_value} in \nolinkurl{NoisyTournaments/P4/VBStrat.lean}, with \nolinkurl{vb_R} (Theorem~\ref{thm:vb}); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
 
 \begin{proof}[Proof outline]
 The upper bound is Theorem~\ref{thm:vb}, and the value of the volume bound is computed in the kernel. For the lower bound an explicit strategy of horizon $N$, stored as one byte per game, is decoded and its exact success computed by compiled code; a kernel-checked theorem identifies the computed value with the success of the decoded strategy. For $K=6$ the optima of Theorem~\ref{thm:ext} are compared with the volume bound.
 \end{proof}
 \noindent In every case $N>g(K)$ (Theorem~\ref{thm:gvalues}), so by Theorem~\ref{thm:bound} these optima lie strictly below the ceiling $(2p)^N/K!$.
+
+
+\begin{theorem}[exact optima from upper-bound certificates]\label{thm:ubcert}
+At $p=2/3$ the optimum $\PR(K,N)$ is the value shown in the ranking tables of Section~\ref{sec:tables} for $K=6$, $13\le N\le17$, and for $K=7$, $N=12$ and $N=16$; and $\PR(8,15)=557056/301327047\approx0.001848674$. In all these cases the optimum is strictly below the volume bound $V_{K,N}$ of Theorem~\ref{thm:vb} (for $K=6$, $N=17$ by Theorem~\ref{thm:vbobstruct}). Moreover, for $(K,N)=(7,20)$ and $(9,23)$ every strategy of horizon $N$ has success strictly below $V_{K,N}$ at $p=2/3$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} exact optima \nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \dots, \nolinkurl{NoisyTournament.P4.UB.optR_6_17}, \nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \nolinkurl{NoisyTournament.P4.UB.optR_7_16} and \nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \dots, \nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \nolinkurl{NoisyTournament.Impl.verifyU_sound}, \nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+For the lower bound an explicit strategy is decoded and its exact success computed by compiled code, as in Theorem~\ref{thm:vbattained}. For the upper bound a certificate assigns an upper bound to each of a set of positions; a checker proved sound in the kernel confirms, by compiled evaluation, that these bounds are consistent with the recursion of Theorem~\ref{thm:dp}, with volume bounds from the remaining positions at the frontier, and that the bound at the start equals the value of the strategy. For $K=7$, $N=12$ a second certificate of branch-and-bound type gives the same value. For $(7,20)$ and $(9,23)$ an upper-bound certificate alone gives a bound below $V_{K,N}$.
+\end{proof}
 
 
 \begin{theorem}[when the volume bound cannot be attained]\label{thm:vbobstruct}

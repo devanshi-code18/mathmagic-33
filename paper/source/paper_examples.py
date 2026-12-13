@@ -157,8 +157,9 @@ def vb(K, N, p=F(2, 3)):
     return tot / factorial(K)
 
 
-tables = {3: 160, 4: 40, 5: 18, 6: 14, 7: 15}          # verified ranking ranges (Theorems 8, 9)
-vbcells = {8: [16, 17, 18], 9: [19, 20, 21], 10: [22, 23]}  # Theorem 9
+tables = {3: 160, 4: 40, 5: 18, 6: 17, 7: 16}          # verified ranking ranges (Theorems 8, 9, ubcert)
+vbcells = {8: [16, 17, 18], 9: [19, 20, 21], 10: [22, 23, 24]}  # Theorem 9
+below = {7: [20], 8: [15], 9: [23]}  # upper-bound certificates: optimum < V (Theorem ubcert)
 gK = {3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21}
 thr = {3: 13, 4: 14, 5: 14, 6: 17, 7: 21, 8: 20, 9: 24, 10: 27}  # Theorem (iv)
 inner = {3: [8, 11], 4: [8, 11, 12], 5: [11], 6: [14, 15], 7: [17, 18, 19]}  # Theorem (v): strict for every p
@@ -174,6 +175,8 @@ for K in range(3, 11):
             if N in inner.get(K, []): assert _R[(K, N)] < v   # consistent with Theorem (v)
         elif N in vbcells.get(K, []):
             eq.append(N)
+        elif N in below.get(K, []):
+            strict.append(N)
         elif N in inner.get(K, []):
             strict.append(N)                           # strict for every p (Theorem (v))
         elif v == ceiling:
@@ -184,8 +187,8 @@ for K in range(3, 11):
 assert summary[3] == ([0, 1, 2, 3, 4, 6], [5, 7, 8, 9, 10, 11, 12], [])
 assert summary[4] == ([0, 1, 2, 3, 4, 5, 6, 7, 9], [8, 10, 11, 12, 13], [])
 assert summary[5] == (list(range(10)), [10, 11, 12, 13], [])
-assert summary[6][2] == [16] and summary[7][2] == [16, 20] and summary[8][2] == [19]
-assert summary[9][2] == [22, 23] and summary[10][2] == [24, 25, 26]
+assert summary[6][2] == [] and summary[7][2] == [] and summary[8][2] == [19]
+assert summary[9][2] == [22] and summary[10][2] == [25, 26]
 print('Volume bound at p = 2/3 (equal / strict / open below the threshold):')
 for K, (e, s, o) in summary.items():
     print('  K =', K, 'equal', e, 'strict', s, 'open', o)

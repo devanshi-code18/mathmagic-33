@@ -6,7 +6,7 @@ V = json.load(open('verified.json'))
 vals = json.load(open('values.json'))
 T = {(v['obj'], v['K'], v['N']): F(v['num'], v['den']) for v in vals}
 FR = {(v['obj'], v['K'], v['N']) for v in vals if v['friedman']}
-CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'vbobstruct', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gpendantcor', 'gband',
+CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'ubcert', 'vbobstruct', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gpendantcor', 'gband',
          'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3prop6', 'w3break', 'relaxed', 'k3liar',
          'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarUpper', 'liarOne', 'liarW3', 'highp', 'nearhalf', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3err', 'lek3', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
 thms = sorted(V['theorems'], key=lambda t: CANON.index(t['id']) if t['id'] in CANON else 99)
@@ -121,7 +121,7 @@ for obj, name, sym in (('R', 'ranking', r'\PR'), ('W', 'winner', r'\PW')):
         pair = Ks[a:a+2]
         first = (a == 0)
         if first:
-            extra = (r", \ref{thm:k2}, \ref{thm:k3exact}" + (r", \ref{thm:vbattained}" if has('vbattained') else "")) if (obj == 'R' and has('k3exact')) else (r", \ref{thm:k2}" if has('k2') else "")
+            extra = (r", \ref{thm:k2}, \ref{thm:k3exact}" + (r", \ref{thm:vbattained}" if has('vbattained') else "") + (r", \ref{thm:ubcert}" if has('ubcert') else "")) if (obj == 'R' and has('k3exact')) else (r", \ref{thm:k2}" if has('k2') else "")
             cap = (r"Verified optimal %s probability $%s(K,N)$ at $p=2/3$, shown for $N\le20$ (Theorems~\ref{thm:friedman%s}, \ref{thm:ext}%s). Unmarked: kernel-checked (for $K=2$, the closed form of Theorem~\ref{thm:k2}, evaluated exactly); $^\dagger$: compiled evaluation. \textbf{F}: entry of Friedman's table. Larger $N$: Appendix~\ref{app:tables}."
                    % (name, sym, obj, extra))
             lab = r"\label{tab:ext%s}" % obj + (r"\label{tab:k3R}" if obj == 'R' else '')
