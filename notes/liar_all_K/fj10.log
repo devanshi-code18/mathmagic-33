@@ -1,0 +1,5 @@
+K=10 fj worst=22
+  depth 19 slack 3: leaves 256 F-hist [(0, 256)] violations 0
+  depth 20 slack 2: leaves 23040 F-hist [(0, 23040)] violations 0
+  depth 21 slack 1: leaves 494592 F-hist [(0, 494592)] violations 0
+  depth 22 slack 0: leaves 3110912 F-hist [(0, 3110912)] violations 0

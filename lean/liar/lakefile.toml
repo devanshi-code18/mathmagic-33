@@ -16,7 +16,7 @@ globs = [
   "MM33LC.Optima", "MM33LC.Bridge", "MM33LC.SortCert", "MM33LC.SmallSort",
   "MM33LC.SharedSmallSort", "MM33LC.Policy", "MM33LC.Three", "MM33LC.Positive",
   "MM33LC.Margins", "MM33LC.MaskStrategy", "MM33LC.MaskCert", "MM33LC.MaskBits",
-  "MM33LC.FastBits", "MM33LC.PackedMask"
+  "MM33LC.FastBits", "MM33LC.PackedMask", "MM33LC.General"
 ]
 
 [[lean_lib]]

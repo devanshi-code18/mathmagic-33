@@ -1,0 +1,2 @@
+'MM33LC.General.liar_upper_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MM33LC.General.liar_upper_quadratic : ∀ (K e : ℕ), 2 ≤ K → NoisyTournament.liarNumber K e ≤ K * e + K * (K - 1) / 2

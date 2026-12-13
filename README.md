@@ -20,7 +20,7 @@ Friedman's page listed the best values people had found by search for small case
 2. **Three players: solved completely.** The rule: always play the game that separates your current most likely ranking from its closest rival, and at the end guess the most likely ranking. This is optimal for every number of games and every win probability p > 1/2. With 9 games at p = 2/3 it is right 29792/59049 ≈ 50.5% of the time, and no tournament does better.
 3. **Any number of players: the exact optimum and its ceiling.** For any K, N and p, the optimal tournament is computed exactly by a dynamic program that is proved correct. A ranking can never be right more often than (2p)^N / K!, and that ceiling is reached exactly while N ≤ g(K), the largest number of games that never pair two players already ordered by earlier results (g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31, 35, 39 for K = 2 to 15).
 4. **How fast the error disappears.** For every K and p, the best possible error shrinks like e^(−N·C) with C = −ln(p^(1/K) q^(1−1/K) + p^(1−1/K) q^(1/K)), q = 1 − p, both for the full ranking and for the best player. Simple rules that ignore N and p reach this rate.
-5. **When results can be faked.** If an adversary may flip up to e results, ranking K players needs exactly K·e + S(K) games for K = 3 to 8, where S(K) is the fewest comparisons needed to sort K items, and at least that many for every K.
+5. **When results can be faked.** If an adversary may flip up to e results, ranking K players needs exactly K·e + S(K) games for K = 3 to 8, where S(K) is the fewest comparisons needed to sort K items, and at least that many for every K (and at most K·e + K(K−1)/2).
 6. **Two players.** Best of N, with ties split, is optimal for every N and p.
 
 <p align="center"><img src="docs/img/rule.png" alt="The six rankings of three players form a hexagon; each game cuts it in two; the optimal rule plays the game that separates the two most likely rankings" width="90%"></p>
@@ -48,7 +48,7 @@ Lean 4 v4.36.0 with Mathlib (commit fc4f59e). Kernel-checked proofs use only Lea
 | `paper/` | the paper (PDF and LaTeX source), figures, Friedman-style HTML table, explainer video |
 | `lean/tables` | model, dynamic-programming and volume-bound theorems, Friedman's tables, optimal strategies, extended tables, four- and five-player p-dependence and uniformity, min-margin counterexamples, locality lemma |
 | `lean/bounds` | two players, the ceiling and g(K), knockout, last game, poset theory for g (ordinal sums, insertion bounds, 0 ≤ log₂K! − g(K) ≤ Σ frac(log₂ i)), g(14) = 35, g(15) = 39, 43 ≤ g(16), 47 ≤ g(17) ≤ 48 |
-| `lean/liar` | sorting when results can be flipped |
+| `lean/liar` | sorting when results can be flipped (exact for K = 3..8; K·e + S(K) ≤ N_K(e) ≤ K·e + K(K−1)/2 for every K) |
 | `lean/three_players` | three-player ranking and best-player theorems |
 | `lean/three_player_winner` | three-player best player: independent-duel reduction, switch points accumulating at p = 2/3, high-p results, best of 3 against e lies in 3e+2 games, p = 2/3 a breakpoint for N = 9..36, no finite threshold description below 2/3 |
 | `lean/exponents` | error-rate bounds and limits for every K |
