@@ -87,3 +87,30 @@ Optimal zero phases matter; the cheap "bubble" repair (the Lean quadratic policy
 
 N_K(e) = K e + S(K) for every K: not proved. Open pieces: a general robust-leaf lemma for
 some optimal sorting family (initial tree and zero phases), or an inductive certificate.
+
+# Milestone 3 (one lie for K = 11, 12; board policy for all e)
+
+## 6. One lie: robust Ford–Johnson leaves up to K = 13 (CHECKED, lean/liar/scripts/q1/shapes2.cpp)
+
+Best-first Ford–Johnson (the convention in MM33LCEval/LiarOneExec.lean): every leaf satisfies
+F(λ) <= S(K) - ℓ(λ) for K = 4..13 (K = 13: all 6,227,020,800 leaves, 640 board shapes; K = 12:
+479,001,600 leaves, 270 shapes; K = 11: 39,916,800 leaves, 235 shapes). So N_13(1) <= 47 = 13 + S(13)
+as well (S(13) = 34 from the literature). The ascending-midpoint convention (scripts/q1/robust.py) is robust
+for K <= 11 as well. With the e = 1 reduction this gives N_11(1) = 37, N_12(1) <= 42 (= 12 + S(12)
+given Wells' S(12) = 30). Deletion depths are computed as board depths D(λ) (optimal decision
+depth for identifying a Ferrers sub-diagram of the board λ by cell queries); they agree with the
+interleaving computation of section 3 on every K <= 10 leaf.
+
+## 7. A K-uniform all-e policy: board trees (CHECKED for K <= 8)
+
+The zero phase after an exit at cut c only has to identify a Ferrers sub-diagram of the board
+λ_c (section 4), so one table of optimal board trees (indexed by the shape λ, independent of the
+rest of the mask) defines the zero phases for every mask; positive phases are min-margin with
+hard-first priority by D(λ_c). This is a single policy for every K. Its certificate graph
+(scripts/q1/maskgraph3.cpp: initial Ford–Johnson leaves, exit drift j - d, board-tree zero
+phases) has maximum label S(K) for K = 5, 6, 7, 8 (K = 8: 1,124,917 masks, 26,127,325 edges,
+107 shapes), i.e. it reproves N_K(e) <= K e + S(K) for K <= 8 with fewer masks than the shipped
+optimal-first certificates (1,937,327 at K = 8). K = 9 is running (layer 23 of 36 at the time of writing, max label 19 so far). The local invariant
+B <= S - F(P) of section 2 fails on 1/9158 (K=6), 2/391641 (K=7), 16/26127325 (K=8) transitions of this
+policy (scripts/q1/maskgraph4.cpp): typically the cheap swap of the bottom pair moves a heavily
+compared element down, so other boards grow (F: 0 -> 1) while B stays far below S.

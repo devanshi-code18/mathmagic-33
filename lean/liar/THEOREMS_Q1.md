@@ -36,3 +36,16 @@
 - **Cost:** K = 9: one evaluation, 194 s; K = 10: ten evaluations, about 280 s each
   (45 CPU-min total, 5 min wall in parallel); x86-64 worker.
 - `MM33LC/LiarOne8.lean` re-derives N_8(1) = 24 by the same route (19 s) as a smoke test.
+
+## liarOneLie (e = 1): K = 11
+- **Lean:** `MM33LC.LiarOne.liar_eleven_one` (`MM33LC/LiarOne11.lean`).
+- **Statement (as formalized):** `NoisyTournament.liarNumber 11 1 = 37 ∧ NoisyTournament.sortingNumber 11 = 26`.
+- **Backend:** compiled evaluation, 110 chunks `check11_a_b : checkPrefix 37 (strategy 9 table11) [a, b] = true`
+  (ranks of players 0 and 1 fixed, the remaining 9! rank vectors streamed by `allArr`, so nothing
+  is materialized), combined by the kernel lemma `liar_one_of_prefix2_checks`
+  (`MM33LC/LiarOneStream.lean`; soundness via `allArr_sound`, `perm_rest`, `guarantees_of_runs`).
+- **Audit:** `axioms_liarone11.txt` ([propext, Classical.choice, Quot.sound] plus the 110 generated
+  `check11_a_b._native.native_decide.ax_1_1`).
+- **Cost:** 110 evaluations of about 350–420 s each (13.8M single-lie runs per chunk), about 12
+  CPU-hours, 37 min wall in batches of 22 on an x86-64 worker. Table: 235 board shapes
+  (`MM33LC/liarone/zl11.txt`), Ford–Johnson robust on all 39,916,800 leaves (`scripts/q1/shapes2.cpp`).
