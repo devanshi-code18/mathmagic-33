@@ -108,11 +108,12 @@ Let $K\ge2$ and $\frac12<p<1$, and write $V_{K,N}=\frac1{K!}T_N(K!)$ for the vol
 (ii) Hence, if $K!\sum_{i\le e}\binom Ni\le2^N$ and $N<N_K(e)$, in particular if $N<Ke+S(K)$, no strategy of horizon $N$ attains $V_{K,N}$.
 (iii) If $K\le S(K)$ and there are $r\ge1$ and $q_0$ with $(r+1)^K\le2^Kr^{K-1}$ and $K!\,\big((r+1)^K\big)^{q_0}\le\big(2^Kr^{K-1}\big)^{q_0}$, then no strategy of horizon $N\ge Kq_0$ attains $V_{K,N}$.
 (iv) For $K=3,4,5,6,7,8,9,10$ and every $N\ge13,14,14,17,21,20,24,27$ respectively, every strategy of horizon $N$ has ranking success strictly less than $V_{K,N}$.
+(v) The same holds for $K=3$, $N=8,11$; $K=4$, $N=8,11,12$; $K=5$, $N=11$; $K=6$, $N=14,15$; and $K=7$, $N=17,18,19$.
 \end{theorem}
-\par\noindent{\small\sloppy\textsf{Lean:} (i)--(iii) in \nolinkurl{MM33LC/VBObstruction.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \nolinkurl{MM33LC/VBObstructionCells.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \dots, \nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+\par\noindent{\small\sloppy\textsf{Lean:} (i)--(iii) in \nolinkurl{MM33LC/VBObstruction.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \nolinkurl{MM33LC/VBObstructionCells.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \dots, \nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; (v) \nolinkurl{NoisyTournament.Q4.vb_R_strict_K3_inner}, \dots, \nolinkurl{NoisyTournament.Q4.vb_R_strict_K7_inner} (same file); axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
 
 \begin{proof}[Proof outline]
-(i) The success of a strategy is $\frac1{K!}$ times a sum of $2^N$ values $\Pr[\omega\mid\sigma]$, one for each leaf $\omega$, taken at distinct pairs (leaf, order), as in the proof of Theorem~\ref{thm:vb}. The values $p^{N-j}q^j$ with $j\le e$ occur $K!\sum_{i\le e}\binom Ni$ times in the multiset, at most $2^N$, so all of them are among the $2^N$ largest. To attain $V_{K,N}$ the strategy must therefore use every pair (leaf, order) with at most $e$ upsets, that is, guess correctly whenever the true order has at most $e$ upsets; otherwise a used value is strictly smaller than an unused one, because $q<p$. (ii) follows from (i) and Theorem~\ref{thm:liarlower}. (iii) applies (ii) with $e=\lfloor N/K\rfloor$, bounding the binomial sums by powers. (iv) applies (ii) and (iii) with explicit parameters for each $K$.
+(i) The success of a strategy is $\frac1{K!}$ times a sum of $2^N$ values $\Pr[\omega\mid\sigma]$, one for each leaf $\omega$, taken at distinct pairs (leaf, order), as in the proof of Theorem~\ref{thm:vb}. The values $p^{N-j}q^j$ with $j\le e$ occur $K!\sum_{i\le e}\binom Ni$ times in the multiset, at most $2^N$, so all of them are among the $2^N$ largest. To attain $V_{K,N}$ the strategy must therefore use every pair (leaf, order) with at most $e$ upsets, that is, guess correctly whenever the true order has at most $e$ upsets; otherwise a used value is strictly smaller than an unused one, because $q<p$. (ii) follows from (i) and Theorem~\ref{thm:liarlower}. (iii) applies (ii) with $e=\lfloor N/K\rfloor$, bounding the binomial sums by powers. (iv) and (v) apply (ii) and (iii) with explicit parameters for each $K$ and $N$.
 \end{proof}
 
 
@@ -538,6 +539,24 @@ so as $p\to1$ the optimal ranking error is of order $q^{e+1}$.
 
 \begin{proof}[Proof outline]
 (i) Every pair (true order, results) with at most $e$ upsets is decoded correctly, and the probability of exactly $j$ upsets is $\binom Njp^{N-j}q^j$. (ii) Some order $\sigma$ and some result sequence with at most $e$ upsets for $\sigma$ are decoded wrongly; that sequence has probability $p^{N-j}q^j\ge p^{N-e}q^e$ under $\sigma$ (with $j\le e$ its number of upsets), and $\sigma$ has prior $1/K!$. (iii) By (i) and (ii) it suffices that $\sum_{j>e}\binom Njp^{N-j}q^j<p^{N-e}q^e/K!$. Dividing by $p^{N-e}q^e$, the left side becomes $\sum_{j>e}\binom Nj(q/p)^{j-e}\le2^Nq/p$, which is less than $1/K!$ when $p>K!\,2^Nq$. (iv) combines (i) for the sorting strategy with (ii) for $e+1$, which applies to every strategy because $N<N_K(e+1)$; the last inequality uses $\sum_j\binom Nj=2^N$.
+\end{proof}
+
+
+\begin{theorem}[near $p=1/2$ only the first-order term matters]\label{thm:nearhalf}
+Fix the objective (ranking or winner) and a strategy $t$ of horizon $N$. For a true order $\sigma$ and result sequence $\omega$ let $u_\sigma(\omega)$ be the number of upsets, and let
+\[
+c_0(t)=\frac1{K!}\sum_{(\sigma,\omega)\text{ correct}}2^{-N},\qquad c_1(t)=\frac1{K!}\sum_{(\sigma,\omega)\text{ correct}}2^{-N}\big(N-2u_\sigma(\omega)\big),
+\]
+the sums over the pairs at which the guess of $t$ is correct. Then for $\frac12\le p\le1$,
+\[
+\big|\mathrm{success}(t)-c_0(t)-(2p-1)\,c_1(t)\big|\le4^N(2p-1)^2 .
+\]
+For every strategy, $c_0=1/K!$ for ranking and $c_0=1/K$ for the winner. Consequently, if $c_1(t)<c_1(t')$, then $t$ is strictly worse than $t'$ for every $p$ with $0<2p-1<\big(c_1(t')-c_1(t)\big)/(2\cdot4^N)$; since there are finitely many strategies of horizon $N$, for $p$ close enough to $\frac12$ every optimal strategy maximizes $c_1$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{MM33LC/NearHalf.lean}: \nolinkurl{NoisyTournament.Q4.success_first_order}, \nolinkurl{NoisyTournament.Q4.c0_rank}, \nolinkurl{NoisyTournament.Q4.c0_winner}, \nolinkurl{NoisyTournament.Q4.success_lt_of_c1_lt}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+With $x=2p-1$, $\Pr[\omega\mid\sigma]=2^{-N}(1+x)^{N-u}(1-x)^u$, whose expansion in $x$ is $2^{-N}\big(1+(N-2u)x\big)$ plus a remainder bounded by a multiple of $x^2$; summing over the correct pairs gives the estimate. For ranking every result sequence has exactly one correct order, and for the winner exactly $(K-1)!$, which gives $c_0$. The comparison follows from the estimate applied to $t$ and $t'$.
 \end{proof}
 
 

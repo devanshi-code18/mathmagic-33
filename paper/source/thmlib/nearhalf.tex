@@ -1,0 +1,14 @@
+\begin{theorem}[near $p=1/2$ only the first-order term matters]\label{thm:nearhalf}
+Fix the objective (ranking or winner) and a strategy $t$ of horizon $N$. For a true order $\sigma$ and result sequence $\omega$ let $u_\sigma(\omega)$ be the number of upsets, and let
+\[
+c_0(t)=\frac1{K!}\sum_{(\sigma,\omega)\text{ correct}}2^{-N},\qquad c_1(t)=\frac1{K!}\sum_{(\sigma,\omega)\text{ correct}}2^{-N}\big(N-2u_\sigma(\omega)\big),
+\]
+the sums over the pairs at which the guess of $t$ is correct. Then for $\frac12\le p\le1$,
+\[
+\big|\mathrm{success}(t)-c_0(t)-(2p-1)\,c_1(t)\big|\le4^N(2p-1)^2 .
+\]
+For every strategy, $c_0=1/K!$ for ranking and $c_0=1/K$ for the winner. Consequently, if $c_1(t)<c_1(t')$, then $t$ is strictly worse than $t'$ for every $p$ with $0<2p-1<\big(c_1(t')-c_1(t)\big)/(2\cdot4^N)$; since there are finitely many strategies of horizon $N$, for $p$ close enough to $\frac12$ every optimal strategy maximizes $c_1$.
+\end{theorem}
+\begin{proof}[Proof outline]
+With $x=2p-1$, $\Pr[\omega\mid\sigma]=2^{-N}(1+x)^{N-u}(1-x)^u$, whose expansion in $x$ is $2^{-N}\big(1+(N-2u)x\big)$ plus a remainder bounded by a multiple of $x^2$; summing over the correct pairs gives the estimate. For ranking every result sequence has exactly one correct order, and for the winner exactly $(K-1)!$, which gives $c_0$. The comparison follows from the estimate applied to $t$ and $t'$.
+\end{proof}

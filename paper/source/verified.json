@@ -313,13 +313,19 @@
    "id": "vbobstruct",
    "tex": "thmlib/vbobstruct.tex",
    "check": "kernel",
-   "lean_text": "(i)--(iii) in \\nolinkurl{MM33LC/VBObstruction.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \\nolinkurl{MM33LC/VBObstructionCells.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \\dots, \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+   "lean_text": "(i)--(iii) in \\nolinkurl{MM33LC/VBObstruction.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \\nolinkurl{MM33LC/VBObstructionCells.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \\dots, \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; (v) \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K3_inner}, \\dots, \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K7_inner} (same file); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   },
   {
    "id": "highp",
    "tex": "thmlib/highp.tex",
    "check": "kernel",
    "lean_text": "in \\nolinkurl{MM33LC/HighP.lean}: (i) \\nolinkurl{NoisyTournament.Q4.one_sub_successR_le_of_liarSorts}; (ii) \\nolinkurl{NoisyTournament.Q4.one_sub_successR_ge_of_not_liarSorts}; (iii) \\nolinkurl{NoisyTournament.Q4.successR_lt_of_not_liarSorts}; (iv) \\nolinkurl{NoisyTournament.Q4.highP_order}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "nearhalf",
+   "tex": "thmlib/nearhalf.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{MM33LC/NearHalf.lean}: \\nolinkurl{NoisyTournament.Q4.success_first_order}, \\nolinkurl{NoisyTournament.Q4.c0_rank}, \\nolinkurl{NoisyTournament.Q4.c0_winner}, \\nolinkurl{NoisyTournament.Q4.success_lt_of_c1_lt}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,

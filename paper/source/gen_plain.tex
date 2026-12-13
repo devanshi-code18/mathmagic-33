@@ -95,6 +95,8 @@ Picking only the best of three players against $e$ lies takes exactly $3e+2$ gam
 
 When upsets are rare, the best tournaments are exactly those that correct the most lies. If $N_K(e)\le N<N_K(e+1)$, the optimal error is of order $q^{e+1}$ as $p\to1$, and once $p>K!\,2^Nq$ every schedule that does not correct $e$ lies is strictly worse than one that does (Theorem~\ref{thm:highp}).
 
+At the other extreme, just above $p=\frac12$ every schedule succeeds with probability close to $1/K!$ for ranking, or $1/K$ for the winner, and what separates schedules is a single first-order coefficient: for $p$ close enough to $\frac12$ every optimal schedule maximizes it (Theorem~\ref{thm:nearhalf}).
+
 \subsection{Many games}
 With random upsets the error of any schedule shrinks at most geometrically: no strategy, for ranking or for the winner, can make the error smaller than about $e^{-N\C_{1/K}(p)}$, where $\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big)$ (Theorem~\ref{thm:explower}). In words: each extra game can shrink the error by at most a factor of about $p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}$, which for three players at $p=2/3$ is $(2^{1/3}+2^{2/3})/3\approx0.949$.
 

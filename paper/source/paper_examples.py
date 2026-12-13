@@ -161,6 +161,7 @@ tables = {3: 160, 4: 40, 5: 18, 6: 14, 7: 15}          # verified ranking ranges
 vbcells = {8: [16, 17, 18], 9: [19, 20, 21], 10: [22, 23]}  # Theorem 9
 gK = {3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21}
 thr = {3: 13, 4: 14, 5: 14, 6: 17, 7: 21, 8: 20, 9: 24, 10: 27}  # Theorem (iv)
+inner = {3: [8, 11], 4: [8, 11, 12], 5: [11], 6: [14, 15], 7: [17, 18, 19]}  # Theorem (v): strict for every p
 summary = {}
 for K in range(3, 11):
     eq, strict, op = [], [], []
@@ -170,8 +171,11 @@ for K in range(3, 11):
             assert v == ceiling; eq.append(N)          # R = ceiling (Theorem 12) and V = ceiling
         elif K in tables and N <= tables[K]:
             assert (K, N) in _R; (eq if _R[(K, N)] == v else strict).append(N)
+            if N in inner.get(K, []): assert _R[(K, N)] < v   # consistent with Theorem (v)
         elif N in vbcells.get(K, []):
             eq.append(N)
+        elif N in inner.get(K, []):
+            strict.append(N)                           # strict for every p (Theorem (v))
         elif v == ceiling:
             strict.append(N)                           # R < ceiling = V (Theorem 12)
         else:
@@ -180,7 +184,7 @@ for K in range(3, 11):
 assert summary[3] == ([0, 1, 2, 3, 4, 6], [5, 7, 8, 9, 10, 11, 12], [])
 assert summary[4] == ([0, 1, 2, 3, 4, 5, 6, 7, 9], [8, 10, 11, 12, 13], [])
 assert summary[5] == (list(range(10)), [10, 11, 12, 13], [])
-assert summary[6][2] == [15, 16] and summary[7][2] == [16, 17, 18, 19, 20] and summary[8][2] == [19]
+assert summary[6][2] == [16] and summary[7][2] == [16, 20] and summary[8][2] == [19]
 assert summary[9][2] == [22, 23] and summary[10][2] == [24, 25, 26]
 print('Volume bound at p = 2/3 (equal / strict / open below the threshold):')
 for K, (e, s, o) in summary.items():
