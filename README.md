@@ -48,7 +48,7 @@ Lean 4 v4.36.0 with Mathlib (commit fc4f59e). Kernel-checked proofs use only Lea
 | `paper/` | the paper (PDF and LaTeX source), figures, Friedman-style HTML table, explainer video |
 | `lean/tables` | model, dynamic-programming and volume-bound theorems, Friedman's tables, optimal strategies, extended tables, four- and five-player p-dependence and uniformity, min-margin counterexamples, locality lemma |
 | `lean/bounds` | two players, the ceiling and g(K), knockout, last game, poset theory for g (ordinal sums, insertion bounds, 0 ≤ log₂K! − g(K) ≤ Σ frac(log₂ i)), g(14) = 35, g(15) = 39, 43 ≤ g(16), 47 ≤ g(17) ≤ 48, pairing-first lemma k + g(k) + f(Y_k + A_m) ≤ g(2k+m) |
-| `lean/liar` | sorting when results can be flipped (exact for K = 3..8; K·e + S(K) ≤ N_K(e) ≤ K·e + K(K−1)/2 for every K) |
+| `lean/liar` | sorting when results can be flipped (exact for K = 3..8; one lie: N_9(1) = 28, N_10(1) = 32; K·e + S(K) ≤ N_K(e) ≤ K·e + K(K−1)/2 for every K) |
 | `lean/three_players` | three-player ranking and best-player theorems |
 | `lean/three_player_winner` | three-player best player: independent-duel reduction, switch points accumulating at p = 2/3, high-p results, best of 3 against e lies in 3e+2 games, p = 2/3 a breakpoint for N = 9..36, no finite threshold description below 2/3 |
 | `lean/exponents` | error-rate bounds and limits for every K |
