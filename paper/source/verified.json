@@ -191,6 +191,69 @@
    "check": "native",
    "place": "open",
    "lean_text": "\\nolinkurl{NoisyTournament.P1.Results.K4_N20_no_common_optimal}, \\nolinkurl{NoisyTournament.P1.Results.K4_N20_best_23_among_910_optimal} in \\nolinkurl{NoisyTournaments/P1/PDepK4.lean}; \\nolinkurl{NoisyTournament.P1.Results.K5_N16_no_common_optimal}, \\nolinkurl{NoisyTournament.P1.Results.K5_N16_best_23_among_910_optimal} in \\nolinkurl{NoisyTournaments/P1/PDepK5.lean}; checker soundness \\nolinkurl{NoisyTournament.P1.lex_pdep} in \\nolinkurl{NoisyTournaments/P1/Lex.lean} and \\nolinkurl{NoisyTournament.ImplP1.lverify_sound} in \\nolinkurl{NoisyTournaments/P1/LexChecker.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "w3switch",
+   "tex": "thmlib/w3switch.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33P2.theta_kbonacci}, \\nolinkurl{MM33P2.theta_strictMonoOn}, \\nolinkurl{MM33P2.theta_tendsto}, \\nolinkurl{MM33P2.w3_switch_points_accumulate} in \\nolinkurl{MM33P2/Theta.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "w3duel",
+   "tex": "thmlib/w3duel.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33P2.lemma1}, \\nolinkurl{MM33P2.piW_eq_sig}, \\nolinkurl{MM33P2.successW_eq_duel}, \\nolinkurl{MM33P2.w3_duel_reduction} in \\nolinkurl{MM33P2/Duel.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "w3thm9",
+   "tex": "thmlib/w3thm9.tex",
+   "check": "kernel",
+   "lean_text": "(i), (ii) \\nolinkurl{MM33P2.thm9_optFirst}, \\nolinkurl{MM33P2.thm9_optGuess}, \\nolinkurl{MM33P2.dp_poly}, \\nolinkurl{MM33P2.mem_optFirst_iff}; (iii) \\nolinkurl{MM33P2.w3_thm9}, \\nolinkurl{MM33P2.w3_thm9_guess}, \\nolinkurl{MM33P2.w3_high_odds}; all in \\nolinkurl{MM33P2/Thm9.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "w3prop6",
+   "tex": "thmlib/w3prop6.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33P2.w3_prop6} in \\nolinkurl{MM33P2/Prop6.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "liarW3",
+   "tex": "thmlib/liarW3.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33P2.liarPickable_three_iff}, \\nolinkurl{MM33P2.liarPickNumber_three} in \\nolinkurl{MM33P2/LiarWin.lean}, with \\nolinkurl{MM33P2/LiarKey.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "gposet",
+   "tex": "thmlib/gposet.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{NoisyTournament.P3.fE_univ}, \\nolinkurl{NoisyTournament.P3.fR_antichain}, \\nolinkurl{NoisyTournament.P3.succ_le_fE_iff}, \\nolinkurl{NoisyTournament.P3.two_pow_fE_le}, \\nolinkurl{NoisyTournament.P3.fE_mono}, \\nolinkurl{NoisyTournament.P3.fR_antitone}, \\nolinkurl{NoisyTournament.P3.fR_swap} in \\nolinkurl{MM33P3/Poset/Basic.lean}; \\nolinkurl{NoisyTournament.P3.canReach_osum}, \\nolinkurl{NoisyTournament.P3.fR_osum}, \\nolinkurl{NoisyTournament.P3.fR_dsum_ge}, \\nolinkurl{NoisyTournament.P3.log_le_M} in \\nolinkurl{MM33P3/Poset/Sum.lean}; \\nolinkurl{NoisyTournament.P3.card_Ext_osum}, \\nolinkurl{NoisyTournament.P3.loss_osum} in \\nolinkurl{MM33P3/Poset/OsumCard.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "gbounds",
+   "tex": "thmlib/gbounds.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{NoisyTournament.P3.gNR_add_ge}, \\nolinkurl{NoisyTournament.P3.fR_insert_ge}, \\nolinkurl{NoisyTournament.P3.gNR_succ_ge} in \\nolinkurl{MM33P3/Poset/Sum.lean}; \\nolinkurl{NoisyTournament.P3.sum_log_le_gNR}, \\nolinkurl{NoisyTournament.P3.loss_bounds}, \\nolinkurl{NoisyTournament.P3.no_constant_c_of} in \\nolinkurl{MM33P3/Poset/Bounds.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked; the last sentence of (iii) also uses Theorem~\\ref{thm:gvalues}, verified with compiled evaluation."
+  },
+  {
+   "id": "uniform",
+   "tex": "thmlib/uniform.tex",
+   "check": "native",
+   "lean_text": "$K=4$: \\nolinkurl{NoisyTournament.P1.Results.K4_uniform} in \\nolinkurl{NoisyTournaments/P1/UniformK4.lean}; $K=5$: \\nolinkurl{NoisyTournament.P1.Results.K5_uniform} in \\nolinkurl{NoisyTournaments/P1/UniformK5.lean}; \\nolinkurl{NoisyTournament.P1.uniform_of_sdDP} in \\nolinkurl{NoisyTournaments/P1/Uniform.lean} and \\nolinkurl{NoisyTournament.P1.netStratVal_le_of_cumv} in \\nolinkurl{NoisyTournaments/P1/Count.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide}).",
+   "place": "open"
+  },
+  {
+   "id": "minmargin",
+   "tex": "thmlib/minmargin.tex",
+   "check": "native",
+   "lean_text": "\\nolinkurl{NoisyTournament.P1.Results.K5_N10_forced_AB}, \\nolinkurl{NoisyTournament.P1.Results.K5_N10_minMargin}, \\nolinkurl{NoisyTournament.P1.Results.K5_N10_not_minMargin}, \\nolinkurl{NoisyTournament.P1.Results.K5_N10_global}, \\nolinkurl{NoisyTournament.P1.Results.K4_N12_forced_BC}, \\nolinkurl{NoisyTournament.P1.Results.K4_N12_minMargin}, \\nolinkurl{NoisyTournament.P1.Results.K4_N12_not_minMargin}, \\nolinkurl{NoisyTournament.P1.Results.K4_N12_global} in \\nolinkurl{NoisyTournaments/P1/MinMargin.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide}).",
+   "place": "open"
+  },
+  {
+   "id": "locality",
+   "tex": "thmlib/locality.tex",
+   "check": "kernel",
+   "place": "open",
+   "lean_text": "in \\nolinkurl{NoisyTournaments/P1/Locality.lean}: \\nolinkurl{NoisyTournament.P1.locality}, \\nolinkurl{NoisyTournament.P1.locality_firstGames}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,

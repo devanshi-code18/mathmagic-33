@@ -1,0 +1,9 @@
+\begin{theorem}[the best next game depends only on the nearby orders]\label{thm:locality}
+Let $K\ge2$, $\frac12\le p<1$ and $r\ge1$. At a position, call the \emph{gap} of an order its number of upsets minus that of a leading order, and the \emph{window of depth $r$} the set of orders with gap at most $r-1$, together with their gaps. If two positions have the same window of depth $r$, then, with $r$ games left:
+(i) every optimal continuation from the first position becomes an optimal continuation from the second after changing only its final guesses;
+(ii) the optimal values of the two positions agree after dividing each by $p^r$ times the likelihood of a leading order;
+(iii) the two positions have the same set of optimal next games.
+\end{theorem}
+\begin{proof}[Proof outline]
+After $r$ more games an order with gap at least $r$ has at least as many upsets as the leading order has then, so at every leaf the best weight is attained by an order of the window. The weights of the orders of the window, divided by $p^r$ times the likelihood of a leading order, depend only on their gaps and on the results of the remaining games. So, for every continuation whose final guesses lie in the window, the two positions have the same normalised value, which gives (i)--(iii).
+\end{proof}

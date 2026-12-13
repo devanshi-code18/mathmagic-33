@@ -1,0 +1,9 @@
+\begin{theorem}[for very likely results the optimal play does not depend on $p$]\label{thm:w3thm9}
+Let $K\ge2$ and fix an objective in which every guess is correct for at most $C\ge1$ orders ($C=1$ for ranking, $C=(K-1)!$ for the winner). Consider any position, after $n$ games, and the recursion of Theorem~\ref{thm:dp}.
+(i) With $r+1$ games left, the set of optimal next games (the games with which some optimal continuation starts) is the same for all $p\in(0,1)$ with $p/q>C\cdot2^{r+1}$; with no games left, the set of optimal guesses is the same for all $p/q>C$.
+(ii) With $r$ games left, the optimal value of the position equals $q^{\,n+r}M(p/q)$ for all $p/q>C\cdot2^r$, for one polynomial $M$ with natural coefficients summing to at most $C\cdot2^r$.
+(iii) For three players and the winner ($C=2$): with $r+1$ games left the optimal next games are the same for all $p/q>2^{r+2}$, and the optimal guesses for all $p/q>2$. One fixed strategy of horizon $N$ is optimal for every $p$ with $p/q>2^{N+1}$, and there $\PW(3,N)=\frac16\,q^NM(p/q)$ for one polynomial $M$ with natural coefficients summing to at most $2^{N+1}$.
+\end{theorem}
+\begin{proof}[Proof outline]
+For a fixed continuation with $r$ games left, each of its $2^r$ leaves contributes the weights of at most $C$ orders, and each weight is $q^{\,n+r}x^m$ with $x=p/q$; so its value is $q^{\,n+r}$ times a polynomial with natural coefficients summing to at most $C\cdot2^r$. Two such polynomials with coefficient sums at most $c\ge1$ are either equal or one is strictly smaller at every $x>c$: compare the highest coefficient in which they differ. Comparing two first games compares sums of two such values, with coefficient sums at most $C\cdot2^{r+1}$, so for $x>C\cdot2^{r+1}$ every comparison, and hence the set of optimal next games, is the same; induction on $r$ gives (ii), and (iii) is the case $K=3$, $C=2$, with the factor $\frac16$ of the uniform prior.
+\end{proof}

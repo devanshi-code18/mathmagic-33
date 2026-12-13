@@ -19,6 +19,9 @@ $g(K)$ & 1&2$^\dagger$&4$^\dagger$&6$^\dagger$&9$^\dagger$&11$^\dagger$&14$^\dag
 \end{center}
 So, for example, with seven players the best ranking success is exactly $(4/3)^N/7!$ for up to $11$ games.
 
+\subsection{The structure of $g$}
+$g(K)$ is one case of a quantity defined for any partial knowledge: for the set of orders still possible, $f$ is the largest number of further games that can all be non-redundant, and $g(K)$ is $f$ of all $K!$ orders. Knowing more never allows more non-redundant games. If the known results split the players into groups stacked entirely above one another, the non-redundant games of the groups simply add up. Merging separate groups gives extra games: adding one new player to $K$ adds at least $\lfloor\log_2(K+1)\rfloor$, by binary insertion. Hence $g(K)\ge\sum_{i\le K}\lfloor\log_2i\rfloor$, the gap $\log_2K!-g(K)$ lies between $0$ and $\sum_{i\le K}\mathrm{frac}(\log_2i)$, and no formula $g(K)=\lfloor\log_2(K!/c)\rfloor$ with a constant $c$ fits every $K\ge3$ (Theorems~\ref{thm:gposet} and~\ref{thm:gbounds}).
+
 \subsection{Ranking three players: chase the runner-up}
 Keep a running count of upsets for each of the six orders. The \emph{leader} is the order with the fewest upsets; the \emph{runners-up} are the orders with the next fewest.
 \begin{quote}
@@ -55,6 +58,12 @@ For three players and $p\ge2/3$ (Friedman's case included) the end of an optimal
 
 For smaller $p$ the last game does depend on $p$. After A has beaten B in each of the first $k$ games, with one game left, every game is equally good exactly when $x^k-2x^{k-1}+1\le0$ for $x=p/q$, and otherwise only A vs C is optimal (Theorem~\ref{thm:w3thm4}); for $k=3$ the switch is at the golden ratio, $p=(\sqrt5-1)/2\approx0.618$.
 
+These switch points form an infinite increasing sequence: after A has beaten B $k$ times the last game switches at $p_k=\theta_k/(1+\theta_k)$, where $\theta_k$ solves $x^{k-1}=x^{k-2}+\dots+x+1$ ($\theta_3$ is the golden ratio), and the $p_k$ increase to $2/3$ (Theorem~\ref{thm:w3switch}).
+
+For three players, guessing the winner is a problem about three separate duels. Given the results, the chance that a player is best depends only on the net head-to-head records $d_{ij}$, through $\pi_{ij}=x^{d_{ij}}/(1+x^{d_{ij}})$ with $x=p/q$, and the optimal winner success is $4/3$ times the best expected value of $\max_y\pi_{yz}\pi_{yv}$ in a model where each pair has its own random favourite (Theorem~\ref{thm:w3duel}).
+
+When upsets are very unlikely the optimal play no longer depends on $p$: with $r$ games left after the next one, the best next games are the same for all $p/q>C\cdot2^{r+1}$, where $C$ is the largest number of orders for which one guess can be right ($1$ for ranking, $(K-1)!$ for the winner); this holds for every $K$ (Theorem~\ref{thm:w3thm9}). For three players and $p/q>2^{N+1}$ one fixed tournament is optimal, and it names the best player correctly whenever there are at most $\lfloor(N-2)/3\rfloor$ upsets, the most that any tournament can guarantee (Theorem~\ref{thm:w3prop6}).
+
 \subsection{Guessing the winner: a knockout start}
 Splitting $2m$ players into $m$ first-round pairs and then playing optimally among the $m$ winners gives exactly $p$ times the $m$-player optimum with $N-m$ games (Theorem~\ref{thm:knockout}): the best player survives the first round with probability $p$, and the winners are then a fresh $m$-player problem. For four players and three games (``A vs B, C vs D, winners play'') this gives $\frac23\cdot\frac23=\frac49$, which is Friedman's verified value (Table~\ref{tab:verW}).
 
@@ -64,6 +73,8 @@ Suppose an adversary may flip the result of at most $e$ games (equivalently, at 
 For $K=2,\dots,8$ the classical sorting numbers $S(K)=1,3,5,7,10,13,16$, re-verified here (Theorem~\ref{thm:liarS}), turn this into at least $2e+1$, $3e+3$, $4e+5$, $5e+7$, $6e+10$, $7e+13$ and $8e+16$ games.
 
 For three to eight players this is exact: $3e+3$, $4e+5$, $5e+7$, $6e+10$, $7e+13$ and $8e+16$ games always suffice (Theorems~\ref{thm:liarK3},~\ref{thm:liarK4} and~\ref{thm:liarK567}); each extra lie costs exactly $K$ games. For three players the rule is simple: keep the leading order, the one with the fewest upsets; of its two neighbouring pairs (top against middle, middle against bottom), play the pair whose head-to-head record is closer. With $e=0$ this is three games: A vs B; then one of them against C; then, if two players are still tied for a place they play each other, and if the order is already settled a neighbouring pair plays again. Each further possible lie costs exactly three more games.
+
+Picking only the best of three players against $e$ lies takes exactly $3e+2$ games, one fewer than ranking them: always play two players that each still have at most $e$ losses, and at the end name the only player with at most $e$ losses (Theorem~\ref{thm:liarW3}).
 
 \subsection{Many games}
 With random upsets the error of any schedule shrinks at most geometrically: no strategy, for ranking or for the winner, can make the error smaller than about $e^{-N\C_{1/K}(p)}$, where $\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big)$ (Theorem~\ref{thm:explower}). In words: each extra game can shrink the error by at most a factor of about $p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}$, which for three players at $p=2/3$ is $(2^{1/3}+2^{2/3})/3\approx0.949$.

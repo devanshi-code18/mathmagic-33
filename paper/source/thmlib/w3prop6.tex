@@ -1,0 +1,6 @@
+\begin{theorem}[three players: near $p=1$ the optimal tournament tolerates the most upsets]\label{thm:w3prop6}
+Let $K=3$, $N\ge2$ and $e=\lfloor(N-2)/3\rfloor$. Write the winner success of a strategy as $\frac16\sum_{j=0}^Na_j\,p^{N-j}q^j$, where $a_j$ is the number of pairs (order, result sequence) with exactly $j$ upsets for the order at which the guess is that order's best player. Some strategy is optimal for every $p$ with $p/q>2^{N+1}$; every strategy that is optimal for all $p$ beyond some odds has the same coefficients $a_j$; and they satisfy $a_j=6\binom Nj$ for every $j\le e$ and $a_{e+1}<6\binom N{e+1}$.
+\end{theorem}
+\begin{proof}[Proof outline]
+For every strategy and every order exactly $\binom Nj$ result sequences have $j$ upsets, so $a_j\le6\binom Nj$, with equality for all $j\le e'$ iff the strategy names the best player whenever there are at most $e'$ upsets. As $p\to1$ the success is decided by the coefficient vector $(a_0,a_1,\dots)$ in lexicographic order, so the strategies optimal near $p=1$ (Theorem~\ref{thm:w3thm9}) are exactly those with the lexicographically largest vector. By Theorem~\ref{thm:liarW3}, a strategy correct against $e'$ upsets exists iff $3e'+2\le N$, that is iff $e'\le e$; hence the largest vector has $a_j=6\binom Nj$ for $j\le e$ and $a_{e+1}<6\binom N{e+1}$.
+\end{proof}

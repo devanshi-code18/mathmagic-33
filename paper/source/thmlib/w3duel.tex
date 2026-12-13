@@ -1,0 +1,12 @@
+\begin{theorem}[three players: the winner problem is a problem of three duels]\label{thm:w3duel}
+Let $K=3$, $0<p<1$, $q=1-p$ and $x=p/q$. For the results $\omega$ of any strategy let $w_{ij}$ be the number of wins of $i$ over $j$, $d_{ij}=w_{ij}-w_{ji}$, $L(i,j)=p^{w_{ij}}q^{w_{ji}}$ and
+\[
+\pi_{ij}=\frac{L(i,j)}{L(i,j)+L(j,i)}=\frac{x^{d_{ij}}}{1+x^{d_{ij}}} .
+\]
+(i) For distinct players $y,z,v$: $\ \Pr[y\text{ is best}\mid\omega]=\dfrac{\pi_{yz}\,\pi_{yv}}{1-(\pi_{AB}\pi_{BC}\pi_{CA}+\pi_{BA}\pi_{CB}\pi_{AC})}$.
+(ii) In the \emph{duel model} each of the three pairs has a favourite, the eight choices of favourites (cyclic ones included) are equally likely, each game is won by its pair's favourite with probability $p$, and a guess $y$ is correct iff $y$ is the favourite in both of its pairs. For every strategy, the winner success equals $\frac43$ times its success in the duel model.
+(iii) Consequently $\PW(3,N)=\frac43\max_t\mathbb E_D\big[\max_y\pi_{yz}\pi_{yv}\big]$, the maximum over all strategies $t$ of horizon $N$ and the expectation over the results in the duel model ($z,v$ the other two players).
+\end{theorem}
+\begin{proof}
+For an order $\sigma$, $\Pr[\omega\mid\sigma]$ is the product over the three pairs of $L(i,j)$, with $i$ the better player of the pair in $\sigma$. Summing over all eight orientations of the three pairs gives $\prod_{\text{pairs}}\big(L(i,j)+L(j,i)\big)$; the six orders are the eight orientations minus the two cyclic ones, and the two orders with $y$ on top contribute $L(y,z)L(y,v)\big(L(z,v)+L(v,z)\big)$. Dividing numerator and denominator by $\prod_{\text{pairs}}(L(i,j)+L(j,i))$ gives (i). In the duel model the probability of $\omega$ is $\frac18\prod_{\text{pairs}}(L(i,j)+L(j,i))$ and the probability that $y$ is favoured in both its pairs and $\omega$ occurs is $\frac18L(y,z)L(y,v)(L(z,v)+L(v,z))$, while in the problem's model it is $\frac16$ times the same product; so every leaf contributes $\frac86=\frac43$ times as much, which is (ii). In the duel model the best guess at a leaf is a $y$ maximizing $\pi_{yz}\pi_{yv}$, which gives (iii).
+\end{proof}

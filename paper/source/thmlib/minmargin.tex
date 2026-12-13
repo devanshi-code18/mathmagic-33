@@ -1,0 +1,8 @@
+\begin{theorem}[chasing the closest rival is not optimal for four or five players]\label{thm:minmargin}
+Give a game the margin $0$ if two orders with the fewest upsets rank its players differently, and otherwise the smallest excess of upsets, over the leading order, of an order that ranks its players the other way (for $K=3$ this is half the margin of Definition~\ref{def:margin}). Let $\frac12<p<1$.
+(i) Five players: after B$>$A, C$>$B, D$>$B, E$>$B, E$>$C, with five games left, every optimal continuation starts with A--B, while the games of minimum margin are exactly C--D and D--E. So every optimal strategy of $10$ games that opens with these five games and results plays a game that is not of minimum margin.
+(ii) Four players: after B beats A three times and C beats B, with eight games left, every optimal continuation starts with B--C, while the games of minimum margin are exactly A--D, B--D and C--D. So every optimal strategy of $12$ games that opens this way plays a game that is not of minimum margin.
+\end{theorem}
+\begin{proof}[Proof outline]
+The margins at the two positions are computed directly. For the continuations, a checker over net-result states run by compiled code, with the domination argument of Theorem~\ref{thm:uniform} proved in the kernel, shows that at every $p\in(\frac12,1)$ every game other than A--B (respectively B--C) is strictly worse; the statement for full strategies follows because every position reached with positive probability must be played optimally.
+\end{proof}

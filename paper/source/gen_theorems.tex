@@ -91,7 +91,7 @@ There is one pair, so every strategy plays A--B in all $N$ games and differs onl
 \end{proof}
 
 
-\begin{definition}[$g(K)$]
+\begin{definition}[$g(K)$]\label{def:g}
 A game is \emph{redundant} if its two players are already ordered by the transitive closure of the earlier results. $g(K)$ is the largest $n$ such that some strategy plays $n$ games without a redundant game on any branch. Equivalently (and this is the form used in the proofs): $n$ more games can be played non-redundantly from a set $E$ of orders consistent with the results if $n=0$ and $E\ne\emptyset$, or some pair $i,j$ splits $E$ into two parts from each of which $n-1$ more games can be played non-redundantly; $g(K)$ is the largest $n$ for which this holds from the set of all $K!$ orders.
 \end{definition}
 
@@ -116,6 +116,32 @@ $g(K)=1,2,4,6,9,11,14,18,21,24,28,31$ for $K=2,\dots,13$. Hence, by Theorem~\ref
 Lower bounds: for each $K$ a certificate describes a strategy that plays $g(K)$ games, none of them redundant, on every branch; a checker proved sound for every input confirms it. Upper bounds: for $K=2,3,4,5,6,9,10,12$ the value equals $\lfloor\log_2K!\rfloor$, and $2^{g(K)}\le K!$ (Theorem~\ref{thm:bound}(iii)) gives $g(K)\le\lfloor\log_2K!\rfloor$. For $K=7,8,11,13$ the value is one less than $\lfloor\log_2K!\rfloor$, and a negative certificate shows that no strategy plays $g(K)+1$ non-redundant games on every branch; for $K=13$ this certificate has $5{,}018{,}032$ entries and is checked in six parts, combined by a kernel-checked theorem. The certificate checks are run by compiled code; $g(2)=1$ is checked entirely in the kernel.
 \end{proof}
 \noindent From these values: $g(K)=\lfloor\log_2K!\rfloor$ for $K=2,\dots,6,9,10,12$, and $g(K)=\lfloor\log_2K!\rfloor-1$ for $K=7,8,11,13$.
+
+
+\begin{theorem}[non-redundant depth of partial orders]\label{thm:gposet}
+For a nonempty set $E$ of orders let $f(E)$ be the largest $n$ such that $n$ games can be played with no redundant game on any branch, starting from $E$ (Definition~\ref{def:g}), and for a partial order $P$ on the players let $f(P)=f(\mathrm{Ext}(P))$, where $\mathrm{Ext}(P)$ is the set of linear extensions of $P$ and $e(P)=|\mathrm{Ext}(P)|$. So $g(K)=f(\text{all }K!\text{ orders})=f(\text{the empty order})$.
+(i) $f(E)\ge k+1$ iff some game $i$--$j$ has both results consistent with some order of $E$ and both resulting sets have $f\ge k$; $2^{f(E)}\le|E|$; $E\subseteq E'$ implies $f(E)\le f(E')$; and adding relations to $P$ never raises $f(P)$.
+(ii) If an automorphism of $P$ swaps $a$ and $b$, and $a<b$ is consistent with $P$, then both results of the game $a$--$b$ leave the same $f$, and $f(P)\ge1+f(P+(a<b))$.
+(iii) For the ordinal sum $P\oplus Q$ (every element of $P$ below every element of $Q$): $f(P\oplus Q)=f(P)+f(Q)$ and $e(P\oplus Q)=e(P)\,e(Q)$, so the loss $\lambda(P)=\log_2e(P)-f(P)$ is additive: $\lambda(P\oplus Q)=\lambda(P)+\lambda(Q)$.
+(iv) For the disjoint union $P+Q$: $f(P+Q)\ge f(P)+f(Q)+M(|P|,|Q|)$, where $M(a,b)$ is $f$ of two disjoint chains of $a$ and $b$ elements; and $M(n,1)\ge\lfloor\log_2(n+1)\rfloor$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.P3.fE_univ}, \nolinkurl{NoisyTournament.P3.fR_antichain}, \nolinkurl{NoisyTournament.P3.succ_le_fE_iff}, \nolinkurl{NoisyTournament.P3.two_pow_fE_le}, \nolinkurl{NoisyTournament.P3.fE_mono}, \nolinkurl{NoisyTournament.P3.fR_antitone}, \nolinkurl{NoisyTournament.P3.fR_swap} in \nolinkurl{MM33P3/Poset/Basic.lean}; \nolinkurl{NoisyTournament.P3.canReach_osum}, \nolinkurl{NoisyTournament.P3.fR_osum}, \nolinkurl{NoisyTournament.P3.fR_dsum_ge}, \nolinkurl{NoisyTournament.P3.log_le_M} in \nolinkurl{MM33P3/Poset/Sum.lean}; \nolinkurl{NoisyTournament.P3.card_Ext_osum}, \nolinkurl{NoisyTournament.P3.loss_osum} in \nolinkurl{MM33P3/Poset/OsumCard.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+(i) is the definition, the counting argument of Theorem~\ref{thm:bound}(iii), and the observation that a non-redundant strategy for a set stays non-redundant for a larger set. (ii) The automorphism maps the extensions of $P+(a<b)$ onto those of $P+(b<a)$. (iii) A game between the two blocks is redundant, so every non-redundant game lies inside one block, and the games inside the two blocks do not interact; a depth $k$ is reachable iff $k=k_1+k_2$ with $k_1$ reachable in $P$ and $k_2$ in $Q$. (iv) Play an optimal non-redundant strategy inside $P$, then one inside $Q$; on every branch the remaining orders include all interleavings of one order of each block, so by (i) at least $M(|P|,|Q|)$ further non-redundant games are possible. Binary insertion of one element into a chain of $n$ keeps both results of each game consistent for $\lfloor\log_2(n+1)\rfloor$ games.
+\end{proof}
+
+
+\begin{theorem}[bounds on $g$]\label{thm:gbounds}
+(i) $g(a+b)\ge g(a)+g(b)+M(a,b)$, and $g(K+1)\ge g(K)+\lfloor\log_2(K+1)\rfloor$.
+(ii) $\sum_{i=1}^K\lfloor\log_2i\rfloor\le g(K)$, and $0\le\log_2K!-g(K)\le\sum_{i=1}^K\mathrm{frac}(\log_2i)$, where $\mathrm{frac}$ is the fractional part.
+(iii) If $g(9)=18$ and $g(13)=31$, there is no real $c$ with $g(K)=\lfloor\log_2(K!/c)\rfloor$ for every $K\ge3$. With the values of Theorem~\ref{thm:gvalues}, there is no such $c$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.P3.gNR_add_ge}, \nolinkurl{NoisyTournament.P3.fR_insert_ge}, \nolinkurl{NoisyTournament.P3.gNR_succ_ge} in \nolinkurl{MM33P3/Poset/Sum.lean}; \nolinkurl{NoisyTournament.P3.sum_log_le_gNR}, \nolinkurl{NoisyTournament.P3.loss_bounds}, \nolinkurl{NoisyTournament.P3.no_constant_c_of} in \nolinkurl{MM33P3/Poset/Bounds.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked; the last sentence of (iii) also uses Theorem~\ref{thm:gvalues}, verified with compiled evaluation.}\par
+
+\begin{proof}
+(i) is Theorem~\ref{thm:gposet}(iv) for empty orders, with $M(K,1)\ge\lfloor\log_2(K+1)\rfloor$. Iterating from $g(1)=0$ gives the lower bound in (ii); then $\log_2K!-g(K)\le\sum_i(\log_2i-\lfloor\log_2i\rfloor)$, and $\log_2K!-g(K)\ge0$ is Theorem~\ref{thm:bound}(iii). (iii) $g(9)=18$ forces $c\in(9!/2^{19},\,9!/2^{18}]\subseteq(0.69,\,1.39]$, and $g(13)=31$ forces $c\in(13!/2^{32},\,13!/2^{31}]\subseteq(1.44,\,2.90]$; the two intervals are disjoint.
+\end{proof}
 
 
 \begin{theorem}[the last game]\label{thm:last}
@@ -238,6 +264,55 @@ An order with A above B has no upsets and weight $p^k$; an order with B above A 
 \end{proof}
 
 
+\begin{theorem}[three players: the switch points accumulate at $p=2/3$]\label{thm:w3switch}
+For $k\ge3$ let $\theta_k$ be the unique root in $(1,\infty)$ of $x^{k-1}=x^{k-2}+\dots+x+1$; then $1<\theta_k<2$ and $\theta_k$ is also a root of $x^k-2x^{k-1}+1$. Let $p_k=\theta_k/(1+\theta_k)$. Then $\frac12<p_k<\frac23$, the sequence $p_k$ is strictly increasing, and $p_k\to\frac23$. After A has beaten B in each of the first $k\ge3$ games, with one game left, for every $p\in(\frac12,1)$: if $p\le p_k$ every game is an optimal last game, and if $p>p_k$ exactly the game A--C is.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.theta_kbonacci}, \nolinkurl{MM33P2.theta_strictMonoOn}, \nolinkurl{MM33P2.theta_tendsto}, \nolinkurl{MM33P2.w3_switch_points_accumulate} in \nolinkurl{MM33P2/Theta.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+By Theorem~\ref{thm:w3thm4}, with $x=p/q>1$, every game is optimal iff $x^k-2x^{k-1}+1=(x-1)(x^{k-1}-x^{k-2}-\dots-x-1)\le0$, and otherwise only A--C is. Dividing by $x^{k-1}$, the second factor is at most $0$ iff $\phi_{k-1}(x):=x^{-1}+x^{-2}+\dots+x^{-(k-1)}\ge1$; $\phi_{k-1}$ is strictly decreasing on $(0,\infty)$, equals $k-1\ge2$ at $x=1$ and is less than $1$ at $x=2$, so this holds iff $x\le\theta_k$, i.e.\ $p\le p_k$. Since $\phi_k=\phi_{k-1}+x^{-k}>\phi_{k-1}$, the root of $\phi_k=1$ lies to the right of the root of $\phi_{k-1}=1$, so $\theta_k$ is strictly increasing. From $\theta_k^{k-1}(\theta_k-2)=-1$ we get $2-\theta_k=\theta_k^{1-k}\le\theta_3^{1-k}\to0$, so $\theta_k\to2$. Finally $x\mapsto x/(1+x)$ is strictly increasing and maps $1,2$ to $\frac12,\frac23$.
+\end{proof}
+
+
+\begin{theorem}[three players: the winner problem is a problem of three duels]\label{thm:w3duel}
+Let $K=3$, $0<p<1$, $q=1-p$ and $x=p/q$. For the results $\omega$ of any strategy let $w_{ij}$ be the number of wins of $i$ over $j$, $d_{ij}=w_{ij}-w_{ji}$, $L(i,j)=p^{w_{ij}}q^{w_{ji}}$ and
+\[
+\pi_{ij}=\frac{L(i,j)}{L(i,j)+L(j,i)}=\frac{x^{d_{ij}}}{1+x^{d_{ij}}} .
+\]
+(i) For distinct players $y,z,v$: $\ \Pr[y\text{ is best}\mid\omega]=\dfrac{\pi_{yz}\,\pi_{yv}}{1-(\pi_{AB}\pi_{BC}\pi_{CA}+\pi_{BA}\pi_{CB}\pi_{AC})}$.
+(ii) In the \emph{duel model} each of the three pairs has a favourite, the eight choices of favourites (cyclic ones included) are equally likely, each game is won by its pair's favourite with probability $p$, and a guess $y$ is correct iff $y$ is the favourite in both of its pairs. For every strategy, the winner success equals $\frac43$ times its success in the duel model.
+(iii) Consequently $\PW(3,N)=\frac43\max_t\mathbb E_D\big[\max_y\pi_{yz}\pi_{yv}\big]$, the maximum over all strategies $t$ of horizon $N$ and the expectation over the results in the duel model ($z,v$ the other two players).
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.lemma1}, \nolinkurl{MM33P2.piW_eq_sig}, \nolinkurl{MM33P2.successW_eq_duel}, \nolinkurl{MM33P2.w3_duel_reduction} in \nolinkurl{MM33P2/Duel.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+For an order $\sigma$, $\Pr[\omega\mid\sigma]$ is the product over the three pairs of $L(i,j)$, with $i$ the better player of the pair in $\sigma$. Summing over all eight orientations of the three pairs gives $\prod_{\text{pairs}}\big(L(i,j)+L(j,i)\big)$; the six orders are the eight orientations minus the two cyclic ones, and the two orders with $y$ on top contribute $L(y,z)L(y,v)\big(L(z,v)+L(v,z)\big)$. Dividing numerator and denominator by $\prod_{\text{pairs}}(L(i,j)+L(j,i))$ gives (i). In the duel model the probability of $\omega$ is $\frac18\prod_{\text{pairs}}(L(i,j)+L(j,i))$ and the probability that $y$ is favoured in both its pairs and $\omega$ occurs is $\frac18L(y,z)L(y,v)(L(z,v)+L(v,z))$, while in the problem's model it is $\frac16$ times the same product; so every leaf contributes $\frac86=\frac43$ times as much, which is (ii). In the duel model the best guess at a leaf is a $y$ maximizing $\pi_{yz}\pi_{yv}$, which gives (iii).
+\end{proof}
+
+
+\begin{theorem}[for very likely results the optimal play does not depend on $p$]\label{thm:w3thm9}
+Let $K\ge2$ and fix an objective in which every guess is correct for at most $C\ge1$ orders ($C=1$ for ranking, $C=(K-1)!$ for the winner). Consider any position, after $n$ games, and the recursion of Theorem~\ref{thm:dp}.
+(i) With $r+1$ games left, the set of optimal next games (the games with which some optimal continuation starts) is the same for all $p\in(0,1)$ with $p/q>C\cdot2^{r+1}$; with no games left, the set of optimal guesses is the same for all $p/q>C$.
+(ii) With $r$ games left, the optimal value of the position equals $q^{\,n+r}M(p/q)$ for all $p/q>C\cdot2^r$, for one polynomial $M$ with natural coefficients summing to at most $C\cdot2^r$.
+(iii) For three players and the winner ($C=2$): with $r+1$ games left the optimal next games are the same for all $p/q>2^{r+2}$, and the optimal guesses for all $p/q>2$. One fixed strategy of horizon $N$ is optimal for every $p$ with $p/q>2^{N+1}$, and there $\PW(3,N)=\frac16\,q^NM(p/q)$ for one polynomial $M$ with natural coefficients summing to at most $2^{N+1}$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} (i), (ii) \nolinkurl{MM33P2.thm9_optFirst}, \nolinkurl{MM33P2.thm9_optGuess}, \nolinkurl{MM33P2.dp_poly}, \nolinkurl{MM33P2.mem_optFirst_iff}; (iii) \nolinkurl{MM33P2.w3_thm9}, \nolinkurl{MM33P2.w3_thm9_guess}, \nolinkurl{MM33P2.w3_high_odds}; all in \nolinkurl{MM33P2/Thm9.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+For a fixed continuation with $r$ games left, each of its $2^r$ leaves contributes the weights of at most $C$ orders, and each weight is $q^{\,n+r}x^m$ with $x=p/q$; so its value is $q^{\,n+r}$ times a polynomial with natural coefficients summing to at most $C\cdot2^r$. Two such polynomials with coefficient sums at most $c\ge1$ are either equal or one is strictly smaller at every $x>c$: compare the highest coefficient in which they differ. Comparing two first games compares sums of two such values, with coefficient sums at most $C\cdot2^{r+1}$, so for $x>C\cdot2^{r+1}$ every comparison, and hence the set of optimal next games, is the same; induction on $r$ gives (ii), and (iii) is the case $K=3$, $C=2$, with the factor $\frac16$ of the uniform prior.
+\end{proof}
+
+
+\begin{theorem}[three players: near $p=1$ the optimal tournament tolerates the most upsets]\label{thm:w3prop6}
+Let $K=3$, $N\ge2$ and $e=\lfloor(N-2)/3\rfloor$. Write the winner success of a strategy as $\frac16\sum_{j=0}^Na_j\,p^{N-j}q^j$, where $a_j$ is the number of pairs (order, result sequence) with exactly $j$ upsets for the order at which the guess is that order's best player. Some strategy is optimal for every $p$ with $p/q>2^{N+1}$; every strategy that is optimal for all $p$ beyond some odds has the same coefficients $a_j$; and they satisfy $a_j=6\binom Nj$ for every $j\le e$ and $a_{e+1}<6\binom N{e+1}$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.w3_prop6} in \nolinkurl{MM33P2/Prop6.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+For every strategy and every order exactly $\binom Nj$ result sequences have $j$ upsets, so $a_j\le6\binom Nj$, with equality for all $j\le e'$ iff the strategy names the best player whenever there are at most $e'$ upsets. As $p\to1$ the success is decided by the coefficient vector $(a_0,a_1,\dots)$ in lexicographic order, so the strategies optimal near $p=1$ (Theorem~\ref{thm:w3thm9}) are exactly those with the lexicographically largest vector. By Theorem~\ref{thm:liarW3}, a strategy correct against $e'$ upsets exists iff $3e'+2\le N$, that is iff $e'\le e$; hence the largest vector has $a_j=6\binom Nj$ for $j\le e$ and $a_{e+1}<6\binom N{e+1}$.
+\end{proof}
+
+
 \begin{theorem}[liar lower bound]\label{thm:liarlower}
 For every $K\ge2$ and every $e\ge0$: $\ Ke+S(K)\le N_K(e)$, with $N_K(e)$ and $S(K)$ as defined in Section~\ref{sec:problem}.
 \end{theorem}
@@ -315,6 +390,16 @@ For every $e\ge0$: $N_5(e)=5e+7$, $N_6(e)=6e+10$, $N_7(e)=7e+13$ and $N_8(e)=8e+
 
 \begin{proof}[Proof outline]
 The lower bounds are Corollary~\ref{cor:liarS}. The upper bounds use the same sign-mask policy and the same potential argument as Theorem~\ref{thm:liarK4}, with a certificate on the reachable masks for each $K\in\{5,6,7,8\}$ whose maximum is $S(K)=7,10,13,16$. The abstraction and the checkers that read the certificates are proved sound in the kernel; the evaluation of the certificates uses compiled code. For $K=8$ the checker visits all $1{,}937{,}327$ positive masks and $14{,}006{,}790$ zero-phase rows, with no pruning.
+\end{proof}
+
+
+\begin{theorem}[picking the best of three against $e$ lies]\label{thm:liarW3}
+For all $e,N\ge0$: some strategy of horizon $N$ names the best player correctly for every order and every result sequence with at most $e$ upsets for that order if and only if $N\ge3e+2$. So the least such $N$ is $3e+2$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.liarPickable_three_iff}, \nolinkurl{MM33P2.liarPickNumber_three} in \nolinkurl{MM33P2/LiarWin.lean}, with \nolinkurl{MM33P2/LiarKey.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+\emph{Upper bound.} Count the losses of each player and always play two players that each have at most $e$ losses (while two such players exist); at the end name a player with at most $e$ losses. The best player loses only upset games, so it never has more than $e$ losses. A player is no longer played once it has $e+1$ losses, so after $3e+2$ games two players with at most $e$ losses each would account for at most $2e+(e+1)=3e+1$ losses, which is impossible: the best player is the only one left with at most $e$ losses. \emph{Lower bound.} With $N\le3e+1$ games an adversary, answering each game as the current situation requires, keeps two orders with different best players both consistent with the results up to $e$ upsets, so every strategy fails for one of them.
 \end{proof}
 
 

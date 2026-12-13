@@ -1,3 +1,13 @@
+\begin{theorem}[for few games one schedule is optimal for every $p$]\label{thm:uniform}
+For $K=4$ and every $N\le18$, and for $K=5$ and every $N\le14$, there is one ranking strategy of horizon $N$ that is optimal at every $p\in[\frac12,1]$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} $K=4$: \nolinkurl{NoisyTournament.P1.Results.K4_uniform} in \nolinkurl{NoisyTournaments/P1/UniformK4.lean}; $K=5$: \nolinkurl{NoisyTournament.P1.Results.K5_uniform} in \nolinkurl{NoisyTournaments/P1/UniformK5.lean}; \nolinkurl{NoisyTournament.P1.uniform_of_sdDP} in \nolinkurl{NoisyTournaments/P1/Uniform.lean} and \nolinkurl{NoisyTournament.P1.netStratVal_le_of_cumv} in \nolinkurl{NoisyTournaments/P1/Count.lean} (kernel-checked); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+If, for every $e$, a strategy decodes correctly at least as many pairs (order, result sequence) with at most $e$ upsets as another strategy does, then it is at least as good at every $p\in[\frac12,1]$; this domination lemma, and the fact that a strategy choosing a dominating game at every state is optimal at every such $p$, are proved in the kernel. A checker over net-result states, run by compiled code, confirms that a dominating game exists at every state for these $K$ and $N$.
+\end{proof}
+
+
 \begin{theorem}[for four and five players the optimal schedule depends on $p$]\label{thm:pdep}
 Call a ranking strategy of horizon $N$ \emph{optimal at $p$} if no strategy of horizon $N$ has larger success at win probability $p$. For $K=4$, $N=20$ and for $K=5$, $N=16$, no strategy is optimal both at $p=2/3$ and at $p=9/10$. More precisely, among the strategies optimal at $p=9/10$ the best success at $p=2/3$ is $32683524096/(4!\cdot3^{20})$ for $K=4$, $N=20$, below the optimum $32684048384/(4!\cdot3^{20})$, and $666386432/(5!\cdot3^{16})$ for $K=5$, $N=16$, below the optimum $666484736/(5!\cdot3^{16})$.
 \end{theorem}
@@ -5,5 +15,30 @@ Call a ranking strategy of horizon $N$ \emph{optimal at $p$} if no strategy of h
 
 \begin{proof}[Proof outline]
 Every node of a strategy tree is reached with positive probability, so a strategy is optimal at $p=9/10$ exactly when it plays an optimal game at every node. A lexicographic form of the dynamic program of Theorem~\ref{thm:dp} therefore maximizes the success at $9/10$ first and, among the maximizers, the success at $2/3$; its value at the root is the best success at $2/3$ among strategies optimal at $9/10$. A checker for this lexicographic recursion, proved sound in the kernel, confirms the stated values by compiled evaluation, and the optima at $2/3$ are those of Theorem~\ref{thm:ext}. The best value is strictly below the optimum at $2/3$, so no strategy is optimal at both.
+\end{proof}
+
+
+\begin{theorem}[chasing the closest rival is not optimal for four or five players]\label{thm:minmargin}
+Give a game the margin $0$ if two orders with the fewest upsets rank its players differently, and otherwise the smallest excess of upsets, over the leading order, of an order that ranks its players the other way (for $K=3$ this is half the margin of Definition~\ref{def:margin}). Let $\frac12<p<1$.
+(i) Five players: after B$>$A, C$>$B, D$>$B, E$>$B, E$>$C, with five games left, every optimal continuation starts with A--B, while the games of minimum margin are exactly C--D and D--E. So every optimal strategy of $10$ games that opens with these five games and results plays a game that is not of minimum margin.
+(ii) Four players: after B beats A three times and C beats B, with eight games left, every optimal continuation starts with B--C, while the games of minimum margin are exactly A--D, B--D and C--D. So every optimal strategy of $12$ games that opens this way plays a game that is not of minimum margin.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.P1.Results.K5_N10_forced_AB}, \nolinkurl{NoisyTournament.P1.Results.K5_N10_minMargin}, \nolinkurl{NoisyTournament.P1.Results.K5_N10_not_minMargin}, \nolinkurl{NoisyTournament.P1.Results.K5_N10_global}, \nolinkurl{NoisyTournament.P1.Results.K4_N12_forced_BC}, \nolinkurl{NoisyTournament.P1.Results.K4_N12_minMargin}, \nolinkurl{NoisyTournament.P1.Results.K4_N12_not_minMargin}, \nolinkurl{NoisyTournament.P1.Results.K4_N12_global} in \nolinkurl{NoisyTournaments/P1/MinMargin.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+The margins at the two positions are computed directly. For the continuations, a checker over net-result states run by compiled code, with the domination argument of Theorem~\ref{thm:uniform} proved in the kernel, shows that at every $p\in(\frac12,1)$ every game other than A--B (respectively B--C) is strictly worse; the statement for full strategies follows because every position reached with positive probability must be played optimally.
+\end{proof}
+
+
+\begin{theorem}[the best next game depends only on the nearby orders]\label{thm:locality}
+Let $K\ge2$, $\frac12\le p<1$ and $r\ge1$. At a position, call the \emph{gap} of an order its number of upsets minus that of a leading order, and the \emph{window of depth $r$} the set of orders with gap at most $r-1$, together with their gaps. If two positions have the same window of depth $r$, then, with $r$ games left:
+(i) every optimal continuation from the first position becomes an optimal continuation from the second after changing only its final guesses;
+(ii) the optimal values of the two positions agree after dividing each by $p^r$ times the likelihood of a leading order;
+(iii) the two positions have the same set of optimal next games.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{NoisyTournaments/P1/Locality.lean}: \nolinkurl{NoisyTournament.P1.locality}, \nolinkurl{NoisyTournament.P1.locality_firstGames}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+After $r$ more games an order with gap at least $r$ has at least as many upsets as the leading order has then, so at every leaf the best weight is attained by an order of the window. The weights of the orders of the window, divided by $p^r$ times the likelihood of a leading order, depend only on their gaps and on the results of the remaining games. So, for every continuation whose final guesses lie in the window, the two positions have the same normalised value, which gives (i)--(iii).
 \end{proof}
 
