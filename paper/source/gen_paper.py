@@ -8,7 +8,7 @@ T = {(v['obj'], v['K'], v['N']): F(v['num'], v['den']) for v in vals}
 FR = {(v['obj'], v['K'], v['N']) for v in vals if v['friedman']}
 CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds',
          'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3prop6', 'w3break', 'relaxed', 'k3liar',
-         'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarW3', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
+         'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarUpper', 'liarW3', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
 thms = sorted(V['theorems'], key=lambda t: CANON.index(t['id']) if t['id'] in CANON else 99)
 ids = [t['id'] for t in thms]
 has = lambda i: i in ids
@@ -75,6 +75,8 @@ for i in order:
             s += "\n" + open('plainlib/liarS_extra.tex').read()
         if i == 'liarlower' and has('liarK567'):
             s += "\n" + open('plainlib/liarK37_extra.tex').read()
+        if i == 'liarlower' and has('liarUpper'):
+            s += "\n" + open('plainlib/liarUpper_extra.tex').read()
         if i == 'liarlower' and has('liarW3'):
             s += "\n" + open('plainlib/liarW3_extra.tex').read()
         pl.append(s)

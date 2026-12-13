@@ -123,3 +123,4 @@
  MM33LC.v6._native.native_decide.ax_1_1✝,
  MM33LC.v7._native.native_decide.ax_1_1✝,
  MM33LC.v8._native.native_decide.ax_1_1✝]
+'MM33LC.General.liar_upper_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

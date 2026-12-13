@@ -419,6 +419,16 @@ The lower bounds are Corollary~\ref{cor:liarS}. The upper bounds use the same si
 \end{proof}
 
 
+\begin{theorem}[a liar upper bound for every number of players]\label{thm:liarUpper}
+For every $K\ge2$ and every $e\ge0$: $N_K(e)\le Ke+K(K-1)/2$. Hence $Ke+S(K)\le N_K(e)\le Ke+K(K-1)/2$ for every $K$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.General.liar_upper_quadratic} in \nolinkurl{MM33LC/General.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+Use the sign-mask policy and the potential argument of Theorem~\ref{thm:liarK4} with a certificate that works for every $K$ and needs no computation: the potential of a mask is its number of known pairs, at most $K(K-1)/2$, and in a zero phase the policy plays a missing adjacent pair of the current order, swapping that pair on a reversal. The conditions of the potential argument hold for this potential, which gives the upper bound; the lower bound is Theorem~\ref{thm:liarlower}.
+\end{proof}
+
+
 \begin{theorem}[picking the best of three against $e$ lies; Ravikumar, Ganesan and Lakshmanan~\cite{rgl}]\label{thm:liarW3}
 For all $e,N\ge0$: some strategy of horizon $N$ names the best player correctly for every order and every result sequence with at most $e$ upsets for that order if and only if $N\ge3e+2$. So the least such $N$ is $3e+2$.
 \end{theorem}

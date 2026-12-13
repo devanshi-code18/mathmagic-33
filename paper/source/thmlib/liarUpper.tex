@@ -1,0 +1,6 @@
+\begin{theorem}[a liar upper bound for every number of players]\label{thm:liarUpper}
+For every $K\ge2$ and every $e\ge0$: $N_K(e)\le Ke+K(K-1)/2$. Hence $Ke+S(K)\le N_K(e)\le Ke+K(K-1)/2$ for every $K$.
+\end{theorem}
+\begin{proof}[Proof outline]
+Use the sign-mask policy and the potential argument of Theorem~\ref{thm:liarK4} with a certificate that works for every $K$ and needs no computation: the potential of a mask is its number of known pairs, at most $K(K-1)/2$, and in a zero phase the policy plays a missing adjacent pair of the current order, swapping that pair on a reversal. The conditions of the potential argument hold for this potential, which gives the upper bound; the lower bound is Theorem~\ref{thm:liarlower}.
+\end{proof}

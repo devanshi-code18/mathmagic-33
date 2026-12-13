@@ -266,6 +266,12 @@
    "tex": "thmlib/w3break.tex",
    "check": "native",
    "lean_text": "\\nolinkurl{MM33P2.w3_breakpoint_two_thirds} in \\nolinkurl{MM33P2/BreakAll.lean}, with the instances \\nolinkurl{MM33P2.w3_breakpoint_9}, \\dots, \\nolinkurl{MM33P2.w3_breakpoint_36}; kernel-checked parts \\nolinkurl{MM33P2.breakpoint_of_check}, \\nolinkurl{MM33P2.not_differentiable_of_two}, \\nolinkurl{MM33P2.not_poly_of_not_diff} in \\nolinkurl{MM33P2/Break.lean} and \\nolinkurl{MM33P2.checkT_sound} in \\nolinkurl{MM33P2/Check.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "liarUpper",
+   "tex": "thmlib/liarUpper.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33LC.General.liar_upper_quadratic} in \\nolinkurl{MM33LC/General.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,
