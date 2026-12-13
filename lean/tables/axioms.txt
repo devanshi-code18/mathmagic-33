@@ -59,3 +59,59 @@
 'NoisyTournament.P1.not_optimal_of_cterm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P1.cmaxDP_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P1.sdDP_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.ImplP1V.vcheckTables_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.ImplP1V.vverifySD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.ImplP1V.vforced_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.uniform_of_sdDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.Results.sdDP_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.sdDP_K4._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.sdDP_K4._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.sdDP_K5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.sdDP_K5._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.sdDP_K5._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N10_forced_AB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.forced_K5._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N10_minMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K5_N10_minMargin._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N10_not_minMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K5_N10_minMargin._native.native_decide.ax_1_1,
+ NoisyTournament.P1.Results.forced_K5._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N10_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K5_N10_minMargin._native.native_decide.ax_1_1,
+ NoisyTournament.P1.Results.forced_K5._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N12_forced_BC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.forced_K4._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N12_minMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K4_N12_minMargin._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N12_not_minMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K4_N12_minMargin._native.native_decide.ax_1_1,
+ NoisyTournament.P1.Results.forced_K4._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N12_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.K4_N12_minMargin._native.native_decide.ax_1_1,
+ NoisyTournament.P1.Results.forced_K4._native.native_decide.ax_1_1]

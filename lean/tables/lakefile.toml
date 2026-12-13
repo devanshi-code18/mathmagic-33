@@ -20,3 +20,7 @@ name = "NoisyTournaments"
 [[lean_lib]]
 name = "NoisyKernelP1"
 precompileModules = true
+
+[[lean_lib]]
+name = "NoisyKernelP1V"
+precompileModules = true

@@ -1,91 +1,90 @@
-# Agent LB: paper-facing theorems (Math Magic #33)
+# Agent P3: g(K) values and the poset theory (Math Magic #33)
 
-Model: LA's shared `NoisyTournaments/Defs.lean` (namespace `NoisyTournament`, artifact 1193356093368443),
-copied verbatim. All statements are over an arbitrary ordered field `F` (`[Field F] [LinearOrder F]
-[IsStrictOrderedRing F]`, e.g. `ℚ`, `ℝ`), general `p`, strategies of depth exactly `N`
-(`Strategy K α N`). Toolchain: Lean v4.36.0, Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
-No `sorry`, no new axioms. Axiom lines: `lake env lean MM33LB/Axioms.lean`.
+Model: LA's shared `NoisyTournaments/Defs.lean` (namespace `NoisyTournament`, artifact 1193356093368443) and
+LB's `canReach` / `gNR` (`MM33LB/Bound.lean`; `gNR_eq_notes`: `gNR K` is the notes' g(K)). This repo extends
+LB's final bundle (1873635406977882; LB's own theorems: `THEOREMS_LB.md`, `AXIOMS_LB.txt`, `reproduce_LB.sh`).
+Toolchain: Lean v4.36.0, Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842). No `sorry`, no new
+axioms. Axiom lines: `lake env lean MM33P3/Axioms.lean` (`axioms.txt`). "kernel" = axioms
+`[propext, Classical.choice, Quot.sound]` only; "native_decide" = compiled evaluation of a verified checker
+(`<thm>._native.native_decide.ax_1_1`), checker soundness proved in the kernel.
 
-| id | Lean name | file | axioms | check |
-|---|---|---|---|---|
-| k2 | `NoisyTournament.LB.k2_exact` | MM33LB/K2.lean | propext, Classical.choice, Quot.sound | kernel |
-| k2 | `NoisyTournament.LB.k2_even_eq_odd` | MM33LB/K2.lean | propext, Classical.choice, Quot.sound | kernel |
-| k2 | `NoisyTournament.LB.F2_closed` | MM33LB/K2.lean | propext, Classical.choice, Quot.sound | kernel |
-| bound | `NoisyTournament.LB.successR_le` | MM33LB/Bound.lean | propext, Classical.choice, Quot.sound | kernel |
-| bound | `NoisyTournament.LB.exists_successR_eq_iff` | MM33LB/Bound.lean | propext, Classical.choice, Quot.sound | kernel |
-| bound | `NoisyTournament.LB.isOptimalR_bound_iff` | MM33LB/Bound.lean | propext, Classical.choice, Quot.sound | kernel |
-| bound | `NoisyTournament.LB.two_pow_gNR_le` | MM33LB/Bound.lean | propext, Classical.choice, Quot.sound | kernel |
-| last | `NoisyTournament.LB.lastGame` | MM33LB/LastGame.lean | propext, Classical.choice, Quot.sound | kernel |
-| knockout | `NoisyTournament.LB.knockout_isOptimal` | MM33LB/Knockout.lean | propext, Classical.choice, Quot.sound | kernel |
-| knockout | `NoisyTournament.LB.knockout` | MM33LB/Knockout.lean | propext, Classical.choice, Quot.sound | kernel |
-| bound (def. of g) | `NoisyTournament.LB.gNR_eq_notes`, `nonredundant_iff` | MM33LB/Closure.lean | propext, Classical.choice, Quot.sound | kernel |
-| gvalues | `NoisyTournament.LB.GCert.gValues_2_13` | MM33LB/GCert/GValues.lean | propext, Classical.choice, Quot.sound + 20 native_decide axioms: `gK_pos_check._native.native_decide.ax_1_1` (K=3..13), `gK_neg_check._native.native_decide.ax_1_1` (K=7,8,11), `g13_neg_chunk_r._native.native_decide.ax_1_1` (r=0..5) | native_decide (certificate runs); checker soundness kernel |
-| gvalues | `NoisyTournament.LB.GCert.gValues` (K ≤ 12), `g13_eq` | MM33LB/GCert/GValues.lean | as above (subsets) | native_decide |
-| gvalues | `NoisyTournament.LB.GCert.checkPos_sound`, `checkNeg_sound`, `checkNegS_sound`, `negChunksMod_sound`, `countA_eq_card` | MM33LB/GCert/Check.lean, Count.lean | propext, Classical.choice, Quot.sound | kernel |
+## Definitions (as formalized)
 
-## English statements (exactly as formalized)
+* `Ext r` (`MM33P3/Poset/Basic.lean`): for a relation `r` on `Fin n` (a poset `P`, `r i j` = "i below j"),
+  the orders `σ : Equiv.Perm (Fin n)` (`σ i` = position of `i`) with `σ i < σ j` whenever `r i j`:
+  the linear extensions; `e(P) = |Ext r|`.
+* `fE E`: the largest `k` with LB's `canReach E k` (a non-redundant comparison strategy of `k` further games
+  exists from the consistent set `E`; every game must leave both results consistent with some order);
+  `0` if `E = ∅`. `fR r := fE (Ext r)` is T4's `f(P)`.
+* `addEdge r i j`: `r` with the relation `i < j` added (`P + i<j`).
+* `osum r₁ r₂` (ordinal sum `P ⊕ Q`, `MM33P3/Poset/Sum.lean`): on `Fin (a + b)`, `r₁` on the left block
+  `Fin.castAdd b i`, `r₂` on the right block `Fin.natAdd a j`, every left element below every right element.
+  `dsum r₁ r₂` (disjoint union `P + Q`): same blocks, no relations between them.
+  `chain m` (`i < j` on `Fin m`); `M a b := fR (dsum (chain a) (chain b))` (merging two chains).
+* `loss r := log₂ |Ext r| − fR r` (`λ(P)`, `MM33P3/Poset/OsumCard.lean`). `Nat.log 2 m = ⌊log₂ m⌋`.
 
-**k2.** For every `p` with `1/2 ≤ p ≤ 1` and every `N ≥ 0`, the optimal success probability over all
-strategies of depth exactly `N` for `K = 2` players is
-`P_2(N) = Σ_{k : N < 2k ≤ 2N} C(N,k) p^k (1-p)^(N-k) + [N even] C(N, N/2) (p(1-p))^(N/2) / 2`,
-both for ranking (`IsOptimalR p 2 N (P2 p N)`) and for winner (`IsOptimalW p 2 N (P2 p N)`).
-`k2_even_eq_odd`: `P_2(2m) = P_2(2m-1)` for every `m ≥ 1`. `F2_closed`: equivalently
-`P_2(N) = (1/2) Σ_{k=0}^{N} C(N,k) max(p^k q^(N-k), q^k p^(N-k))`.
+## P3(b): poset theory (all kernel)
 
-**bound.** Definitions: for a set `E` of orders (those consistent with the results so far),
-`canReach E 0 :↔ E ≠ ∅`, `canReach E (n+1) :↔ ∃ i j, canReach {σ ∈ E | σ i < σ j} n ∧ canReach {σ ∈ E | σ j < σ i} n`
-(a game is played only if both results stay consistent with some order, i.e. it is non-redundant).
-`gNR K := max {n | canReach (all K! orders) n}` (= g(K), the maximum over non-redundant comparison
-strategies of the depth at which the order first becomes total; `canReach_one_iff`: a non-redundant game
-exists iff at least 2 orders remain consistent).
-`successR_le`: for `1/2 ≤ p ≤ 1`, every `K`, `N` and every strategy, `P_R ≤ (2p)^N / K!`.
-`exists_successR_eq_iff`: for `1/2 < p ≤ 1`, some strategy of depth `N` attains `(2p)^N / K!` iff `N ≤ gNR K`.
-`isOptimalR_bound_iff`: for `1/2 < p ≤ 1`, `IsOptimalR p K N ((2p)^N/K!) ↔ N ≤ gNR K`.
-`two_pow_gNR_le`: `2^g(K) ≤ K!`.
+| id | Lean name | file | check |
+|---|---|---|---|
+| f of antichain = g | `NoisyTournament.P3.fE_univ`, `fR_antichain` | MM33P3/Poset/Basic.lean | kernel |
+| T4 recursion | `succ_le_fE_iff`, `fE_eq_zero_of_card_le_one`, `succ_le_fR_iff` | MM33P3/Poset/Basic.lean | kernel |
+| L1 counting | `two_pow_fE_le` | MM33P3/Poset/Basic.lean | kernel |
+| L2 monotone | `fE_mono`, `fR_antitone` | MM33P3/Poset/Basic.lean | kernel |
+| L3 symmetric pair | `fR_swap` | MM33P3/Poset/Basic.lean | kernel |
+| Theorem A | `canReach_osum`, `fR_osum`, `fR_osum_of_strictOrder` | MM33P3/Poset/Sum.lean | kernel |
+| Theorem A (counts, loss) | `card_Ext_osum`, `loss_osum` | MM33P3/Poset/OsumCard.lean | kernel |
+| L5 merge | `fR_dsum_ge`, `gNR_add_ge` | MM33P3/Poset/Sum.lean | kernel |
+| binary insertion | `log_le_M` | MM33P3/Poset/Sum.lean | kernel |
+| L4 insertion | `fR_insert_ge`, `gNR_succ_ge` | MM33P3/Poset/Sum.lean | kernel |
+| bounds | `sum_log_le_gNR`, `loss_bounds` | MM33P3/Poset/Bounds.lean | kernel |
+| no constant c | `c_bounds`, `no_constant_c_of` (kernel); `no_constant_c` (uses g(9), g(13)) | MM33P3/Poset/Bounds.lean, MM33P3/GValues.lean | kernel / native_decide |
 
-**last.** For `1/2 ≤ p ≤ 1`, nonnegative weights `w` on the `K!` orders (an unnormalised posterior),
-`π x := Σ_{σ : x best in σ} w σ`, `a ≠ b` with `π a` maximal and `π b` maximal among `x ≠ a`: every
-strategy with exactly one game left has weighted winner success `Σ_σ w σ · succ ≤ p π_a + max(q π_a, p π_b)`,
-and the game `a` vs `b` (guess `a` if `a` wins; if `b` wins guess `a` when `p π_b ≤ q π_a`, else `b`)
-attains it. With `w` the posterior, `π` are the posterior probabilities P(best).
+English statements, exactly as formalized:
 
-**g as in the notes.** `nonredundant_iff`: for results `R` consistent with some order, a game `{i,j}`
-compares two players not ordered by the transitive closure of `R` iff both of its results are consistent
-with some order (finite Szpilrajn: `exists_linext`, an acyclic relation on `Fin K` has a linear extension).
-`gNR_eq_notes`: a strategy whose first `n` levels never compare two players already ordered by the
-transitive closure of the earlier results exists iff `n ≤ gNR K`; so `gNR K` is exactly the notes' g(K)
-(max over non-redundant strategies of the shortest root-to-leaf path to a total order).
+* `fE_univ`: `fE univ = gNR n`; `fR_antichain`: `f` of the empty relation (antichain `A_n`) is `g(n)`.
+* `succ_le_fE_iff` (T4's recursion): for every set `E` of orders and `k`, `k + 1 ≤ f(E)` iff there are
+  players `i, j` such that both `{σ ∈ E | σ i < σ j}` and `{σ ∈ E | σ j < σ i}` are nonempty and both
+  have `f ≥ k`. `fE_eq_zero_of_card_le_one`: `|E| ≤ 1 → f(E) = 0` (a total order has `f = 0`).
+  `succ_le_fR_iff`: the same for posets, with children `P + i<j`, `P + j<i`.
+* **L1** `two_pow_fE_le`: `E` nonempty `→ 2^f(E) ≤ |E|` (so `f(P) ≤ ⌊log₂ e(P)⌋`).
+* **L2** `fE_mono`: `E ⊆ E' → f(E) ≤ f(E')`; `fR_antitone`: if every relation of `r` is a relation of `r'`
+  (`r'` is `P` with relations added) then `f(r') ≤ f(r)`.
+* **L3** `fR_swap`: if `π` is a permutation with `r (π i) (π j) ↔ r i j` for all `i, j` (an automorphism),
+  `π a = b`, `π b = a`, and `P + a<b` has a linear extension, then `f(P + a<b) = f(P + b<a)` and
+  `f(P + a<b) + 1 ≤ f(P)` (comparing a swapped pair costs nothing).
+* **Theorem A** `canReach_osum`: for all `k`, `r₁`, `r₂`: a non-redundant strategy of depth `k` exists on
+  `P ⊕ Q` iff `k = k₁ + k₂` with depth `k₁` reachable on `P` and `k₂` on `Q`.
+  `fR_osum`: if `P` and `Q` have linear extensions, `f(P ⊕ Q) = f(P) + f(Q)`; `fR_osum_of_strictOrder`:
+  the same for strict partial orders (irreflexive, transitive). `card_Ext_osum`: `e(P ⊕ Q) = e(P)·e(Q)`.
+  `loss_osum`: `λ(P ⊕ Q) = λ(P) + λ(Q)` when both have linear extensions.
+* **L5** `fR_dsum_ge`: if `P` (on `Fin a`) and `Q` (on `Fin b`) have linear extensions,
+  `f(P) + f(Q) + M(a, b) ≤ f(P + Q)`. `gNR_add_ge`: `g(a) + g(b) + M(a, b) ≤ g(a + b)` for all `a, b`.
+* **Binary insertion** `log_le_M`: `⌊log₂ (n + 1)⌋ ≤ M(n, 1)` for all `n`.
+* **L4** `fR_insert_ge`: if `P` on `Fin n` has a linear extension, then for `P + {x}` (`dsum r` with the
+  one-element poset) `f(P) + ⌊log₂ (n + 1)⌋ ≤ f(P + {x})`. `gNR_succ_ge`: `g(K) + ⌊log₂ (K + 1)⌋ ≤ g(K + 1)`.
+* `sum_log_le_gNR`: `Σ_{i=1}^{K} ⌊log₂ i⌋ ≤ g(K)` (Lean: `Σ_{i ∈ range K} Nat.log 2 (i + 1)`).
+* `loss_bounds`: for every `K`, `0 ≤ log₂ K! − g(K) ≤ Σ_{i=1}^{K} frac(log₂ i)` (`Real.logb 2`,
+  `Int.fract`, sum over `i ∈ range K` of `frac(log₂ (i + 1))`).
+* `c_bounds`: if `d > 0` and `g = ⌊log₂ (K!/d)⌋` then `d·2^g ≤ K! < d·2^(g+1)`.
+  `no_constant_c_of`: if `g(9) = 18` and `g(13) = 31` then there is no real `c` with
+  `g(K) = ⌊log₂ (K!/c)⌋` for all `K ≥ 3` (`K = 9` forces `|c| ≤ 9!/2^18 ≈ 1.384`, `K = 13` forces
+  `|c| > 13!/2^32 ≈ 1.450`; `c = 0` gives `⌊log₂ 0⌋ = 0 ≠ 18`).
 
-**knockout.** `knockout`: for any field `F` of characteristic 0, any `p`, `m`, `n` and any winner
-strategy `s'` for `m` players of depth exactly `n`, the knockout strategy `koStrat s'` (first round:
-player `k` vs player `m+k` for every `k < m`, then `s'` on the `m` winners) for `2m` players of depth
-exactly `n + m` has `successW = p · successW s'`. `knockout_isOptimal` (paper form): for any ordered
-field, any `p`, `m ≤ N`: if `IsOptimalW p m (N-m) v` and `IsOptimalW p (2m) N v'` then `p·v ≤ v'`,
-i.e. `P_W(2m, N) ≥ p · P_W(m, N-m)`.
+## Split refutation certificates (new verified checker)
 
-**gvalues.** `gValues`: `gNR 2 = 1, gNR 3 = 2, gNR 4 = 4, gNR 5 = 6, gNR 6 = 9, gNR 7 = 11, gNR 8 = 14,
-gNR 9 = 18, gNR 10 = 21, gNR 11 = 24, gNR 12 = 28` (gNR as defined under **bound**).
-Method: T4's certificates (bundle 2366050194239462, files in `certs/`, sha256 in `certs/SOURCE.txt`)
-are parsed (untrusted) and checked by `checkPos` / `checkNeg` (computable, in `LBCore/Checker.lean`,
-no Mathlib, compiled to native code). Soundness is proved in the kernel:
-`checkPos_sound : checkPos K T cert = true → canReach univ T` (so `T ≤ g(K)`) and
-`checkNeg_sound : checkNeg K T cert = true → ¬ canReach univ T` (so `g(K) < T`), for every array
-`cert`. Ingredients: Warshall closure preserves the consistent-order set (`closureAdd_spec`), explicit
-relabellings transport it (`extA_target_eq`), the subset DP counts linear extensions exactly
-(`count_eq_card`, via a bijection between orders and valid lists), witness linear orders
-(`validOrder_sound`), and `2^n ≤ |E|` for `canReach E n`. Each certificate run is one `native_decide`
-(labelled "verified with compiled evaluation"). Upper bounds for K = 2, 3, 4, 5, 6, 9, 10, 12 are
-`2^g ≤ K!` (kernel); for K = 7, 8, 11 negative certificates. g(2) ≥ 1 is kernel-checked.
-Mutation tests: the checker rejects certificates with a swapped relabelling, a raised claim, a deleted
-pair item, or a lowered claim (`tools/CheckMain.lean`, `lake exe checkcert`).
+| id | Lean name | file | check |
+|---|---|---|---|
+| split soundness | `NoisyTournament.LB.GCert.gNR_lt_of_split` | MM33P3/GCert/Split.lean | kernel |
+| regression | `g11_lt_split` (`g(11) < 25`, 3 parts) | MM33P3/Data/G11SNeg.lean | native_decide |
 
-**gvalues, K = 13.** `g13_eq : gNR 13 = 31`. Lower bound: T4's positive certificate (46689 entries,
-regenerated with T4's `gsearch 13 26 -1`, sha256 5ac1fb58… as in T4's notes), one native_decide. Upper
-bound: T4's refutation certificate of `g(13) ≥ 32` (5,018,032 entries, 1.6 GB, regenerated with the same
-command; sha256 e307c0fa…; also accepted by T4's `vcheck`), checked by the streaming form of the verified
-negative checker in 6 interleaved chunks (lines with index ≡ r mod 6), one native_decide each (~15 min);
-`negChunksMod_sound` (kernel) combines them. The 1.6 GB file is not in the bundle; `reproduce.sh`
-regenerates it (any certificate the checker accepts proves the bound).
-`gValues_2_13`: g(2..13) = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31.
-
-All `#print axioms` output: `AXIOMS.txt`.
+`gNR_lt_of_split`: for any lookup function `look : ℕ → ℕ × Array ℕ` (claim and poset of entry `i`),
+if `splitHeadOK K T look N` (entry 0 claims `T` on the empty poset, `N > 0`), the list `ps` of
+`(offset, length)` pairs tiles `0 … N − 1` in order (`chainOK ps 0 N`), and every pair is accepted by
+`partOK K look N s off len` for some text `s` (each of its `len` lines parses to an entry whose claim and
+poset equal `look (off + k)` and which passes LB's per-entry refutation check), then `g(K) < T`.
+The proof builds LB's certificate array from the parts and applies LB's `checkNeg_sound`. Memory per part is
+the compact info table (3 bytes/row) plus the part's text, so a 5.5 GB certificate is checked in 40 parts of
+about 2 GB each. Mutation tests (`tools/SplitMain.lean`, `lake exe splitcheck`): a wrong offset or length,
+a changed poset bit in the info table, a raised claim in a part line, a consistently lowered claim, and a
+lowered root claim are all rejected.

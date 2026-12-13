@@ -1,5 +1,5 @@
 name = "MM33LB"
-defaultTargets = ["NoisyTournaments", "LBCore", "MM33LB"]
+defaultTargets = ["NoisyTournaments", "LBCore", "P3Core", "MM33LB", "MM33P3"]
 
 [[require]]
 name = "mathlib"
@@ -16,7 +16,15 @@ roots = ["LBCore.Checker"]
 precompileModules = true
 
 [[lean_lib]]
+name = "P3Core"
+roots = ["P3Core.Split"]
+precompileModules = true
+
+[[lean_lib]]
 name = "MM33LB"
+
+[[lean_lib]]
+name = "MM33P3"
 
 [[lean_exe]]
 name = "checkcert"
@@ -29,3 +37,23 @@ root = "tools.NegStream"
 [[lean_exe]]
 name = "bench"
 root = "tools.Bench"
+
+[[lean_exe]]
+name = "negbench"
+root = "tools.NegBench"
+
+[[lean_exe]]
+name = "countbench"
+root = "tools.CountBench"
+
+[[lean_exe]]
+name = "cntbench"
+root = "tools.CntBench"
+
+[[lean_exe]]
+name = "cntfast"
+root = "tools.CntFast"
+
+[[lean_exe]]
+name = "splitcheck"
+root = "tools.SplitMain"

@@ -1,3 +1,10 @@
 .lake/
 *.olean
 certs/g13.neg
+certs/g14.pos
+certs/g14.neg
+certs/g15.pos
+certs/g15.neg
+certs/g16.neg
+certs/g16*
+certs/split/g16*

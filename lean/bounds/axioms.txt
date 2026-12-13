@@ -1,0 +1,30 @@
+'NoisyTournament.P3.fE_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.succ_le_fE_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fE_eq_zero_of_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.two_pow_fE_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fE_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.canReach_osum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_osum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_osum_of_strictOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.card_Ext_osum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.loss_osum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_dsum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.gNR_add_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.log_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.fR_insert_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.gNR_succ_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.sum_log_le_gNR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.loss_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.c_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P3.no_constant_c_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.gNR_lt_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.g11_lt_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g11_part_0._native.native_decide.ax_1_1,
+ g11_part_1._native.native_decide.ax_1_1,
+ g11_part_2._native.native_decide.ax_1_1,
+ g11_split_head._native.native_decide.ax_1_1]

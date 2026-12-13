@@ -18,6 +18,9 @@ Axioms. **kernel** = `[propext, Classical.choice, Quot.sound]`. **native** = ker
 | paths | For an antisymmetric net state d and a ranking strategy t of depth n: `netStratVal p t d = Σ_ω p^(M−u(ω)) (1−p)^u(ω)`, M = posPart d + n, u = cancellations along ω + disagreements of the leaf guess with the final state. | `P1.netStratVal_eq_sum_upath` | P1/Count.lean |
 | dom | If `cumv t d e ≤ cumv t' d e` for all e < M (cumv = number of paths with ≤ e upsets), then netStratVal p t d ≤ netStratVal p t' d for every p ∈ [1/2,1]; strict for every p ∈ (1/2,1) if some inequality is strict. | `P1.netStratVal_le_of_cumv`, `P1.netStratVal_lt_of_cumv` | P1/Count.lean |
 | cmax | `cmaxDP r d e` (max over strategies of `cumv`) bounds every strategy; `sdDP E r d` (a single strategy attains `cmaxDP r d e` for all e < E) gives such a strategy; both invariant under relabelling; `not_optimal_of_cterm`: a first game whose best profile is strictly dominated by another game's (with simultaneously dominated children) is never optimal at any p ∈ (1/2,1). | `P1.cumv_le_cmaxDP`, `P1.exists_cumv_eq_of_sdDP`, `P1.cmaxDP_relabel`, `P1.sdDP_relabel`, `P1.not_optimal_of_cterm` | P1/Count.lean |
+| vcheck | Soundness of the upset-profile table checker: every entry `(v, f)` at `(r, key)` has `v[e] = cmaxDP r (toNet key) e` for e < E and `f = true → sdDP E r (toNet key)`; `vverifySD_sound` (listed roots are simultaneously dominated); `vforced_sound` (at state s0 with r+1 left, every continuation optimal at some p ∈ (1/2,1) has its first game, as an increasing pair, in the list S). | `ImplP1V.vcheckTables_sound`, `ImplP1V.vverifySD_sound`, `ImplP1V.vforced_sound` | P1/VChecker.lean, NoisyKernelP1V.lean |
+| uniform | K ≥ 2: if `sdDP E N 0` with N ≤ E, there is one horizon-N strategy t with OptimalAtR p t for every p ∈ [1/2,1] (any ordered field). | `P1.uniform_of_sdDP` | P1/Uniform.lean |
+| margin | Definitions: `ContOptimal p d t` (t maximises `netStratVal p · d` among continuations of the same length); T5's `margin d i j` (0 if the leaders = maximum-likelihood orders at d disagree on i vs j, else the smallest gap `disagree σ d − minDis d` of an order on the other side), `IsMinMargin d x`. | `P1.ContOptimal`, `P1.margin`, `P1.margin_def`, `P1.IsMinMargin` | P1/Uniform.lean |
 
 ## P1(a), P1(b): p-dependence (native)
 
@@ -32,7 +35,21 @@ Axioms. **kernel** = `[propext, Classical.choice, Quot.sound]`. **native** = ker
 | P1b-rev | K = 5, N = 16: best success at 9/10 among 2/3-optimal strategies = 1046394152256275712/(120·10^16) < optimum at 9/10. | `P1.Results.K5_N16_best_910_among_23_optimal` | P1/PDepK5.lean | native |
 | lexK5 | `lexDP (9,1) (2,1) 16 0 = (1046466454217614848, 666386432)`, `lexDP (2,1) (9,1) 16 0 = (666484736, 1046394152256275712)` (K = 5). | `P1.Results.lexDP_K5_N16_910_23`, `..._23_910` | P1/LexK5A.lean, P1/LexK5B.lean | native |
 
-Resources (this FaaS node, 174 cores): K = 4 lex runs 5 s each (21 levels, 162,874 canonical leaf states); K = 5 lex runs ~2 min each, 9.3 GB RSS (2,901,569 canonical leaf states).
+## P1(b) uniformity, P1(c) min-margin (native)
+
+| id | English statement (as formalized) | Lean name | file | axioms |
+|---|---|---|---|---|
+| P1b-unif4 | K = 4: for every N ≤ 18 there is one horizon-N ranking strategy for 4 players optimal at every real p ∈ [1/2,1]. | `P1.Results.K4_uniform` | P1/UniformK4.lean | native (`sdDP_K4`) |
+| P1b-unif5 | K = 5: for every N ≤ 14 there is one horizon-N ranking strategy for 5 players optimal at every real p ∈ [1/2,1]. | `P1.Results.K5_uniform` | P1/UniformK5.lean | native (`sdDP_K5`) |
+| P1c-K5 | K = 5, state d5 after B>A, C>B, D>B, E>B, E>C (A..E = 0..4), 5 games left: for every real p ∈ (1/2,1), every `ContOptimal p d5 t` has first game A-B (`sortPair (firstPair t) = (0,1)`). | `P1.Results.K5_N10_forced_AB` | P1/MinMargin.lean | native (`forced_K5`) |
+| P1c-K5-mm | The min-margin games at d5 are exactly C-D and D-E; hence every optimal continuation (any p ∈ (1/2,1)) starts with a game that is not of minimum margin. | `P1.Results.K5_N10_minMargin`, `P1.Results.K5_N10_not_minMargin` | P1/MinMargin.lean | native |
+| P1c-K5-global | Full horizon N = 10: every horizon-10 strategy `graft5 t X1..X5` (opens B-A, C-B, D-B, E-B, E-C along the results B>A, C>B, D>B, E>B, E>C, then t) that is OptimalAtR p for some real p ∈ (1/2,1) plays A-B next, not a min-margin game. | `P1.Results.K5_N10_global` | P1/MinMargin.lean | native |
+| P1c-K4 | K = 4, state d4 after B>A three times and C>B (D unplayed), 8 games left: for every real p ∈ (1/2,1), every `ContOptimal p d4 t` has first game B-C; the min-margin games at d4 are exactly A-D, B-D, C-D; so no optimal continuation starts with a min-margin game. | `P1.Results.K4_N12_forced_BC`, `K4_N12_minMargin`, `K4_N12_not_minMargin` | P1/MinMargin.lean | native |
+| P1c-K4-global | Full horizon N = 12: every horizon-12 strategy `graft4 t X1..X4` (opens B-A, B-A, B-A, C-B along B>A ×3, C>B, then t) that is OptimalAtR p for some real p ∈ (1/2,1) plays B-C next, not a min-margin game. | `P1.Results.K4_N12_global` | P1/MinMargin.lean | native |
+
+Profiles at the two states (number of the 2^r continuations decoded within e upsets of the state's leader, e = 0,1,2,..): K = 5 d5: A-B (3,30,32), A-C (3,28,32), A-D (3,26,32), A-E (3,23,32), B-C (3,23,32), B-D (3,21,32), B-E (3,19,32), C-D (3,28,32), C-E (3,22,32), D-E (3,28,32). K = 4 d4: A-B (4,44,166,254,256), A-C (4,44,188,256), A-D (4,44,199,256), B-C (4,44,205,256), B-D (4,44,204,256), C-D (4,44,201,256). Resources: UniformK4 10 s / 7.4 GB, UniformK5 47 s / 9.0 GB, MinMargin 34 s.
+
+Resources for P1(a)/(b) (this FaaS node, 174 cores): K = 4 lex runs 5 s each (21 levels, 162,874 canonical leaf states); K = 5 lex runs ~2 min each, 9.3 GB RSS (2,901,569 canonical leaf states).
 
 ---
 

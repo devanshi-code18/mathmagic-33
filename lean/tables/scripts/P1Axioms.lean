@@ -1,6 +1,9 @@
 import NoisyTournaments.P1.PDepK4
 import NoisyTournaments.P1.PDepK5
 import NoisyTournaments.P1.Count
+import NoisyTournaments.P1.UniformK4
+import NoisyTournaments.P1.UniformK5
+import NoisyTournaments.P1.MinMargin
 
 #print axioms NoisyTournament.P1.success_eq_gStratVal
 #print axioms NoisyTournament.P1.stratLex_le
@@ -29,3 +32,19 @@ import NoisyTournaments.P1.Count
 #print axioms NoisyTournament.P1.not_optimal_of_cterm
 #print axioms NoisyTournament.P1.cmaxDP_relabel
 #print axioms NoisyTournament.P1.sdDP_relabel
+#print axioms NoisyTournament.ImplP1V.vcheckTables_sound
+#print axioms NoisyTournament.ImplP1V.vverifySD_sound
+#print axioms NoisyTournament.ImplP1V.vforced_sound
+#print axioms NoisyTournament.P1.uniform_of_sdDP
+#print axioms NoisyTournament.P1.Results.sdDP_K4
+#print axioms NoisyTournament.P1.Results.K4_uniform
+#print axioms NoisyTournament.P1.Results.sdDP_K5
+#print axioms NoisyTournament.P1.Results.K5_uniform
+#print axioms NoisyTournament.P1.Results.K5_N10_forced_AB
+#print axioms NoisyTournament.P1.Results.K5_N10_minMargin
+#print axioms NoisyTournament.P1.Results.K5_N10_not_minMargin
+#print axioms NoisyTournament.P1.Results.K5_N10_global
+#print axioms NoisyTournament.P1.Results.K4_N12_forced_BC
+#print axioms NoisyTournament.P1.Results.K4_N12_minMargin
+#print axioms NoisyTournament.P1.Results.K4_N12_not_minMargin
+#print axioms NoisyTournament.P1.Results.K4_N12_global
