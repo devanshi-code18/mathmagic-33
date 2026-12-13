@@ -1,0 +1,19 @@
+'MM33LC.LiarOne.liar_one_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.LiarOne.liar_one_of_prefix2_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.LiarOne.liar_nine_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.LiarOne.check9._native.native_decide.ax_1_1✝]
+'MM33LC.LiarOne.liar_ten_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.LiarOne.check10_chunk0._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk1._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk2._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk3._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk4._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk5._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk6._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk7._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk8._native.native_decide.ax_1_1,
+ MM33LC.LiarOne.check10_chunk9._native.native_decide.ax_1_1]

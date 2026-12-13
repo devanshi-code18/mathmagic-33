@@ -16,17 +16,18 @@ globs = [
   "MM33LC.Optima", "MM33LC.Bridge", "MM33LC.SortCert", "MM33LC.SmallSort",
   "MM33LC.SharedSmallSort", "MM33LC.Policy", "MM33LC.Three", "MM33LC.Positive",
   "MM33LC.Margins", "MM33LC.MaskStrategy", "MM33LC.MaskCert", "MM33LC.MaskBits",
-  "MM33LC.FastBits", "MM33LC.PackedMask", "MM33LC.General"
+  "MM33LC.FastBits", "MM33LC.PackedMask", "MM33LC.General", "MM33LC.LiarOne", "MM33LC.LiarOneStream"
 ]
 
 [[lean_lib]]
 name = "MM33LCEval"
 precompileModules = true
+globs = ["MM33LCEval", "MM33LCEval.FastPacked", "MM33LCEval.LiarOneExec"]
 
 [[lean_lib]]
 name = "MM33LC"
 roots = []
-globs = ["MM33LC", "MM33LC.More", "MM33LC.EightFast", "MM33LC.Four", "MM33LC.MaskData4"]
+globs = ["MM33LC", "MM33LC.More", "MM33LC.EightFast", "MM33LC.Four", "MM33LC.MaskData4", "MM33LC.LiarOne8", "MM33LC.LiarOne9", "MM33LC.LiarOne10Data", "MM33LC.LiarOne10c0", "MM33LC.LiarOne10c1", "MM33LC.LiarOne10c2", "MM33LC.LiarOne10c3", "MM33LC.LiarOne10c4", "MM33LC.LiarOne10c5", "MM33LC.LiarOne10c6", "MM33LC.LiarOne10c7", "MM33LC.LiarOne10c8", "MM33LC.LiarOne10c9", "MM33LC.LiarOne10"]
 
 [[lean_lib]]
 name = "NoisyTournaments"
