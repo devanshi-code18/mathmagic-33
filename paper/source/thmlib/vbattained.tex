@@ -1,0 +1,20 @@
+\begin{theorem}[the volume bound is attained]\label{thm:vbattained}
+At $p=2/3$ the optimal ranking success equals the volume bound of Theorem~\ref{thm:vb}, $\PR(K,N)=\frac1{K!}\,T_N(K!)$, for $K=6$, $N=10,11,12$; $K=7$, $N=13,14,15$; $K=8$, $N=16,17,18$; $K=9$, $N=19,20,21$; and $K=10$, $N=22,23$. The values for $K=6$ and $K=7$ appear in the ranking tables of Section~\ref{sec:tables}; those for $K\ge8$ are:
+\begin{center}\small
+\begin{tabular}{rrll}\toprule
+$K$ & $N$ & $\PR(K,N)$ & decimal\\ \midrule
+8 & 16 & $27099136/13559717115$ & 0.001998503\\
+8 & 17 & $87752704/40679151345$ & 0.002157191\\
+8 & 18 & $309723136/122037454035$ & 0.002537935\\
+9 & 19 & $1816920064/3295011258945$ & 0.000551415\\
+9 & 20 & $5781323776/9885033776835$ & 0.000584856\\
+9 & 21 & $20152582144/29655101330505$ & 0.000679565\\
+10 & 22 & $64086867968/444826519957575$ & 0.000144072\\
+10 & 23 & $196893212672/1334479559872725$ & 0.000147543\\
+\bottomrule\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}[Proof outline]
+The upper bound is Theorem~\ref{thm:vb}, and the value of the volume bound is computed in the kernel. For the lower bound an explicit strategy of horizon $N$, stored as one byte per game, is decoded and its exact success computed by compiled code; a kernel-checked theorem identifies the computed value with the success of the decoded strategy. For $K=6$ the optima of Theorem~\ref{thm:ext} are compared with the volume bound.
+\end{proof}
+\noindent In every case $N>g(K)$ (Theorem~\ref{thm:gvalues}), so by Theorem~\ref{thm:bound} these optima lie strictly below the ceiling $(2p)^N/K!$.

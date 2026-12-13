@@ -283,13 +283,19 @@
    "id": "k3err",
    "tex": "thmlib/k3err.tex",
    "check": "kernel",
-   "lean_text": "\\nolinkurl{MM33Q3.k3_error_upper}, \\nolinkurl{MM33Q3.k3_error_O}, \\nolinkurl{MM33Q3.A_bound} in \\nolinkurl{MM33Q3/Main.lean}; \\nolinkurl{MM33Q3.error_sandwich} in \\nolinkurl{MM33Q3/Sandwich.lean}; \\nolinkurl{MM33Q3.Ey_eq_A} in \\nolinkurl{MM33Q3/PathSum.lean}; \\nolinkurl{MM33Q3.stepOK} in \\nolinkurl{MM33Q3/Upper.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+   "lean_text": "\\nolinkurl{MM33Q3.k3_error_upper}, \\nolinkurl{MM33Q3.k3_error_O}, \\nolinkurl{MM33Q3.A_bound} in \\nolinkurl{MM33Q3/Main.lean}; \\nolinkurl{MM33Q3.error_sandwich} in \\nolinkurl{MM33Q3/Sandwich.lean}; \\nolinkurl{MM33Q3.Ey_eq_A} in \\nolinkurl{MM33Q3/PathSum.lean}; \\nolinkurl{MM33Q3.stepOK} in \\nolinkurl{MM33Q3/Upper.lean}; lower bound and two-sided form: \\nolinkurl{MM33Q3.k3_error_lower}, \\nolinkurl{MM33Q3.k3_error_Theta} in \\nolinkurl{MM33Q3/Theta.lean}, built on \\nolinkurl{MM33Q3/Lower1.lean}, \\dots, \\nolinkurl{MM33Q3/Lower4.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   },
   {
    "id": "gpendant",
    "tex": "thmlib/gpendant.tex",
    "check": "kernel",
    "lean_text": "in \\nolinkurl{Q2/PendantCount.lean}: \\nolinkurl{NoisyTournament.Q2.card_Ext_Ypend}, \\nolinkurl{NoisyTournament.Q2.card_Ext_Ypend_zero}, \\nolinkurl{NoisyTournament.Q2.delta_pairs_le}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "vbattained",
+   "tex": "thmlib/vbattained.tex",
+   "check": "native",
+   "lean_text": "in \\nolinkurl{NoisyTournaments/P4/VB/R7_13.lean}, \\dots, \\nolinkurl{NoisyTournaments/P4/VB/R10_23.lean}: \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_K_N} and \\nolinkurl{NoisyTournament.P4.VB.optR_K_N}; \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_10}, \\dots, \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_12} in \\nolinkurl{NoisyTournaments/P4/VB/InTable.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_vb}, \\nolinkurl{NoisyTournament.Impl.successR_decodeR}, \\nolinkurl{NoisyTournament.Impl.vbR_value} in \\nolinkurl{NoisyTournaments/P4/VBStrat.lean}, with \\nolinkurl{vb_R} (Theorem~\\ref{thm:vb}); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   }
  ],
  "friedman_all": true,
@@ -301,7 +307,7 @@
    ],
    "3": [
     0,
-    100
+    160
    ],
    "4": [
     0,
@@ -317,7 +323,7 @@
    ],
    "7": [
     0,
-    13
+    15
    ]
   },
   "W": {
@@ -436,7 +442,7 @@
    "place": "tables",
    "width": "0.9",
    "label": "fig:tables",
-   "caption": "All 118 entries of Friedman's two tables and the further verified values, in the layout of his page, shown up to $N=60$ (ranking with $K=2$ and $K=3$ continues to $N=79$ and $N=100$, and the winner with $K=3$ to $N=62$, in Appendix~\\ref{app:tables}). Unmarked values are kernel-checked: ranking with $K=2$ (every $N$ shown) and $K=3$ up to $N=40$, and the winner with $K=2$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\\ref{thm:k2}, evaluated exactly). $\\dagger$: verified optimal with compiled evaluation (Theorems~\\ref{thm:friedmanR},~\\ref{thm:friedmanW},~\\ref{thm:ext}). Shaded cells lie beyond Friedman's table. Exact fractions are in Tables~\\ref{tab:verR}--\\ref{tab:extW} and Appendix~\\ref{app:tables}."
+   "caption": "All 118 entries of Friedman's two tables and the further verified values, in the layout of his page, shown up to $N=60$ (ranking with $K=2$ and $K=3$ continues to $N=79$ and $N=160$, and the winner with $K=3$ to $N=62$, in Appendix~\\ref{app:tables}). Unmarked values are kernel-checked: ranking with $K=2$ (every $N$ shown) and $K=3$ up to $N=40$, and the winner with $K=2$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\\ref{thm:k2}, evaluated exactly). $\\dagger$: verified optimal with compiled evaluation (Theorems~\\ref{thm:friedmanR},~\\ref{thm:friedmanW},~\\ref{thm:ext}). Shaded cells lie beyond Friedman's table. Exact fractions are in Tables~\\ref{tab:verR}--\\ref{tab:extW} and Appendix~\\ref{app:tables}."
   }
  ]
 }

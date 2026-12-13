@@ -1,11 +1,11 @@
-\begin{theorem}[three players: the ranking error up to a linear factor]\label{thm:k3err}
+\begin{theorem}[three players: the exact order of the ranking error]\label{thm:k3err}
 Let $\frac12<p<1$, $t=(p/q)^{1/3}$ and $F=p^{2/3}q^{1/3}+p^{1/3}q^{2/3}=e^{-\C_{1/3}(p)}$, and let $F_0=\frac{3t}{t-1}+t$ and $W(t)=\frac{F_0}{t}+\frac1t+\frac{F_0}{t^2}$. For every $N\ge0$,
 \[
 1-\PR(3,N+1)\ \le\ \tfrac56\cdot2p\cdot F^N\big(t+t(t-1)\,N\,W(t)\big).
 \]
-In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for every $N\ge1$.
+In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for every $N\ge1$. Conversely there are $c=c(p)>0$ and $N_0$ with $1-\PR(3,N)\ge c\,N\,F^N$ for every $N\ge N_0$. So the optimal three-player ranking error is of exact order $N\,e^{-N\C_{1/3}(p)}$.
 \end{theorem}
 \begin{proof}[Proof outline]
-The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$.
+The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$. For the lower bound, $E$ is compared with a Doob transform of the process; Lyapunov functions show that the transformed process spends a positive fraction of the time in the states that contribute to the error, which gives a factor linear in $N$.
 \end{proof}
-\noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one.
+\noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one, and the lower bound shows that the linear factor cannot be removed.

@@ -20,6 +20,8 @@ $g(K)$ & 1&2$^\dagger$&4$^\dagger$&6$^\dagger$&9$^\dagger$&11$^\dagger$&14$^\dag
 Also $43\le g(16)$ and $47\le g(17)\le48$ ($\dagger$).
 So, for example, with seven players the best ranking success is exactly $(4/3)^N/7!$ for up to $11$ games.
 
+Beyond $g(K)$ the optimum falls below $(4/3)^N/K!$, but it can still meet the smaller volume bound of Theorem~\ref{thm:vb} exactly: for $6$ to $10$ players there are explicit schedules that do so for several values of $N$ beyond $g(K)$, for example $16$ to $18$ games for eight players (Theorem~\ref{thm:vbattained}).
+
 \subsection{The structure of $g$}
 $g(K)$ is one case of a quantity defined for any partial knowledge: for the set of orders still possible, $f$ is the largest number of further games that can all be non-redundant, and $g(K)$ is $f$ of all $K!$ orders. Knowing more never allows more non-redundant games. If the known results split the players into groups stacked entirely above one another, the non-redundant games of the groups simply add up. Merging separate groups gives extra games: adding one new player to $K$ adds at least $\lfloor\log_2(K+1)\rfloor$, by binary insertion. Hence $g(K)\ge\sum_{i\le K}\lfloor\log_2i\rfloor$, the gap $\log_2K!-g(K)$ lies between $0$ and $\sum_{i\le K}\mathrm{frac}(\log_2i)$, and no formula $g(K)=\lfloor\log_2(K!/c)\rfloor$ with a constant $c$ fits every $K\ge3$ (Theorems~\ref{thm:gposet} and~\ref{thm:gbounds}).
 
@@ -94,4 +96,4 @@ For guessing the winner this speed is reached (Theorem~\ref{thm:expupperW}) by a
 
 For ranking the same rate is reached (Theorems~\ref{thm:expupperR} and~\ref{thm:explimitR}) by an equally simple rule that ignores $N$ and $p$: keep a current guess of the order; replay the neighbouring pair whose head-to-head record, counted in favour of the guess, is smallest; if the lower-placed player wins when that record is even, swap the two; at the end, name the current guess. So for every $K$ and every $p$ with $\frac12\le p<1$ the optimal error decays at exactly the rate $e^{-N\C_{1/K}(p)}$, for ranking and for picking the winner alike.
 
-For three players the bound is sharper: the optimal ranking error is at most a constant times $N\,e^{-N\C_{1/3}(p)}$, with a factor linear in $N$ (Theorem~\ref{thm:k3err}).
+For three players the optimal ranking error is of exact order $N\,e^{-N\C_{1/3}(p)}$: a factor linear in $N$ times the exponential (Theorem~\ref{thm:k3err}).

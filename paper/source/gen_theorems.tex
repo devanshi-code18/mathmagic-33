@@ -69,13 +69,37 @@ Theorems~\ref{thm:friedmanR} and~\ref{thm:friedmanW}.
 
 
 \begin{theorem}[verified values beyond Friedman's tables]\label{thm:ext}
-At $p=2/3$ the optimum over all strategies of exactly $N$ games equals the value given in Tables~\ref{tab:extR}--\ref{tab:extW} and Appendix~\ref{app:tables} for ranking with $K=2$, $N\le79$; $K=3$, $N\le100$; $K=4$, $N\le40$; $K=5$, $N\le18$; $K=6$, $N\le14$; $K=7$, $N\le13$; and for the winner with $K=2$, $N\le60$; $K=3$, $N\le62$; $K=4$, $N\le40$; $K=5$, $N\le19$; $K=6$, $N\le15$; $K=7$, $N=13$; $K=8$, $N\le12$.
+At $p=2/3$ the optimum over all strategies of exactly $N$ games equals the value given in Tables~\ref{tab:extR}--\ref{tab:extW} and Appendix~\ref{app:tables} for ranking with $K=2$, $N\le79$; $K=3$, $N\le160$; $K=4$, $N\le40$; $K=5$, $N\le18$; $K=6$, $N\le14$; $K=7$, $N\le13$; and for the winner with $K=2$, $N\le60$; $K=3$, $N\le62$; $K=4$, $N\le40$; $K=5$, $N\le19$; $K=6$, $N\le15$; $K=7$, $N=13$; $K=8$, $N\le12$.
 \end{theorem}
 \par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \nolinkurl{NoisyTournaments/Tables/Ext/*.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
 
 \begin{proof}
 As for Theorem~\ref{thm:friedmanR}: the sound table checker confirms the root values of the integer recursion of Theorem~\ref{thm:dp}(iii), and the checks are run by compiled code. (The values for $K=2$, both objectives, and for ranking with $K=3$, $N\le40$, are also covered by the kernel-checked Theorems~\ref{thm:k2} and~\ref{thm:k3exact}.)
 \end{proof}
+
+
+\begin{theorem}[the volume bound is attained]\label{thm:vbattained}
+At $p=2/3$ the optimal ranking success equals the volume bound of Theorem~\ref{thm:vb}, $\PR(K,N)=\frac1{K!}\,T_N(K!)$, for $K=6$, $N=10,11,12$; $K=7$, $N=13,14,15$; $K=8$, $N=16,17,18$; $K=9$, $N=19,20,21$; and $K=10$, $N=22,23$. The values for $K=6$ and $K=7$ appear in the ranking tables of Section~\ref{sec:tables}; those for $K\ge8$ are:
+\begin{center}\small
+\begin{tabular}{rrll}\toprule
+$K$ & $N$ & $\PR(K,N)$ & decimal\\ \midrule
+8 & 16 & $27099136/13559717115$ & 0.001998503\\
+8 & 17 & $87752704/40679151345$ & 0.002157191\\
+8 & 18 & $309723136/122037454035$ & 0.002537935\\
+9 & 19 & $1816920064/3295011258945$ & 0.000551415\\
+9 & 20 & $5781323776/9885033776835$ & 0.000584856\\
+9 & 21 & $20152582144/29655101330505$ & 0.000679565\\
+10 & 22 & $64086867968/444826519957575$ & 0.000144072\\
+10 & 23 & $196893212672/1334479559872725$ & 0.000147543\\
+\bottomrule\end{tabular}
+\end{center}
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{NoisyTournaments/P4/VB/R7_13.lean}, \dots, \nolinkurl{NoisyTournaments/P4/VB/R10_23.lean}: \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_K_N} and \nolinkurl{NoisyTournament.P4.VB.optR_K_N}; \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_10}, \dots, \nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_12} in \nolinkurl{NoisyTournaments/P4/VB/InTable.lean}; kernel-checked tools \nolinkurl{NoisyTournament.Impl.isOptimalR_of_vb}, \nolinkurl{NoisyTournament.Impl.successR_decodeR}, \nolinkurl{NoisyTournament.Impl.vbR_value} in \nolinkurl{NoisyTournaments/P4/VBStrat.lean}, with \nolinkurl{vb_R} (Theorem~\ref{thm:vb}); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+The upper bound is Theorem~\ref{thm:vb}, and the value of the volume bound is computed in the kernel. For the lower bound an explicit strategy of horizon $N$, stored as one byte per game, is decoded and its exact success computed by compiled code; a kernel-checked theorem identifies the computed value with the success of the decoded strategy. For $K=6$ the optima of Theorem~\ref{thm:ext} are compared with the volume bound.
+\end{proof}
+\noindent In every case $N>g(K)$ (Theorem~\ref{thm:gvalues}), so by Theorem~\ref{thm:bound} these optima lie strictly below the ceiling $(2p)^N/K!$.
 
 
 \begin{theorem}[two players]\label{thm:k2}
@@ -585,16 +609,16 @@ As for Theorem~\ref{thm:explimitW}, with Theorem~\ref{thm:expupperR} in place of
 \noindent For $K=2$ the exponent is the Chernoff information~\cite{chernoff}; related work on noisy sorting and active hypothesis testing is discussed in Section~\ref{sec:related}.
 
 
-\begin{theorem}[three players: the ranking error up to a linear factor]\label{thm:k3err}
+\begin{theorem}[three players: the exact order of the ranking error]\label{thm:k3err}
 Let $\frac12<p<1$, $t=(p/q)^{1/3}$ and $F=p^{2/3}q^{1/3}+p^{1/3}q^{2/3}=e^{-\C_{1/3}(p)}$, and let $F_0=\frac{3t}{t-1}+t$ and $W(t)=\frac{F_0}{t}+\frac1t+\frac{F_0}{t^2}$. For every $N\ge0$,
 \[
 1-\PR(3,N+1)\ \le\ \tfrac56\cdot2p\cdot F^N\big(t+t(t-1)\,N\,W(t)\big).
 \]
-In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for every $N\ge1$.
+In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for every $N\ge1$. Conversely there are $c=c(p)>0$ and $N_0$ with $1-\PR(3,N)\ge c\,N\,F^N$ for every $N\ge N_0$. So the optimal three-player ranking error is of exact order $N\,e^{-N\C_{1/3}(p)}$.
 \end{theorem}
-\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33Q3.k3_error_upper}, \nolinkurl{MM33Q3.k3_error_O}, \nolinkurl{MM33Q3.A_bound} in \nolinkurl{MM33Q3/Main.lean}; \nolinkurl{MM33Q3.error_sandwich} in \nolinkurl{MM33Q3/Sandwich.lean}; \nolinkurl{MM33Q3.Ey_eq_A} in \nolinkurl{MM33Q3/PathSum.lean}; \nolinkurl{MM33Q3.stepOK} in \nolinkurl{MM33Q3/Upper.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33Q3.k3_error_upper}, \nolinkurl{MM33Q3.k3_error_O}, \nolinkurl{MM33Q3.A_bound} in \nolinkurl{MM33Q3/Main.lean}; \nolinkurl{MM33Q3.error_sandwich} in \nolinkurl{MM33Q3/Sandwich.lean}; \nolinkurl{MM33Q3.Ey_eq_A} in \nolinkurl{MM33Q3/PathSum.lean}; \nolinkurl{MM33Q3.stepOK} in \nolinkurl{MM33Q3/Upper.lean}; lower bound and two-sided form: \nolinkurl{MM33Q3.k3_error_lower}, \nolinkurl{MM33Q3.k3_error_Theta} in \nolinkurl{MM33Q3/Theta.lean}, built on \nolinkurl{MM33Q3/Lower1.lean}, \dots, \nolinkurl{MM33Q3/Lower4.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
 
 \begin{proof}[Proof outline]
-The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$.
+The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$. For the lower bound, $E$ is compared with a Doob transform of the process; Lyapunov functions show that the transformed process spends a positive fraction of the time in the states that contribute to the error, which gives a factor linear in $N$.
 \end{proof}
-\noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one.
+\noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one, and the lower bound shows that the linear factor cannot be removed.
