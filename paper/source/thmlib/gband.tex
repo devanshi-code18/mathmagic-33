@@ -1,0 +1,6 @@
+\begin{theorem}[a nearly sorted family with unbounded loss]\label{thm:gband}
+For $n\ge0$ let $B_n$ be the partial order on players $0,\dots,n-1$ in which $i$ is below $j$ whenever $i+2\le j$, so that only neighbours $i,i+1$ are uncompared. Then $e(B_n)=F_{n+1}$, the $(n+1)$-st Fibonacci number, and $f(B_n)=\lfloor n/2\rfloor$. Hence $\lambda(B_n)=\log_2F_{n+1}-\lfloor n/2\rfloor$, which satisfies $\lambda(B_{n+1})\ge n(\log_23-1)-\frac{n+1}2$ and is unbounded.
+\end{theorem}
+\begin{proof}[Proof outline]
+A linear extension of $B_n$ swaps some disjoint neighbouring pairs, which gives the Fibonacci count. For $f$: playing the disjoint neighbouring pairs $\{0,1\},\{2,3\},\dots$ gives $f(B_n)\ge\lfloor n/2\rfloor$; for the upper bound, every non-redundant game is between neighbours, and the proof splits the remaining orders at a threshold and applies the ordinal-sum rule of Theorem~\ref{thm:gposet}(iii), by induction on $n$. The lower bound on the loss follows from $F_{n+2}\ge(3/2)^n$.
+\end{proof}

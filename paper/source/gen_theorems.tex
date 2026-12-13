@@ -185,6 +185,16 @@ Counting: each of the $k$ decided pairs halves the number of linear extensions, 
 \end{proof}
 
 
+\begin{theorem}[a nearly sorted family with unbounded loss]\label{thm:gband}
+For $n\ge0$ let $B_n$ be the partial order on players $0,\dots,n-1$ in which $i$ is below $j$ whenever $i+2\le j$, so that only neighbours $i,i+1$ are uncompared. Then $e(B_n)=F_{n+1}$, the $(n+1)$-st Fibonacci number, and $f(B_n)=\lfloor n/2\rfloor$. Hence $\lambda(B_n)=\log_2F_{n+1}-\lfloor n/2\rfloor$, which satisfies $\lambda(B_{n+1})\ge n(\log_23-1)-\frac{n+1}2$ and is unbounded.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{Q2/Band.lean}: \nolinkurl{NoisyTournament.Q2.card_Ext_band}, \nolinkurl{NoisyTournament.Q2.fR_band}, \nolinkurl{NoisyTournament.Q2.loss_band_ge}, \nolinkurl{NoisyTournament.Q2.loss_band_unbounded}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+A linear extension of $B_n$ swaps some disjoint neighbouring pairs, which gives the Fibonacci count. For $f$: playing the disjoint neighbouring pairs $\{0,1\},\{2,3\},\dots$ gives $f(B_n)\ge\lfloor n/2\rfloor$; for the upper bound, every non-redundant game is between neighbours, and the proof splits the remaining orders at a threshold and applies the ordinal-sum rule of Theorem~\ref{thm:gposet}(iii), by induction on $n$. The lower bound on the loss follows from $F_{n+2}\ge(3/2)^n$.
+\end{proof}
+
+
 \begin{theorem}[the last game]\label{thm:last}
 Let $\frac12\le p\le1$, let $w\ge0$ be any weights on the $K!$ orders (for example the posterior after earlier games), and let $\pi_x=\sum_{\sigma:\,x\text{ best in }\sigma}w_\sigma$. Let $a$ have the largest $\pi$, and $b\ne a$ the largest $\pi$ among the other players. With exactly one game left, every strategy has weighted winner success at most $p\pi_a+\max(q\pi_a,p\pi_b)$, and the game $a$ vs $b$ attains it (guess $a$ if $a$ wins; if $b$ wins, guess $a$ when $p\pi_b\le q\pi_a$ and $b$ otherwise).
 \end{theorem}

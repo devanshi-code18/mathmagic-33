@@ -296,6 +296,12 @@
    "tex": "thmlib/vbattained.tex",
    "check": "native",
    "lean_text": "in \\nolinkurl{NoisyTournaments/P4/VB/R7_13.lean}, \\dots, \\nolinkurl{NoisyTournaments/P4/VB/R10_23.lean}: \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_K_N} and \\nolinkurl{NoisyTournament.P4.VB.optR_K_N}; \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_10}, \\dots, \\nolinkurl{NoisyTournament.P4.VB.vbAttainedR_6_12} in \\nolinkurl{NoisyTournaments/P4/VB/InTable.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_vb}, \\nolinkurl{NoisyTournament.Impl.successR_decodeR}, \\nolinkurl{NoisyTournament.Impl.vbR_value} in \\nolinkurl{NoisyTournaments/P4/VBStrat.lean}, with \\nolinkurl{vb_R} (Theorem~\\ref{thm:vb}); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "gband",
+   "tex": "thmlib/gband.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{Q2/Band.lean}: \\nolinkurl{NoisyTournament.Q2.card_Ext_band}, \\nolinkurl{NoisyTournament.Q2.fR_band}, \\nolinkurl{NoisyTournament.Q2.loss_band_ge}, \\nolinkurl{NoisyTournament.Q2.loss_band_unbounded}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,
