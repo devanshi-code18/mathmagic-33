@@ -37,11 +37,136 @@
  Quot.sound,
  w3_breakpoint_9._native.native_decide.ax_1_1,
  NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_10._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_11._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_12._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_13._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_14._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_15._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_16._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_17._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_18._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_19._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
 'MM33P2.w3_breakpoint_20' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  w3_breakpoint_20._native.native_decide.ax_1_1,
  NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_21._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_22._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_24._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_25._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_26._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_27._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_28._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_29._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_30._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_31._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_32._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_33._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_34._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_35._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
 'MM33P2.w3_breakpoint_36' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
