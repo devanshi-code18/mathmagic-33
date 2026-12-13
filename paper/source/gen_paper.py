@@ -6,9 +6,9 @@ V = json.load(open('verified.json'))
 vals = json.load(open('values.json'))
 T = {(v['obj'], v['K'], v['N']): F(v['num'], v['den']) for v in vals}
 FR = {(v['obj'], v['K'], v['N']) for v in vals if v['friedman']}
-CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gpendantcor', 'gband',
+CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'vbattained', 'vbobstruct', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds', 'gpendant', 'gpendantcor', 'gband',
          'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3prop6', 'w3break', 'relaxed', 'k3liar',
-         'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarUpper', 'liarOne', 'liarW3', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3err', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
+         'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarUpper', 'liarOne', 'liarW3', 'highp', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3err', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
 thms = sorted(V['theorems'], key=lambda t: CANON.index(t['id']) if t['id'] in CANON else 99)
 ids = [t['id'] for t in thms]
 has = lambda i: i in ids
@@ -66,6 +66,8 @@ for i in order:
             s += "\n" + open('plainlib/gvalues_plain.tex').read()
         if i == 'bound' and has('vbattained'):
             s += "\n" + open('plainlib/vbattained_extra.tex').read()
+        if i == 'bound' and has('vbobstruct'):
+            s += "\n" + open('plainlib/vbobstruct_extra.tex').read()
         if i == 'bound' and has('gposet'):
             s += "\n" + open('plainlib/gstruct.tex').read()
         if i == 'bound' and has('gpendant'):
@@ -88,6 +90,8 @@ for i in order:
             s += "\n" + open('plainlib/liarOne_extra.tex').read()
         if i == 'liarlower' and has('liarW3'):
             s += "\n" + open('plainlib/liarW3_extra.tex').read()
+        if i == 'liarlower' and has('highp'):
+            s += "\n" + open('plainlib/highp_extra.tex').read()
         pl.append(s)
 open('gen_plain.tex', 'w').write("\n".join(pl) if pl else r"\noindent No result is verified in this draft yet." + "\n")
 

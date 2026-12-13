@@ -1,0 +1,14 @@
+\begin{theorem}[when upsets are rare the best tournaments correct the most lies]\label{thm:highp}
+Let $K\ge2$, $N\ge0$ and $q=1-p$.
+(i) For $0\le p\le1$, a strategy of horizon $N$ that sorts against $e$ lies has ranking error at most $\sum_{j>e}\binom Njp^{N-j}q^j$, the probability of more than $e$ upsets in $N$ games.
+(ii) For $\frac12\le p\le1$ and $e\le N$, a strategy of horizon $N$ that does not sort against $e$ lies has ranking error at least $p^{N-e}q^e/K!$.
+(iii) If some strategy of horizon $N$ sorts against $e$ lies ($e\le N$) and $\frac12\le p<1$ with $p>K!\,2^Nq$, then every strategy that does not sort against $e$ lies has strictly smaller success than that one.
+(iv) If some strategy of horizon $N$ sorts against $e$ lies, $N<N_K(e+1)$ and $e+1\le N$, then for $\frac12\le p\le1$,
+\[
+\frac{p^{N-e-1}q^{e+1}}{K!}\ \le\ 1-\PR(K,N)\ \le\ \sum_{j>e}\binom Njp^{N-j}q^j\ \le\ 2^Nq^{e+1},
+\]
+so as $p\to1$ the optimal ranking error is of order $q^{e+1}$.
+\end{theorem}
+\begin{proof}[Proof outline]
+(i) Every pair (true order, results) with at most $e$ upsets is decoded correctly, and the probability of exactly $j$ upsets is $\binom Njp^{N-j}q^j$. (ii) Some order $\sigma$ and some result sequence with at most $e$ upsets for $\sigma$ are decoded wrongly; that sequence has probability $p^{N-j}q^j\ge p^{N-e}q^e$ under $\sigma$ (with $j\le e$ its number of upsets), and $\sigma$ has prior $1/K!$. (iii) By (i) and (ii) it suffices that $\sum_{j>e}\binom Njp^{N-j}q^j<p^{N-e}q^e/K!$. Dividing by $p^{N-e}q^e$, the left side becomes $\sum_{j>e}\binom Nj(q/p)^{j-e}\le2^Nq/p$, which is less than $1/K!$ when $p>K!\,2^Nq$. (iv) combines (i) for the sorting strategy with (ii) for $e+1$, which applies to every strategy because $N<N_K(e+1)$; the last inequality uses $\sum_j\binom Nj=2^N$.
+\end{proof}

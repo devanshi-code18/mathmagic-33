@@ -140,3 +140,49 @@ phi = (1 + 5 ** 0.5) / 2
 assert abs(phi ** 3 - 2 * phi ** 2 + 1) < 1e-12 and abs(phi / (1 + phi) - (5 ** 0.5 - 1) / 2) < 1e-12
 print('Theorem 25: x = phi solves x^3 - 2x^2 + 1 = 0; p =', round(phi / (1 + phi), 4))
 print('all checks passed')
+
+# Open question on the volume bound: compare the Lean-verified optima at p = 2/3 with V_{K,N}
+import json, os
+from math import comb
+_here = os.path.dirname(os.path.abspath(__file__))
+_vals = json.load(open(os.path.join(_here, 'values.json')))
+_R = {(v['K'], v['N']): F(v['num'], v['den']) for v in _vals if v['obj'] == 'R'}
+
+
+def vb(K, N, p=F(2, 3)):
+    q = 1 - p; m = 2 ** N; tot = F(0)
+    for j in range(N + 1):
+        take = min(factorial(K) * comb(N, j), m); tot += take * p ** (N - j) * q ** j; m -= take
+        if m == 0: break
+    return tot / factorial(K)
+
+
+tables = {3: 160, 4: 40, 5: 18, 6: 14, 7: 15}          # verified ranking ranges (Theorems 8, 9)
+vbcells = {8: [16, 17, 18], 9: [19, 20, 21], 10: [22, 23]}  # Theorem 9
+gK = {3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21}
+thr = {3: 13, 4: 14, 5: 14, 6: 17, 7: 21, 8: 20, 9: 24, 10: 27}  # Theorem (iv)
+summary = {}
+for K in range(3, 11):
+    eq, strict, op = [], [], []
+    for N in range(thr[K]):
+        v = vb(K, N); ceiling = F(4, 3) ** N / factorial(K)
+        if N <= gK[K]:
+            assert v == ceiling; eq.append(N)          # R = ceiling (Theorem 12) and V = ceiling
+        elif K in tables and N <= tables[K]:
+            assert (K, N) in _R; (eq if _R[(K, N)] == v else strict).append(N)
+        elif N in vbcells.get(K, []):
+            eq.append(N)
+        elif v == ceiling:
+            strict.append(N)                           # R < ceiling = V (Theorem 12)
+        else:
+            op.append(N)
+    summary[K] = (eq, strict, op)
+assert summary[3] == ([0, 1, 2, 3, 4, 6], [5, 7, 8, 9, 10, 11, 12], [])
+assert summary[4] == ([0, 1, 2, 3, 4, 5, 6, 7, 9], [8, 10, 11, 12, 13], [])
+assert summary[5] == (list(range(10)), [10, 11, 12, 13], [])
+assert summary[6][2] == [15, 16] and summary[7][2] == [16, 17, 18, 19, 20] and summary[8][2] == [19]
+assert summary[9][2] == [22, 23] and summary[10][2] == [24, 25, 26]
+print('Volume bound at p = 2/3 (equal / strict / open below the threshold):')
+for K, (e, s, o) in summary.items():
+    print('  K =', K, 'equal', e, 'strict', s, 'open', o)
+print('all volume-bound checks passed')

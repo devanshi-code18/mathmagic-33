@@ -308,6 +308,18 @@
    "tex": "thmlib/gpendantcor.tex",
    "check": "kernel",
    "lean_text": "\\nolinkurl{NoisyTournament.Q2.delta_le_log_of_loss_le} in \\nolinkurl{Q2/PendantCount.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "vbobstruct",
+   "tex": "thmlib/vbobstruct.tex",
+   "check": "kernel",
+   "lean_text": "(i)--(iii) in \\nolinkurl{MM33LC/VBObstruction.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \\nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \\nolinkurl{MM33LC/VBObstructionCells.lean}: \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \\dots, \\nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "highp",
+   "tex": "thmlib/highp.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{MM33LC/HighP.lean}: (i) \\nolinkurl{NoisyTournament.Q4.one_sub_successR_le_of_liarSorts}; (ii) \\nolinkurl{NoisyTournament.Q4.one_sub_successR_ge_of_not_liarSorts}; (iii) \\nolinkurl{NoisyTournament.Q4.successR_lt_of_not_liarSorts}; (iv) \\nolinkurl{NoisyTournament.Q4.highP_order}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,

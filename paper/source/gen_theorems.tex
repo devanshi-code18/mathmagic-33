@@ -102,6 +102,20 @@ The upper bound is Theorem~\ref{thm:vb}, and the value of the volume bound is co
 \noindent In every case $N>g(K)$ (Theorem~\ref{thm:gvalues}), so by Theorem~\ref{thm:bound} these optima lie strictly below the ceiling $(2p)^N/K!$.
 
 
+\begin{theorem}[when the volume bound cannot be attained]\label{thm:vbobstruct}
+Let $K\ge2$ and $\frac12<p<1$, and write $V_{K,N}=\frac1{K!}T_N(K!)$ for the volume bound of Theorem~\ref{thm:vb}.
+(i) If $K!\sum_{i\le e}\binom Ni\le2^N$ and a strategy of horizon $N$ does not sort against $e$ lies, its ranking success is strictly less than $V_{K,N}$.
+(ii) Hence, if $K!\sum_{i\le e}\binom Ni\le2^N$ and $N<N_K(e)$, in particular if $N<Ke+S(K)$, no strategy of horizon $N$ attains $V_{K,N}$.
+(iii) If $K\le S(K)$ and there are $r\ge1$ and $q_0$ with $(r+1)^K\le2^Kr^{K-1}$ and $K!\,\big((r+1)^K\big)^{q_0}\le\big(2^Kr^{K-1}\big)^{q_0}$, then no strategy of horizon $N\ge Kq_0$ attains $V_{K,N}$.
+(iv) For $K=3,4,5,6,7,8,9,10$ and every $N\ge13,14,14,17,21,20,24,27$ respectively, every strategy of horizon $N$ has ranking success strictly less than $V_{K,N}$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} (i)--(iii) in \nolinkurl{MM33LC/VBObstruction.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction'}, \nolinkurl{NoisyTournament.Q4.vb_R_obstruction_large}; (iv) in \nolinkurl{MM33LC/VBObstructionCells.lean}: \nolinkurl{NoisyTournament.Q4.vb_R_strict_K3}, \dots, \nolinkurl{NoisyTournament.Q4.vb_R_strict_K10}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+(i) The success of a strategy is $\frac1{K!}$ times a sum of $2^N$ values $\Pr[\omega\mid\sigma]$, one for each leaf $\omega$, taken at distinct pairs (leaf, order), as in the proof of Theorem~\ref{thm:vb}. The values $p^{N-j}q^j$ with $j\le e$ occur $K!\sum_{i\le e}\binom Ni$ times in the multiset, at most $2^N$, so all of them are among the $2^N$ largest. To attain $V_{K,N}$ the strategy must therefore use every pair (leaf, order) with at most $e$ upsets, that is, guess correctly whenever the true order has at most $e$ upsets; otherwise a used value is strictly smaller than an unused one, because $q<p$. (ii) follows from (i) and Theorem~\ref{thm:liarlower}. (iii) applies (ii) with $e=\lfloor N/K\rfloor$, bounding the binomial sums by powers. (iv) applies (ii) and (iii) with explicit parameters for each $K$.
+\end{proof}
+
+
 \begin{theorem}[two players]\label{thm:k2}
 Let $K=2$, $\frac12\le p\le1$ and $N\ge0$. For ranking and for the winner alike, the optimum is best-of-$N$ with ties split:
 \begin{align*}
@@ -507,6 +521,24 @@ For all $e,N\ge0$: some strategy of horizon $N$ names the best player correctly 
 \emph{Upper bound.} Count the losses of each player and always play two players that each have at most $e$ losses (while two such players exist); at the end name a player with at most $e$ losses. The best player loses only upset games, so it never has more than $e$ losses. A player is no longer played once it has $e+1$ losses, so after $3e+2$ games two players with at most $e$ losses each would account for at most $2e+(e+1)=3e+1$ losses, which is impossible: the best player is the only one left with at most $e$ losses. \emph{Lower bound.} With $N\le3e+1$ games an adversary, answering each game as the current situation requires, keeps two orders with different best players both consistent with the results up to $e$ upsets, so every strategy fails for one of them.
 \end{proof}
 \noindent This is the case $n=3$ of the result of Ravikumar, Ganesan and Lakshmanan~\cite{rgl} that the maximum of $n$ elements can be found against $e$ lies with exactly $(e+1)n-1$ comparisons; it is included here with a Lean proof.
+
+
+\begin{theorem}[when upsets are rare the best tournaments correct the most lies]\label{thm:highp}
+Let $K\ge2$, $N\ge0$ and $q=1-p$.
+(i) For $0\le p\le1$, a strategy of horizon $N$ that sorts against $e$ lies has ranking error at most $\sum_{j>e}\binom Njp^{N-j}q^j$, the probability of more than $e$ upsets in $N$ games.
+(ii) For $\frac12\le p\le1$ and $e\le N$, a strategy of horizon $N$ that does not sort against $e$ lies has ranking error at least $p^{N-e}q^e/K!$.
+(iii) If some strategy of horizon $N$ sorts against $e$ lies ($e\le N$) and $\frac12\le p<1$ with $p>K!\,2^Nq$, then every strategy that does not sort against $e$ lies has strictly smaller success than that one.
+(iv) If some strategy of horizon $N$ sorts against $e$ lies, $N<N_K(e+1)$ and $e+1\le N$, then for $\frac12\le p\le1$,
+\[
+\frac{p^{N-e-1}q^{e+1}}{K!}\ \le\ 1-\PR(K,N)\ \le\ \sum_{j>e}\binom Njp^{N-j}q^j\ \le\ 2^Nq^{e+1},
+\]
+so as $p\to1$ the optimal ranking error is of order $q^{e+1}$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{MM33LC/HighP.lean}: (i) \nolinkurl{NoisyTournament.Q4.one_sub_successR_le_of_liarSorts}; (ii) \nolinkurl{NoisyTournament.Q4.one_sub_successR_ge_of_not_liarSorts}; (iii) \nolinkurl{NoisyTournament.Q4.successR_lt_of_not_liarSorts}; (iv) \nolinkurl{NoisyTournament.Q4.highP_order}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+(i) Every pair (true order, results) with at most $e$ upsets is decoded correctly, and the probability of exactly $j$ upsets is $\binom Njp^{N-j}q^j$. (ii) Some order $\sigma$ and some result sequence with at most $e$ upsets for $\sigma$ are decoded wrongly; that sequence has probability $p^{N-j}q^j\ge p^{N-e}q^e$ under $\sigma$ (with $j\le e$ its number of upsets), and $\sigma$ has prior $1/K!$. (iii) By (i) and (ii) it suffices that $\sum_{j>e}\binom Njp^{N-j}q^j<p^{N-e}q^e/K!$. Dividing by $p^{N-e}q^e$, the left side becomes $\sum_{j>e}\binom Nj(q/p)^{j-e}\le2^Nq/p$, which is less than $1/K!$ when $p>K!\,2^Nq$. (iv) combines (i) for the sorting strategy with (ii) for $e+1$, which applies to every strategy because $N<N_K(e+1)$; the last inequality uses $\sum_j\binom Nj=2^N$.
+\end{proof}
 
 
 \begin{theorem}[no schedule beats the exponent $\C_{1/K}$]\label{thm:explower}
