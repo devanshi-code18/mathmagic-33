@@ -31,10 +31,12 @@ An \emph{upset} on a path, for $\sigma$, is a game won by the worse player in $\
 
 \input{brief}
 
+\input{related}
+
 \input{gen_figures_model}
 
 \section{How the results are verified}\label{sec:method}
-Every statement in this paper is a theorem checked in the Lean~4 proof assistant with the Mathlib library (Lean~4 v4.36.0, Mathlib commit fc4f59e; the Lean source is at \url{https://github.com/devanshi-code18/mathmagic-33}). For each we give the Lean name, the file, and the axioms the proof depends on (the output of \texttt{\#print axioms}). \emph{Kernel-checked}: the proof uses only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \emph{Verified with compiled evaluation}: a large finite computation is evaluated by compiled code (\texttt{native\_decide}); \texttt{\#print axioms} then lists, besides the standard axioms, an auxiliary axiom of the form \texttt{<theorem>.\_native.native\_decide.ax\_1\_1} for each such evaluation. The table computations were rebuilt from scratch, module by module, with every compiled evaluation re-run; the axiom lists given here are the printed ones. Computed values were first found by computer search (exact dynamic programming over the vectors of net results between pairs, with independent implementations and strategy replay) and are stated here only where a Lean-verified checker confirms them.
+Every statement in this paper is a theorem checked in the Lean~4 proof assistant~\cite{lean} with the Mathlib library~\cite{mathlib} (Lean~4 v4.36.0, Mathlib commit fc4f59e; the Lean source is at \url{https://github.com/devanshi-code18/mathmagic-33}). For each we give the Lean name, the file, and the axioms the proof depends on (the output of \texttt{\#print axioms}). \emph{Kernel-checked}: the proof uses only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \emph{Verified with compiled evaluation}: a large finite computation is evaluated by compiled code (\texttt{native\_decide}); \texttt{\#print axioms} then lists, besides the standard axioms, an auxiliary axiom of the form \texttt{<theorem>.\_native.native\_decide.ax\_1\_1} for each such evaluation. The table computations were rebuilt from scratch, module by module, with every compiled evaluation re-run; the axiom lists given here are the printed ones. Computed values were first found by computer search (exact dynamic programming over the vectors of net results between pairs, with independent implementations and strategy replay) and are stated here only where a Lean-verified checker confirms them.
 
 \section{The answers in plain words}\label{sec:plain}
 \input{gen_plain}
@@ -44,12 +46,13 @@ Every statement in this paper is a theorem checked in the Lean~4 proof assistant
 \input{gen_theorems}
 
 \section{Verified exact tables}\label{sec:tables}
+Friedman's tables collect contributions of P.~Zieli\'nski, K.~Knop, V.~Jandhyala, Z.~DeStefano and K.~Schmidt~\cite{friedman}; Tables~\ref{tab:verR} and~\ref{tab:verW} show that every entry is optimal.
 \input{gen_figures_tables}
 \input{gen_tables}
 
 \FloatBarrier
 \section{Open questions}\label{sec:open}
-What is proved for four and five players: one schedule is optimal for every $p$ when there are few games (Theorem~\ref{thm:uniform}), but not for every number of games (Theorem~\ref{thm:pdep}), and chasing the closest rival is not optimal (Theorem~\ref{thm:minmargin}). With $r$ games left, the best next game depends only on the orders within $r-1$ upsets of the leaders (Theorem~\ref{thm:locality}), so for each number of games left the best next games form a finite table, the same for every $N$.
+What is proved for four and five players: one schedule is optimal for every $p$ for $K=4$ when $N\le19$ or $N=21$, and for $K=5$ when $N\le15$ or $N=17$ (Theorem~\ref{thm:uniform}), but not for $K=4$ when $N=20$ or $22\le N\le26$, nor for $K=5$ when $N=16$ (Theorem~\ref{thm:pdep}); and chasing the closest rival is not optimal (Theorem~\ref{thm:minmargin}). With $r$ games left, the best next game depends only on the orders within $r-1$ upsets of the leaders (Theorem~\ref{thm:locality}), so for each number of games left the best next games form a finite table, the same for every $N$.
 \input{gen_theorems_open}
 \noindent The following questions are open.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
@@ -57,18 +60,10 @@ What is proved for four and five players: one schedule is optimal for every $p$ 
 \item For three players guessing the winner, does the optimal policy for $p<2/3$ have a finite description? (Its last-game switch points accumulate at $p=2/3$, Theorem~\ref{thm:w3switch}.)
 \item Is $N_K(e)=Ke+S(K)$ for every $K\ge2$ and $e\ge0$? (Section~\ref{sec:theorems} settles $K=3,\dots,8$.)
 \item Is there a formula for $g(K)$, the largest number of games that never compare two players already ordered by earlier results? Is $\log_2K!-g(K)$ bounded? (For $K\le13$, $g(K)$ equals $\lfloor\log_2K!\rfloor$ or one less; Theorem~\ref{thm:gbounds} gives $0\le\log_2K!-g(K)\le\sum_{i\le K}\mathrm{frac}(\log_2i)$ and rules out $g(K)=\lfloor\log_2(K!/c)\rfloor$ for every constant $c$.)
-\item For $K=4$ and $K=5$ one schedule is optimal for every $p$ when $N$ is small (Theorem~\ref{thm:uniform}) but not for every $N$ (Theorem~\ref{thm:pdep}), and the minimum-margin rule is not optimal (Theorem~\ref{thm:minmargin}). How does the optimal schedule depend on $p$ for $K\ge4$, and does it have a simple description?
+\item For $K=4$ and $K=5$ one schedule is optimal for every $p$ for some $N$ (Theorem~\ref{thm:uniform}) but not for others (Theorem~\ref{thm:pdep}), and the minimum-margin rule is not optimal (Theorem~\ref{thm:minmargin}). Is the optimal four-player schedule $p$-dependent for every $N\ge22$? How does the optimal schedule depend on $p$ for $K\ge4$, and does it have a simple description?
 \end{enumerate}
 
-\begin{thebibliography}{9}\small
-\bibitem{friedman} E.~Friedman, Math Magic, Problem of the Month (February 2020), \url{https://erich-friedman.github.io/mathmagic/0220.html}.
-\bibitem{lean} L.~de~Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, \emph{CADE-28}, Lecture Notes in Comput.\ Sci.\ 12699 (2021) 625--635.
-\bibitem{mathlib} The mathlib Community, The Lean mathematical library, \emph{CPP 2020}, 367--381.
-\bibitem{rgl} B.~Ravikumar, K.~Ganesan, K.~B.~Lakshmanan, On selecting the largest element in spite of erroneous information, \emph{STACS 87}, Lecture Notes in Comput.\ Sci.\ 247 (1987) 88--99.
-\bibitem{fordjohnson} L.~R.~Ford, S.~M.~Johnson, A tournament problem, \emph{Amer.\ Math.\ Monthly} 66 (1959) 387--389.
-\bibitem{knuth} D.~E.~Knuth, \emph{The Art of Computer Programming}, Vol.~3: Sorting and Searching, 2nd ed., Addison-Wesley (1998), Section 5.3.1.
-\bibitem{chernoff} H.~Chernoff, A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations, \emph{Ann.\ Math.\ Statist.} 23 (1952) 493--507.
-\end{thebibliography}
+\input{bib}
 
 \input{gen_appendix}
 \end{document}

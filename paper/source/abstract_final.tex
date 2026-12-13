@@ -2,8 +2,8 @@ $K$ players of strictly ordered ability play $N$ games, one at a time, each pair
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=0pt,topsep=2pt]
 \item all 118 entries of Friedman's two tables are optimal;
 \item for ranking three players one rule, ``play a game that separates the most likely order from its closest rival'', is optimal for every $N$ and every $p>\frac12$;
-\item for every $K$ the optimum is computed exactly by a dynamic program proved correct, and the ranking optimum reaches the ceiling $(2p)^N/K!$ exactly when $N\le g(K)$, the largest number of games that never compare two players already ordered by earlier results;
+\item for every $K$ the optimum is computed exactly by the standard dynamic program, which we prove correct, and the ranking optimum reaches the ceiling $(2p)^N/K!$ exactly when $N\le g(K)$, the largest number of games that never compare two players already ordered by earlier results;
 \item for every $K$ and $p$ the optimal error decays at exactly the rate $e^{-N\C_{1/K}(p)}$, where $\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big)$, for ranking and for the winner;
-\item ranking $K$ players when up to $e$ results may be upsets takes exactly $Ke+S(K)$ games for $K=3,\dots,8$, where $S(K)$ is the number of comparisons needed to sort $K$ items, and picking only the best of three takes exactly $3e+2$.
+\item ranking $K$ players when up to $e$ results may be upsets takes exactly $Ke+S(K)$ games for $K=3,\dots,8$, where $S(K)$ is the number of comparisons needed to sort $K$ items; picking only the best of three takes exactly $3e+2$, a known result that we re-prove.
 \end{enumerate}
 Open: is there a simple optimal rule for four or more players? Every statement is checked in the Lean proof assistant, and results that rely on a large computation evaluated by compiled code are marked as such.

@@ -9,3 +9,4 @@ and $\PR(2,2m)=\PR(2,2m-1)$ for every $m\ge1$.
 \begin{proof}
 There is one pair, so every strategy plays A--B in all $N$ games and differs only in its guesses. A leaf with $k$ wins for A has probability $p^kq^{N-k}$ if A is better and $q^kp^{N-k}$ otherwise; each order has prior $\frac12$, so the best guess at that leaf is worth $\frac12\max(p^kq^{N-k},q^kp^{N-k})$, and there are $\binom Nk$ such leaves. This gives the second formula; the first follows by sorting the terms ($k>N/2$: A is guessed; $k=N/2$: a tie, worth half). For $N=2m$, condition on the first $2m-1$ games: the last game can change the majority decision only from a lead of exactly one, where it either keeps the decision or produces a tie worth $\frac12$ to each side, and the two cases have equal total weight; so $\PR(2,2m)=\PR(2,2m-1)$.
 \end{proof}
+\noindent Best of $N$ is classical; it is included here with its Lean proof.

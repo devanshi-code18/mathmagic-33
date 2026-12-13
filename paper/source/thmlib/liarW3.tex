@@ -1,6 +1,7 @@
-\begin{theorem}[picking the best of three against $e$ lies]\label{thm:liarW3}
+\begin{theorem}[picking the best of three against $e$ lies; Ravikumar, Ganesan and Lakshmanan~\cite{rgl}]\label{thm:liarW3}
 For all $e,N\ge0$: some strategy of horizon $N$ names the best player correctly for every order and every result sequence with at most $e$ upsets for that order if and only if $N\ge3e+2$. So the least such $N$ is $3e+2$.
 \end{theorem}
 \begin{proof}[Proof outline]
 \emph{Upper bound.} Count the losses of each player and always play two players that each have at most $e$ losses (while two such players exist); at the end name a player with at most $e$ losses. The best player loses only upset games, so it never has more than $e$ losses. A player is no longer played once it has $e+1$ losses, so after $3e+2$ games two players with at most $e$ losses each would account for at most $2e+(e+1)=3e+1$ losses, which is impossible: the best player is the only one left with at most $e$ losses. \emph{Lower bound.} With $N\le3e+1$ games an adversary, answering each game as the current situation requires, keeps two orders with different best players both consistent with the results up to $e$ upsets, so every strategy fails for one of them.
 \end{proof}
+\noindent This is the case $n=3$ of the result of Ravikumar, Ganesan and Lakshmanan~\cite{rgl} that the maximum of $n$ elements can be found against $e$ lies with exactly $(e+1)n-1$ comparisons; it is included here with a Lean proof.

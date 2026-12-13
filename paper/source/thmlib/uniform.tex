@@ -1,6 +1,6 @@
 \begin{theorem}[for few games one schedule is optimal for every $p$]\label{thm:uniform}
-For $K=4$ and every $N\le18$, and for $K=5$ and every $N\le14$, there is one ranking strategy of horizon $N$ that is optimal at every $p\in[\frac12,1]$.
+For $K=4$ and every $N\le19$ and $N=21$, and for $K=5$ and every $N\le15$ and $N=17$, there is one ranking strategy of horizon $N$ that is optimal at every $p\in[\frac12,1]$.
 \end{theorem}
 \begin{proof}[Proof outline]
-If, for every $e$, a strategy decodes correctly at least as many pairs (order, result sequence) with at most $e$ upsets as another strategy does, then it is at least as good at every $p\in[\frac12,1]$; this domination lemma, and the fact that a strategy choosing a dominating game at every state is optimal at every such $p$, are proved in the kernel. A checker over net-result states, run by compiled code, confirms that a dominating game exists at every state for these $K$ and $N$.
+If, for every $e$, a strategy decodes correctly at least as many pairs (order, result sequence) with at most $e$ upsets as another strategy does, then it is at least as good at every $p\in[\frac12,1]$; this domination lemma, and the fact that a strategy choosing a dominating game at every state is optimal at every such $p$, are proved in the kernel. A checker over net-result states, run by compiled code, confirms that a dominating game exists at every state for $K=4$, $N\le18$ and $K=5$, $N\le14$. For $K=4$, $N=19,21$ and $K=5$, $N=15,17$ it certifies instead a coefficientwise domination of the success polynomials written in the variable $t=p/q-1\ge0$, which implies domination at every $p\in[\frac12,1]$; that implication and the soundness of this checker are also proved in the kernel.
 \end{proof}
