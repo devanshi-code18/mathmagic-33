@@ -695,3 +695,14 @@ In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for ev
 The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$. For the lower bound, $E$ is compared with a Doob transform of the process; Lyapunov functions show that the transformed process spends a positive fraction of the time in the states that contribute to the error, which gives a factor linear in $N$.
 \end{proof}
 \noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one, and the lower bound shows that the linear factor cannot be removed.
+
+
+\begin{corollary}[three players: the minimum-adjacent-margin rule is optimal]\label{thm:lek3}
+Let $K=3$ and $\frac12<p<1$. The rule of Theorem~\ref{thm:expupperR} (keep a current order; play an adjacent pair of it whose net head-to-head record has the smallest absolute value; swap the two if the lower-placed player wins at record $0$; guess the current order), with any choice among the adjacent pairs of smallest absolute record, is optimal for every $N$: its success is $\PR(3,N)$. Hence its error is of exact order $N\,e^{-N\C_{1/3}(p)}$ (Theorem~\ref{thm:k3err}).
+\end{corollary}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{MM33Q3/LERule.lean}: \nolinkurl{MM33Q3.leTree_optimal}, \nolinkurl{MM33Q3.leRanking_optimal}, \nolinkurl{MM33Q3.leRanking_error_Theta} (via \nolinkurl{MM33K3.k3_minMargin_optimal}, Theorem~\ref{thm:k3}); axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+At every position the current order agrees in sign with every nonzero net record, so it is a most likely order, and for three players the adjacent pair it plays is a game of minimum margin in the sense of Definition~\ref{def:margin}: swapping that pair gives a closest rival. So the rule plays a minimum-margin game at every position and guesses a most likely order, and Theorem~\ref{thm:k3} applies; the error statement is Theorem~\ref{thm:k3err}.
+\end{proof}
+\noindent So for three players this is the chase-the-runner-up rule of Theorem~\ref{thm:k3}, written through the net records of adjacent pairs: a particular choice among the games that rule allows, and not a different rule.

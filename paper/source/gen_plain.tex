@@ -105,3 +105,5 @@ For guessing the winner this speed is reached (Theorem~\ref{thm:expupperW}) by a
 For ranking the same rate is reached (Theorems~\ref{thm:expupperR} and~\ref{thm:explimitR}) by an equally simple rule that ignores $N$ and $p$: keep a current guess of the order; replay the neighbouring pair whose head-to-head record, counted in favour of the guess, is smallest; if the lower-placed player wins when that record is even, swap the two; at the end, name the current guess. So for every $K$ and every $p$ with $\frac12\le p<1$ the optimal error decays at exactly the rate $e^{-N\C_{1/K}(p)}$, for ranking and for picking the winner alike.
 
 For three players the optimal ranking error is of exact order $N\,e^{-N\C_{1/3}(p)}$: a factor linear in $N$ times the exponential (Theorem~\ref{thm:k3err}).
+
+For three players the ranking rule just described is exactly optimal, for every $N$, every $p$ and every way of breaking ties: it is the chase-the-runner-up rule of Section~\ref{sec:plain} read off the records of neighbouring pairs (Corollary~\ref{thm:lek3}).

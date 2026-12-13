@@ -326,6 +326,12 @@
    "tex": "thmlib/nearhalf.tex",
    "check": "kernel",
    "lean_text": "in \\nolinkurl{MM33LC/NearHalf.lean}: \\nolinkurl{NoisyTournament.Q4.success_first_order}, \\nolinkurl{NoisyTournament.Q4.c0_rank}, \\nolinkurl{NoisyTournament.Q4.c0_winner}, \\nolinkurl{NoisyTournament.Q4.success_lt_of_c1_lt}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "lek3",
+   "tex": "thmlib/lek3.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{MM33Q3/LERule.lean}: \\nolinkurl{MM33Q3.leTree_optimal}, \\nolinkurl{MM33Q3.leRanking_optimal}, \\nolinkurl{MM33Q3.leRanking_error_Theta} (via \\nolinkurl{MM33K3.k3_minMargin_optimal}, Theorem~\\ref{thm:k3}); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,

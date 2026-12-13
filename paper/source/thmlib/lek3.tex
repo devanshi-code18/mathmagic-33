@@ -1,0 +1,7 @@
+\begin{corollary}[three players: the minimum-adjacent-margin rule is optimal]\label{thm:lek3}
+Let $K=3$ and $\frac12<p<1$. The rule of Theorem~\ref{thm:expupperR} (keep a current order; play an adjacent pair of it whose net head-to-head record has the smallest absolute value; swap the two if the lower-placed player wins at record $0$; guess the current order), with any choice among the adjacent pairs of smallest absolute record, is optimal for every $N$: its success is $\PR(3,N)$. Hence its error is of exact order $N\,e^{-N\C_{1/3}(p)}$ (Theorem~\ref{thm:k3err}).
+\end{corollary}
+\begin{proof}
+At every position the current order agrees in sign with every nonzero net record, so it is a most likely order, and for three players the adjacent pair it plays is a game of minimum margin in the sense of Definition~\ref{def:margin}: swapping that pair gives a closest rival. So the rule plays a minimum-margin game at every position and guesses a most likely order, and Theorem~\ref{thm:k3} applies; the error statement is Theorem~\ref{thm:k3err}.
+\end{proof}
+\noindent So for three players this is the chase-the-runner-up rule of Theorem~\ref{thm:k3}, written through the net records of adjacent pairs: a particular choice among the games that rule allows, and not a different rule.
