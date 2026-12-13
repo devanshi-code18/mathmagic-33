@@ -37,3 +37,20 @@ W K=8 N=0..0  check: NoisyTournament.Tables.Ext.hDP_W8_0_0  entries: NoisyTourna
 W K=8 N=1..10  check: NoisyTournament.Tables.Ext.hDP_W8_1_10  entries: NoisyTournament.Tables.Ext.optW_8_N  file: NoisyTournaments/Tables/Ext/W8_1_10.lean  (269s)
 W K=8 N=11..11  check: NoisyTournament.Tables.Ext.hDP_W8_11_11  entries: NoisyTournament.Tables.Ext.optW_8_N  file: NoisyTournaments/Tables/Ext/W8_11_11.lean  (741s)
 W K=8 N=12..12  check: NoisyTournament.Tables.Ext.hDP_W8_12_12  entries: NoisyTournament.Tables.Ext.optW_8_N  file: NoisyTournaments/Tables/Ext/W8_12_12.lean  (2829s)
+# --- agent P4 additions ---
+R K=3 N=101..130  check: NoisyTournament.Tables.Ext.hDP_R3_101_130  entries: NoisyTournament.Tables.Ext.optR_3_N  file: NoisyTournaments/Tables/Ext/R3_101_130.lean  (427s, LA checker)
+R K=3 N=131..160  check: NoisyTournament.Tables.Ext.hDP_R3_131_160  entries: NoisyTournament.Tables.Ext.optR_3_N  file: NoisyTournaments/Tables/Ext/R3_131_160.lean  (2375s, LA checker)
+R K=7 N=13  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_13, NoisyTournament.P4.VB.vbAttainedR_7_13  file: NoisyTournaments/P4/VB/R7_13.lean  (39s)
+R K=7 N=14  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_14, NoisyTournament.P4.VB.vbAttainedR_7_14  file: NoisyTournaments/P4/VB/R7_14.lean  (21s)
+R K=7 N=15  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_15, NoisyTournament.P4.VB.vbAttainedR_7_15  file: NoisyTournaments/P4/VB/R7_15.lean  (33s)
+R K=8 N=16  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_8_16, NoisyTournament.P4.VB.vbAttainedR_8_16  file: NoisyTournaments/P4/VB/R8_16.lean  (39s)
+R K=8 N=17  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_8_17, NoisyTournament.P4.VB.vbAttainedR_8_17  file: NoisyTournaments/P4/VB/R8_17.lean  (43s)
+R K=8 N=18  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_8_18, NoisyTournament.P4.VB.vbAttainedR_8_18  file: NoisyTournaments/P4/VB/R8_18.lean  (48s)
+R K=9 N=19  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_9_19, NoisyTournament.P4.VB.vbAttainedR_9_19  file: NoisyTournaments/P4/VB/R9_19.lean  (69s)
+R K=9 N=20  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_9_20, NoisyTournament.P4.VB.vbAttainedR_9_20  file: NoisyTournaments/P4/VB/R9_20.lean  (114s)
+R K=9 N=21  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_9_21, NoisyTournament.P4.VB.vbAttainedR_9_21  file: NoisyTournaments/P4/VB/R9_21.lean  (226s)
+R K=10 N=22  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_10_22, NoisyTournament.P4.VB.vbAttainedR_10_22  file: NoisyTournaments/P4/VB/R10_22.lean  (932s)
+R K=10 N=23  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_10_23, NoisyTournament.P4.VB.vbAttainedR_10_23  file: NoisyTournaments/P4/VB/R10_23.lean  (1910s)
+R K=6 N=10  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_10  file: NoisyTournaments/P4/VB/InTable.lean
+R K=6 N=11  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_11  file: NoisyTournaments/P4/VB/InTable.lean
+R K=6 N=12  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_12  file: NoisyTournaments/P4/VB/InTable.lean

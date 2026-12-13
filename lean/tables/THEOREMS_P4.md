@@ -1,0 +1,44 @@
+# THEOREMS (agent P4: exact tables beyond phase 1)
+
+Builds on LA's tables bundle (artifact 1490939085704539, commit 73c3e42); LA's THEOREMS.md, model and
+trust base are unchanged. Pin: Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+New native kernels (core Lean + Std only, compiled via `precompileModules`): `P4Kernel.lean`
+(strategy helpers), `P4CKernel.lean` (compact checker). Exact ranges: `ext_ranges.txt` (LA's lines,
+then `# --- agent P4 additions ---`). `#print axioms`: `axioms_p4.txt` (from `scripts/AxiomsP4.lean`).
+Axiom labels as in LA: **std** = `[propext, Classical.choice, Quot.sound]` (kernel proof); **native** =
+std + `<thm>._native.native_decide.ax_1_1` (compiled evaluation).
+
+## New general theorems (kernel, std axioms)
+
+| Lean name | file | English statement (as formalized) |
+|---|---|---|
+| `Impl.verifyRootsC_sound` | P4/CChecker.lean | Compact checker soundness: for ANY key levels (untrusted forward pass), if `verifyRootsC K b base baseVal canon par levels vals = true` (canon a checked relabelling, base evaluator correct at `base`, `par > 0`), then `hDP N 0 = v` for every `(N, v)` in `vals`. Values are computed level by level from the DP recursion with run-time-checked lookups (`unpackSt (packSt c) = c`, found key re-checked), so they are correct by construction (`stepC_good`); a failed entry is `0` (true values are positive). |
+| `Impl.canonSig_spec` | P4/CChecker.lean | `canonSig K b cap a` is a relabelling of `a` (via LA's checked `canonSafe`). |
+| `Impl.successR_decodeR` | P4/VBStrat.lean | For the strategy `decodeR K _ data par N 0 0` decoded from any byte string, if its integer value (native evaluator `hStratValAPar`, proved equal to LA's `hStratValA`) is `v`, then `successR (2/3) t = v / (K! 3^N)`. |
+| `Impl.isOptimalR_of_vb` | P4/VBStrat.lean | If some horizon-`N` ranking strategy has success `v` and LA's volume bound `(1/K!) topSum(2/3, K!, N, 2^N)` equals `v`, then `IsOptimalR (2/3) K N v` (upper bound = LA's `vb_R`). |
+| `exists_vbset`, `sum_le_vbGreedy`, `hDP_R_le_vbGreedy` | P4/StateVB.lean | Volume bound from any state (ranking, integer form): for antisymmetric `d` with `r` games left, some set of at most `2^r` index pairs `(σ, ω)`, `ω : Fin r → Bool`, carries total weight `Σ 2^(agree σ d + #true ω) ≥ hDP r d`, and no set of at most `m` pairs carries more than the greedy top-`m` sum `vbGreedy d r m E` (any `E ≥ agree σ d + r` for all σ); hence `hDP r d ≤ vbGreedy d r (2^r) E`. |
+| `Impl.vbNat_ge` | P4/BBChecker.lean | The native state volume bound is an upper bound: for `a.size = K²` and antisymmetric `toNet a`, `hDP R r (toNet a) ≤ vbNat (aboveTable K) (binomTable R') r a` (`vbNat` = `vbGreedy` with exponents read off the above-index table and binomials from a table proved equal to `Nat.choose`). |
+| `Impl.verifyBB_sound` | P4/BBChecker.lean | Branch-and-bound certificate checker soundness (ranking): for ANY certificate key levels (states for `r = 2..N`), if `verifyBB K b canon base1 vb par levels vals = true` (canon a checked relabelling, `base1` exact with one game left, `vb r a ≥ hDP r a` for antisymmetric states, `par > 0`), then `hDP N 0 = v` for every listed `(N, v)`. Each entry's value is its best exact game (both children exact: table entry, or the last-game evaluator); every other game is bounded above with the state volume bound; the entry is accepted only if no bounded game exceeds it. |
+| `Impl.topSum_two_thirds`, `Impl.vbR_value` | P4/VBStrat.lean | `topSum(2/3, c, N, m) = topSumNat(c, N, m) / 3^N` with the integer greedy sum `topSumNat`; hence the ranking VB is `n/(K! 3^N)` when `topSumNat K! N 2^N = n` (evaluated by `decide`, kernel). |
+
+## Volume-bound attainment (ranking), M5 brief cells
+
+`NoisyTournament.P4.VB.optR_K_N : IsOptimalR (2/3 : ℚ) K N v` and
+`NoisyTournament.P4.VB.vbAttainedR_K_N : IsOptimalR (2/3 : ℚ) K N ((1/K!) · topSum(2/3, K!, N, 2^N))`:
+the exact optimum over all adaptive horizon-N strategies equals the volume bound. Upper bound `vb_R`
+(kernel); VB value by `decide` (kernel); lower bound = an explicit full depth-N strategy (M5's tree, in
+`data/vb/R_K_N.dat`, one byte per game) whose exact success is computed natively (`valRK_N`, native).
+Cells R(6,10..12), R(7,13) are LA's verified table optima; there only the VB value is new (kernel).
+
+## Branch-and-bound certificates (ranking)
+
+`NoisyTournament.P4.BB.optR_K_N : IsOptimalR (2/3 : ℚ) K N v` (exact optimum, native): `hDP_RK_N` from
+`verifyBB_sound` applied to `checkRK_N` (native evaluation). Certificate = the state set of M5's
+branch-and-bound memo (`mm.c` mode `bb`, dumped with `DUMPMEMO`; `data/bb/R_K_N.cert`); values are
+recomputed and verified in Lean, M5's values are not used.
+
+## Extension tables
+
+Per entry `IsOptimal{R|W} (2/3 : ℚ) K N v` (exact optimum over all adaptive horizon-N strategies):
+`NoisyTournament.Tables.Ext.opt{R|W}_K_N` (LA checker, LA's generator) or
+`NoisyTournament.P4.CTab.opt{R|W}_K_N` (compact checker). Ranges: `ext_ranges.txt`.

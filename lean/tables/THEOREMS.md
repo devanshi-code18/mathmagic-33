@@ -116,3 +116,9 @@ Explicit optimal strategies (native): `NoisyTournament.Strategies.strat{R|W}_K_N
 ## Extension beyond Friedman's range (native)
 
 Per entry `NoisyTournament.Tables.Ext.opt{R|W}_K_N : IsOptimal{R|W} (2/3 : ℚ) K N (a/b)`, table checks `Tables.Ext.hDP_{R|W}K_lo_hi`, files Tables/Ext/*.lean. Exactly the ranges in `ext_ranges.txt` (this bundle: R K=2 N≤79, K=3 N≤100, K=4 N≤40, K=5 N≤18, K=6 N≤14, K=7 N≤13; W K=2 N≤60, K=3 N≤62, K=4 N≤40, K=5 N≤19, K=6 N≤15, K=7 N≤13, K=8 N≤12). Extension tables with base r = 1 use the last-game lemmas (`hDP_W_one`, `hDP_R_one`). Values agree with M1 (R) and M3 (W).
+
+## Agent P4 additions
+
+See `THEOREMS_P4.md` (new general theorems: compact checker, strategy decoder, state volume bound,
+branch-and-bound checker; VB-attainment cells; extension tables), `ext_ranges.txt` (LA's lines, then
+P4's) and `axioms_p4.txt` (`#print axioms` for every P4 theorem; LA's are in `axioms.txt`).

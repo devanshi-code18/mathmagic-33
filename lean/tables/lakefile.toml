@@ -28,3 +28,15 @@ precompileModules = true
 [[lean_lib]]
 name = "NoisyKernelP1T"
 precompileModules = true
+
+[[lean_lib]]
+name = "P4Kernel"
+precompileModules = true
+
+[[lean_lib]]
+name = "P4CKernel"
+precompileModules = true
+
+[[lean_lib]]
+name = "P4BKernel"
+precompileModules = true
