@@ -46,7 +46,7 @@ Lean 4 v4.36.0 with Mathlib (commit fc4f59e). Kernel-checked proofs use only Lea
 | Directory | Contents |
 |---|---|
 | `paper/` | the paper (PDF and LaTeX source), figures, Friedman-style HTML table, explainer video |
-| `lean/tables` | model, dynamic-programming and volume-bound theorems, Friedman's tables, optimal strategies, extended tables, four- and five-player p-dependence and uniformity, min-margin counterexamples |
+| `lean/tables` | model, dynamic-programming and volume-bound theorems, Friedman's tables, optimal strategies, extended tables, four- and five-player p-dependence and uniformity, min-margin counterexamples, locality lemma |
 | `lean/bounds` | two players, the ceiling and g(K), knockout, last game, poset theory for g (ordinal sums, insertion bounds, 0 ≤ log₂K! − g(K) ≤ Σ frac(log₂ i)) |
 | `lean/liar` | sorting when results can be flipped |
 | `lean/three_players` | three-player ranking and best-player theorems |

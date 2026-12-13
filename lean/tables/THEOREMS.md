@@ -49,6 +49,19 @@ Axioms. **kernel** = `[propext, Classical.choice, Quot.sound]`. **native** = ker
 
 Profiles at the two states (number of the 2^r continuations decoded within e upsets of the state's leader, e = 0,1,2,..): K = 5 d5: A-B (3,30,32), A-C (3,28,32), A-D (3,26,32), A-E (3,23,32), B-C (3,23,32), B-D (3,21,32), B-E (3,19,32), C-D (3,28,32), C-E (3,22,32), D-E (3,28,32). K = 4 d4: A-B (4,44,166,254,256), A-C (4,44,188,256), A-D (4,44,199,256), B-C (4,44,205,256), B-D (4,44,204,256), C-D (4,44,201,256). Resources: UniformK4 10 s / 7.4 GB, UniformK5 47 s / 9.0 GB, MinMargin 34 s.
 
+## P1(d): locality lemma (kernel, any K, any p ∈ [1/2,1))
+
+Notation: `gap d σ = disagree σ d − minDis d` (T5's D_σ, upset gap of order σ behind the leaders); `window d r σ = some (gap d σ)` if gap d σ < r, else `none` (the window W_{r−1}(d)); `reguess t f` = t with leaf guesses replaced (same games); `psiV p t d = Σ_ω ((1−p)/p)^(gap d g(ω) + upsets of g(ω) on ω)`.
+
+| id | English statement (as formalized) | Lean name | file |
+|---|---|---|---|
+| step | Antisymmetric d, i ≠ j, any order σ: cnc d i j + disagree σ (addNet d i j) = disagree σ d + [i is not better than j in σ]. | `P1.cnc_add_disagree` | P1/Locality.lean |
+| pathid | upath t d ω = disagree (leaf guess of ω) d + (games on ω won by the worse player in that guess). | `P1.upath_eq` | P1/Locality.lean |
+| leader | For a leader σ* of d (disagree σ* d = minDis d) and p ≠ 0: netStratVal p t d = netLik p σ* d · p^r · psiV p t d. | `P1.netStratVal_eq_leader` | P1/Locality.lean |
+| locpsi | If window d r = window d' r and 1/2 ≤ p ≤ 1: for every strategy t with r games left there is f with psiV p t d ≤ psiV p (reguess t f) d'. | `P1.locality_psi` | P1/Locality.lean |
+| P1d | **Locality.** Antisymmetric d, d' with window d r = window d' r, 1/2 ≤ p < 1, leaders σ*, σ'*: (i) every ContOptimal p d t gives ContOptimal p d' (reguess t f) for some f (same games); (ii) any optimal continuations t at d and t' at d' have netStratVal p t d/(netLik p σ* d · p^r) = netStratVal p t' d'/(netLik p σ'* d' · p^r); (iii) for every game x the existence of an optimal continuation starting with x is the same at d and d'. | `P1.locality` | P1/Locality.lean |
+| P1d-games | With n+1 games left and window d (n+1) = window d' (n+1): ∀ x, (∃ t, ContOptimal p d t ∧ firstPair t = x) ↔ (∃ t, ContOptimal p d' t ∧ firstPair t = x). | `P1.locality_firstGames` | P1/Locality.lean |
+
 Resources for P1(a)/(b) (this FaaS node, 174 cores): K = 4 lex runs 5 s each (21 levels, 162,874 canonical leaf states); K = 5 lex runs ~2 min each, 9.3 GB RSS (2,901,569 canonical leaf states).
 
 ---

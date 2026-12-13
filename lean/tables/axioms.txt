@@ -115,3 +115,9 @@
  Quot.sound,
  NoisyTournament.P1.Results.K4_N12_minMargin._native.native_decide.ax_1_1,
  NoisyTournament.P1.Results.forced_K4._native.native_decide.ax_1_1]
+'NoisyTournament.P1.cnc_add_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.upath_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.netStratVal_eq_leader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.locality_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.locality_firstGames' depends on axioms: [propext, Classical.choice, Quot.sound]

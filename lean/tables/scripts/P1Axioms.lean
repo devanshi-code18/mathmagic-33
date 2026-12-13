@@ -4,6 +4,7 @@ import NoisyTournaments.P1.Count
 import NoisyTournaments.P1.UniformK4
 import NoisyTournaments.P1.UniformK5
 import NoisyTournaments.P1.MinMargin
+import NoisyTournaments.P1.Locality
 
 #print axioms NoisyTournament.P1.success_eq_gStratVal
 #print axioms NoisyTournament.P1.stratLex_le
@@ -48,3 +49,9 @@ import NoisyTournaments.P1.MinMargin
 #print axioms NoisyTournament.P1.Results.K4_N12_minMargin
 #print axioms NoisyTournament.P1.Results.K4_N12_not_minMargin
 #print axioms NoisyTournament.P1.Results.K4_N12_global
+#print axioms NoisyTournament.P1.cnc_add_disagree
+#print axioms NoisyTournament.P1.upath_eq
+#print axioms NoisyTournament.P1.netStratVal_eq_leader
+#print axioms NoisyTournament.P1.locality_psi
+#print axioms NoisyTournament.P1.locality
+#print axioms NoisyTournament.P1.locality_firstGames
