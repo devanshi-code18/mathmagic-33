@@ -1,3 +1,5 @@
+> **RETRACTED (2026-12-13).** The optimal-winner numbers in this note came from a floating-point cancellation bug (leaf error computed as total minus best group). With the error summed directly, the optimal winner error for 3 players is Θ(F^N), with (1 − P*_W(3,N))/F^N → 2(t² + t + 2)/(9t), t = ρ^{1/3} (CHECKED). The claims "o(F^N)", "rate C_{1/2}" and "F^N·ρ^{−Θ(√N)}" below are wrong. The explicit-rule rows (forest, min-margin) are unaffected. A corrected note will replace this file.
+
 # Q3: the three-player winner error, prefactor numerics
 
 Status labels: CHECKED (exact or exhaustive computation, reproducible from the scripts here) or HYPOTHESIS. Nothing in this note is Lean.
