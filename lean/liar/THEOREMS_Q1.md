@@ -70,3 +70,21 @@
   Linear-extension counts via LB's `count_eq_card`. LB's modules `MM33LB/Basic`, `Bound`,
   `GCert/Lists`, `GCert/Poset`, `GCert/Count` and `LBCore/Checker` are copied byte-identical from
   lean/bounds (lakefile libs `LBCore`, `MM33LB`), so the liar project stays self-contained.
+
+## liarTwoLies (e = 2): K = 9
+- **Lean:** `MM33LC.LiarOne.liar_nine_two` (`MM33LC/LiarTwo9.lean`).
+- **Statement (as formalized):** `NoisyTournament.liarNumber 9 2 = 37` (= 2·9 + S(9)).
+- **Backend:** compiled evaluation, 72 chunks `checkTwo9_a_b : checkPrefixE 2 37 (boardStrategy 7 table9all 37) [a, b] = true`
+  (every true order with ranks a, b for players 0, 1, and every set of at most two lie positions
+  among the 37 rounds: 704 oracles per order), combined by the kernel lemma
+  `liar_of_prefix2_checksE` (`MM33LC/LiarMany.lean`).
+- **Audit:** `axioms_liartwo9.txt` ([propext, Classical.choice, Quot.sound] plus the 72 generated
+  `checkTwo9_a_b._native.native_decide.ax_1_1`; `liar_of_prefix2_checksE` kernel-only).
+- **Soundness (`MM33LC/LiarMany.lean`, kernel):** `exists_flipS`: an oracle with at most e lies on
+  the realized path agrees there with `flipS σ ps` for a strictly increasing list ps of at most e
+  rounds below the tree height; `mem_posSets` enumerates those lists; `guarantees_of_runsE`.
+- **Strategy (untrusted, `MM33LCEval/BoardExec.lean`):** the all-e board policy of
+  notes/liar_all_K/Q1_NOTES.md §7: Ford–Johnson; least adjacent net margin with hard-first priority
+  by board depth; at a zero margin, the table's optimal Ferrers-board tree (`MM33LC/liarone/zl9all.txt`,
+  all 255 board shapes for nine players); output the current order at round 37.
+- **Cost:** 72 evaluations of about 220–300 s (3.5M runs each, about 4.4 CPU-hours), 10 min wall.

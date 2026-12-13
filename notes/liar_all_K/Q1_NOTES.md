@@ -124,3 +124,10 @@ split the extension set evenly. Searching with the larger child first and isomor
 (colour refinement + backtracking) gives 4,106 posets and 7,977 witnesses; the Lean check
 (`MM33LC/SortTwelve.lean`) takes about 10 minutes. The same search for 13 players and depth 33
 (13!/2^33 = 0.72) is much larger (over 36,000 posets and still running at the time of writing).
+
+## 9. Two lies for nine players in Lean
+
+The board policy of section 7, run end to end against every true order and every set of at most
+two lie positions (Lean `liar_nine_two`, 72 chunks), proves N_9(2) = 37. Together with N_9(1) = 28
+and the all-e certificate graph (max label 19, section 7) this supports N_9(e) = 9e + 19 for every
+e; only e <= 2 are Lean theorems.
