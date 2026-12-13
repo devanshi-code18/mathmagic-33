@@ -39,6 +39,7 @@ Consequence: if `λ(Y_k) ≤ C` for all `k` then `δ(K) ≤ C log2 K + O(1)`.
 | `NoisyTournament.Q2.card_Ext_Ypend` | Q2/PendantCount.lean | kernel |
 | `NoisyTournament.Q2.card_Ext_Ypend_zero` | Q2/PendantCount.lean | kernel |
 | `NoisyTournament.Q2.delta_pairs_le` | Q2/PendantCount.lean | kernel |
+| `NoisyTournament.Q2.delta_le_log_of_loss_le` | Q2/PendantCount.lean | kernel |
 
 * `card_Ext_Ypend`: for all `k, m`, `2^k · k! · e(Y_k + A_m) = (2k + m)!` (`e` = number of linear
   extensions, `(Ext (Ypend k m)).card`). Proof: the `k` free pairs halve `e` each
@@ -50,6 +51,8 @@ Consequence: if `λ(Y_k) ≤ C` for all `k` then `δ(K) ≤ C log2 K + O(1)`.
   `loss r = log₂ e(r) − f(r)`, `Real.logb 2`). For `m = 0` this is `δ(2k) ≤ δ(k) + λ(Y_k)`; for
   `m = 1`, `Y_k + A_1` has the same `e` and `f` as `Y_{k+1}` (`Y_{k+1} = (Y_k + A_1) ⊕ {top}`, hand
   proof, refereed), so `δ(2k+1) ≤ δ(k) + λ(Y_{k+1})`.
+* `delta_le_log_of_loss_le`: if `λ(Y_k) ≤ C` and `λ(Y_k + A_1) ≤ C` for all `k`, then
+  `log₂ K! − g(K) ≤ C · ⌊log₂ K⌋` for all `K ≥ 1` (so bounded insertion loss gives logarithmic `δ`).
 
 ## Q2.1c Band posets: a near-sorted family with linear loss (kernel)
 

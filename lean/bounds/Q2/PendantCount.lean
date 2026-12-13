@@ -199,3 +199,34 @@ theorem delta_pairs_le (k m : ℕ) :
 end PairsCount
 
 end NoisyTournament.Q2
+
+namespace NoisyTournament.Q2
+
+open Finset NoisyTournament.LB NoisyTournament.P3
+
+/-- **Conditional logarithmic bound.** If the insertion stages `Y_k` and `Y_k + A_1` all have loss
+at most `C`, then `δ(K) = log₂ K! − g(K) ≤ C · ⌊log₂ K⌋` for every `K ≥ 1`. -/
+theorem delta_le_log_of_loss_le (C : ℝ)
+    (hC : ∀ k : ℕ, loss (Ypend k 0) ≤ C ∧ loss (Ypend k 1) ≤ C) :
+    ∀ K : ℕ, 1 ≤ K → Real.logb 2 (K.factorial : ℝ) - gNR K ≤ C * (Nat.log 2 K : ℝ) := by
+  intro K
+  induction K using Nat.strong_induction_on with
+  | _ K ih =>
+    intro hK
+    rcases Nat.lt_or_ge K 2 with hlt | hge
+    · have : K = 1 := by omega
+      subst this
+      simp
+    · obtain ⟨k, m, hm, rfl⟩ : ∃ k m, m < 2 ∧ K = k + k + m := ⟨K / 2, K % 2, Nat.mod_lt _ (by norm_num), by omega⟩
+      have hk1 : 1 ≤ k := by omega
+      have hrec := delta_pairs_le k m
+      have hih := ih k (by omega) hk1
+      have hloss : loss (Ypend k m) ≤ C := by
+        interval_cases m
+        · exact (hC k).1
+        · exact (hC k).2
+      have hlog : Nat.log 2 (k + k + m) = Nat.log 2 k + 1 := by
+        rw [Nat.log_of_one_lt_of_le (by norm_num) (by omega), show (k + k + m) / 2 = k by omega]
+      rw [hlog]
+      push_cast
+      nlinarith

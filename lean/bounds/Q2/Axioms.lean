@@ -9,6 +9,7 @@ import Q2.Data.g16h.Main
 #print axioms NoisyTournament.Q2.card_Ext_Ypend
 #print axioms NoisyTournament.Q2.card_Ext_Ypend_zero
 #print axioms NoisyTournament.Q2.delta_pairs_le
+#print axioms NoisyTournament.Q2.delta_le_log_of_loss_le
 #print axioms NoisyTournament.Q2.card_Ext_band
 #print axioms NoisyTournament.Q2.fR_band
 #print axioms NoisyTournament.Q2.loss_band_ge
