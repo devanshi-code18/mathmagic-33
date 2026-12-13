@@ -24,11 +24,13 @@ int main(int argc,char**argv){
     double d[3][3]={{0,a,b},{-a,0,c},{-b,-c,0}};
     double ls[6]; double mx=-1e300;
     for(int k=0;k<6;k++){int*o=ord[k]; double s=d[o[0]][o[1]]+d[o[0]][o[2]]+d[o[1]][o[2]]; ls[k]=lr*s; if(ls[k]>mx)mx=ls[k];}
-    double tot=0; for(int k=0;k<6;k++) tot+=exp(ls[k]-mx);
-    double best;
-    if(mode==0){ best=1.0; }
-    else { double wx[3]={0,0,0}; for(int k=0;k<6;k++) wx[ord[k][0]]+=exp(ls[k]-mx); best=fmax(wx[0],fmax(wx[1],wx[2])); }
-    double e=tot-best; A[ID(a,b,c)]= (e<=0)? -INFINITY : mx+log(e);
+    double e=0;
+    if(mode==0){ int km=0; for(int k=1;k<6;k++) if(ls[k]>ls[km]) km=k;
+      for(int k=0;k<6;k++) if(k!=km) e+=exp(ls[k]-mx); }
+    else { double wx[3]={0,0,0}; for(int k=0;k<6;k++) wx[ord[k][0]]+=exp(ls[k]-mx);
+      int xm=0; for(int x=1;x<3;x++) if(wx[x]>wx[xm]) xm=x;
+      for(int k=0;k<6;k++) if(ord[k][0]!=xm) e+=exp(ls[k]-mx); }
+    A[ID(a,b,c)]= (e<=0)? -INFINITY : mx+log(e);
   }
   for(int r=1;r<=N;r++){
     int R=N-r;

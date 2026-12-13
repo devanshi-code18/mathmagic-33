@@ -29,3 +29,14 @@ equal to `e^{-C_{1/3}(p)}`), `W₁(t) = F₀/t + 1/t + F₀/t²`, `F₀ = 3t/(t-
 Explicit parameters (`thOf`, `gaOf`, `zeOf`): `θ = (t + max(1, t−1))/2`, `γ = (t/θ + θ)/(1+t)`, `ζ = θ²(1+t)/(t − 1 + 2θ²)`, `b₀ = θ + ζ`.
 Previous best (LE, `LE.Ranking.ranking_error_upper` + optimality): prefactor of degree 2L = 6 in N.
 The exact constant `1 − P* ~ ((t−1)(t³−1)/(9t²))·N·F^N` is CHECKED (numerics), not Lean.
+
+## LE's minimum-adjacent-margin rule is optimal (K = 3)
+
+| id | statement | Lean name | file |
+|---|---|---|---|
+| port | LE's rule (`LE.Ranking.tree`, `lean/exponents/LE/Ranking.lean`) ported to the shared model: state = order + pair scores, play an adjacent pair of minimum `|score|`, swap at score 0 when the lower player wins, guess the order. `leTree sel` for any valid choice `sel`; `leRanking` uses LE's `Classical.choose` | `MM33Q3.leTree`, `leRanking`, `ValidSel` | MM33Q3/LERule.lean |
+| inv | every pair's score agrees in sign with the order (LE's `Consistent`) and is preserved | `MM33Q3.consistent_next` | MM33Q3/LERule.lean |
+| mle | a consistent order is a maximum-likelihood order | `MM33Q3.mle_of_consistent` | MM33Q3/LERule.lean |
+| mm | in a consistent state an adjacent pair of minimum `|score|` is a minimum-margin game (LD's `marginO`) | `MM33Q3.mm_of_consistent` | MM33Q3/LERule.lean |
+| **opt** | for `1/2 < p < 1`, every `N`, every valid tie-breaking: `successR p (leTree sel N initial) = optR3 p N`; LE's own choice: `IsOptimalR p 3 N (successR p (leRanking N))` | `MM33Q3.leTree_optimal`, `leRanking_optimal` | MM33Q3/LERule.lean |
+| **Θ** | `∃ c C, 0 < c, ∃ N₀, ∀ N ≥ N₀: c·N·F^N ≤ 1 − successR p (leRanking N) ≤ C·N·F^N` | `MM33Q3.leRanking_error_Theta` | MM33Q3/LERule.lean |
