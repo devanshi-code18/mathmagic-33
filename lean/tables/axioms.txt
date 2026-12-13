@@ -121,3 +121,63 @@
 'NoisyTournament.P1.locality_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P1.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.P1.locality_firstGames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.netStratVal_eq_tcoef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.netStratVal_one_eq_tcoef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.netStratVal_le_of_tcoef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.tcoef_le_tmaxDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.exists_tcoef_eq_of_tsdDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.tmaxDP_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.tsdDP_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.uniform_of_tsdDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.ImplP1T.vcheckTables_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.ImplP1T.vverifySD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P1.Results.tsdDP_K4_N19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.tsdDP_K4_N19._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N19_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.tsdDP_K4_N19._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_uniform_le19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.sdDP_K4._native.native_decide.ax_1_1,
+ NoisyTournament.P1.Results.tsdDP_K4_N19._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N21_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.tsdDP_K4_N21._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N15_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.tsdDP_K5_N15._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K5_N17_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.tsdDP_K5_N17._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N22_no_common_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.lexDP_K4_N22_910_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N23_no_common_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.lexDP_K4_N23_910_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N24_no_common_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.lexDP_K4_N24_910_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N25_no_common_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.lexDP_K4_N25_910_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]
+'NoisyTournament.P1.Results.K4_N26_no_common_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P1.Results.lexDP_K4_N26_910_23._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_R4_21_26._native.native_decide.ax_1_1]

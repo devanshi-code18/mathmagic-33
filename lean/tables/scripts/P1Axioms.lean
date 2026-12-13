@@ -5,6 +5,11 @@ import NoisyTournaments.P1.UniformK4
 import NoisyTournaments.P1.UniformK5
 import NoisyTournaments.P1.MinMargin
 import NoisyTournaments.P1.Locality
+import NoisyTournaments.P1.UniformK4N19
+import NoisyTournaments.P1.UniformK4N21
+import NoisyTournaments.P1.UniformK5N15
+import NoisyTournaments.P1.UniformK5N17
+import NoisyTournaments.P1.PDepK4Ext
 
 #print axioms NoisyTournament.P1.success_eq_gStratVal
 #print axioms NoisyTournament.P1.stratLex_le
@@ -55,3 +60,24 @@ import NoisyTournaments.P1.Locality
 #print axioms NoisyTournament.P1.locality_psi
 #print axioms NoisyTournament.P1.locality
 #print axioms NoisyTournament.P1.locality_firstGames
+#print axioms NoisyTournament.P1.netStratVal_eq_tcoef
+#print axioms NoisyTournament.P1.netStratVal_one_eq_tcoef
+#print axioms NoisyTournament.P1.netStratVal_le_of_tcoef
+#print axioms NoisyTournament.P1.tcoef_le_tmaxDP
+#print axioms NoisyTournament.P1.exists_tcoef_eq_of_tsdDP
+#print axioms NoisyTournament.P1.tmaxDP_relabel
+#print axioms NoisyTournament.P1.tsdDP_relabel
+#print axioms NoisyTournament.P1.uniform_of_tsdDP
+#print axioms NoisyTournament.ImplP1T.vcheckTables_sound
+#print axioms NoisyTournament.ImplP1T.vverifySD_sound
+#print axioms NoisyTournament.P1.Results.tsdDP_K4_N19
+#print axioms NoisyTournament.P1.Results.K4_N19_uniform
+#print axioms NoisyTournament.P1.Results.K4_uniform_le19
+#print axioms NoisyTournament.P1.Results.K4_N21_uniform
+#print axioms NoisyTournament.P1.Results.K5_N15_uniform
+#print axioms NoisyTournament.P1.Results.K5_N17_uniform
+#print axioms NoisyTournament.P1.Results.K4_N22_no_common_optimal
+#print axioms NoisyTournament.P1.Results.K4_N23_no_common_optimal
+#print axioms NoisyTournament.P1.Results.K4_N24_no_common_optimal
+#print axioms NoisyTournament.P1.Results.K4_N25_no_common_optimal
+#print axioms NoisyTournament.P1.Results.K4_N26_no_common_optimal
