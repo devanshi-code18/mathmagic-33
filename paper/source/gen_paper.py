@@ -104,7 +104,7 @@ for obj, name, sym in (('R', 'ranking', r'\PR'), ('W', 'winner', r'\PW')):
         first = (a == 0)
         if first:
             extra = r", \ref{thm:k2}, \ref{thm:k3exact}" if (obj == 'R' and has('k3exact')) else (r", \ref{thm:k2}" if has('k2') else "")
-            cap = (r"Verified optimal %s probability $%s(K,N)$ at $p=2/3$, shown for $N\le20$ (Theorems~\ref{thm:friedman%s}, \ref{thm:ext}%s). Unmarked: kernel-checked; $^\dagger$: compiled evaluation. \textbf{F}: entry of Friedman's table. Larger $N$: Appendix~\ref{app:tables}."
+            cap = (r"Verified optimal %s probability $%s(K,N)$ at $p=2/3$, shown for $N\le20$ (Theorems~\ref{thm:friedman%s}, \ref{thm:ext}%s). Unmarked: kernel-checked (for $K=2$, the closed form of Theorem~\ref{thm:k2}, evaluated exactly); $^\dagger$: compiled evaluation. \textbf{F}: entry of Friedman's table. Larger $N$: Appendix~\ref{app:tables}."
                    % (name, sym, obj, extra))
             lab = r"\label{tab:ext%s}" % obj + (r"\label{tab:k3R}" if obj == 'R' else '')
         else:
@@ -138,7 +138,7 @@ for obj, name in (('R', 'ranking'), ('W', 'winner')):
             x = T[(obj, K, N)]
             app.append(f"{N} & ${brk(str(x.numerator))}\\,/\\,\\allowbreak{{}}{brk(str(x.denominator))}${kmark(obj, K, N)} & {dec(x, 12)}\\\\")
         app.append(r"\bottomrule\end{longtable}}")
-open('gen_appendix.tex', 'w').write((r"\appendix\section{Full verified tables}\label{app:tables}" + "\n" + r"Every value below is verified optimal. Unmarked: kernel-checked (Theorems~\ref{thm:k2} and~\ref{thm:k3exact}); \textsuperscript{$\dagger$}: compiled evaluation (Theorem~\ref{thm:ext})." + "\n" + "\n".join(app)) if app else "")
+open('gen_appendix.tex', 'w').write((r"\appendix\section{Full verified tables}\label{app:tables}" + "\n" + r"Every value below is verified optimal. Unmarked: kernel-checked (Theorems~\ref{thm:k2} and~\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\ref{thm:k2}, evaluated exactly); \textsuperscript{$\dagger$}: compiled evaluation (Theorem~\ref{thm:ext})." + "\n" + "\n".join(app)) if app else "")
 
 # ---------- abstract
 ab = [r"$K$ players of strictly ordered ability play $N$ games, one at a time, each pairing chosen after seeing all earlier results; the better player wins each game with probability $p$ (Friedman's case is $p=2/3$). After the last game we must name the full order (ranking) or the best player (winner)."]
