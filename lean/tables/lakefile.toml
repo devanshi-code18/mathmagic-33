@@ -40,3 +40,11 @@ precompileModules = true
 [[lean_lib]]
 name = "P4BKernel"
 precompileModules = true
+
+[[lean_lib]]
+name = "P4UKernel"
+precompileModules = true
+
+[[lean_lib]]
+name = "P4PKernel"
+precompileModules = true

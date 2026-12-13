@@ -18,6 +18,10 @@ open NoisyTournament NoisyTournament.Impl
 /-- Certificate states (M5's branch-and-bound memo, `data/bb/R_{K}_{N}.cert`, lines `r d_0 .. d_(NP-1)`). -/
 def cert{name} : String := include_str "../../../data/bb/R_{K}_{N}.cert"
 
+/-- Above-index table and binomial table, as constants (built once). -/
+def tbl{name} : List (Array ℕ) := aboveTable {K}
+def bt{name} : Array (Array ℕ) := binomTable {N}
+
 /-- Certificate key levels `r = 2..{N}` (untrusted). -/
 def levels{name} : List KeyLevel :=
   certLevels {K} {N} {sb} (canonKeySig {K} {b} 720) (parseCert {K} cert{name})
@@ -25,7 +29,7 @@ def levels{name} : List KeyLevel :=
 /-- Native evaluation of the certificate checker. -/
 theorem check{name} :
     verifyBB {K} {b} (canonSig {K} {b} 720) (phiRFast {K} (aboveTable {K}))
-      (fun r a => vbNat (aboveTable {K}) (binomTable {N}) r a) {par} levels{name} [({N}, {v})] = true := by
+      (vbNat (aboveTable {K}) (binomTable {N})) {par} levels{name} [({N}, {v})] = true := by
   native_decide
 
 /-- `hDP {N} 0 = {v}` (ranking, K = {K}). -/

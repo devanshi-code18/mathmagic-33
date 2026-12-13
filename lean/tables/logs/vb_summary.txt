@@ -10,3 +10,4 @@ R10_22 OK 932s maxrss_kb=8772632
 R10_23 OK 1910s maxrss_kb=10580736
 R7_13 OK 39s maxrss_kb=6991196
 InTable OK 54s maxrss_kb=6920144
+R10_24 OK 4411s maxrss_kb=14218800

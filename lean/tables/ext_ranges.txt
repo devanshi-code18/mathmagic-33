@@ -51,6 +51,25 @@ R K=9 N=20  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR
 R K=9 N=21  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_9_21, NoisyTournament.P4.VB.vbAttainedR_9_21  file: NoisyTournaments/P4/VB/R9_21.lean  (226s)
 R K=10 N=22  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_10_22, NoisyTournament.P4.VB.vbAttainedR_10_22  file: NoisyTournaments/P4/VB/R10_22.lean  (932s)
 R K=10 N=23  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_10_23, NoisyTournament.P4.VB.vbAttainedR_10_23  file: NoisyTournaments/P4/VB/R10_23.lean  (1910s)
+R K=10 N=24  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_10_24, NoisyTournament.P4.VB.vbAttainedR_10_24  file: NoisyTournaments/P4/VB/R10_24.lean  (4411s)
+R K=7 N=12  exact (branch-and-bound certificate, state volume bound)  check: NoisyTournament.P4.BB.checkR7_12  entries: NoisyTournament.P4.BB.optR_7_12  file: NoisyTournaments/P4/BB/R7_12.lean  (73s)
+R K=6 N=13  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_13  entries: NoisyTournament.P4.UB.optR_6_13  file: NoisyTournaments/P4/UB/R6_13.lean  (34s)
+R K=6 N=14  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_14  entries: NoisyTournament.P4.UB.optR_6_14  file: NoisyTournaments/P4/UB/R6_14.lean  (51s)
+R K=6 N=15  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_15  entries: NoisyTournament.P4.UB.optR_6_15  file: NoisyTournaments/P4/UB/R6_15.lean  (103s)
+R K=6 N=16  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_16  entries: NoisyTournament.P4.UB.optR_6_16  file: NoisyTournaments/P4/UB/R6_16.lean  (218s)
+R K=6 N=17  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_17  entries: NoisyTournament.P4.UB.optR_6_17  file: NoisyTournaments/P4/UB/R6_17.lean  (973s)
+R K=7 N=12  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_12  entries: NoisyTournament.P4.UB.optR_7_12  file: NoisyTournaments/P4/UB/R7_12.lean  (37s)
+R K=7 N=16  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_16  entries: NoisyTournament.P4.UB.optR_7_16  file: NoisyTournaments/P4/UB/R7_16.lean  (550s)
+R K=8 N=15  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR8_15  entries: NoisyTournament.P4.UB.optR_8_15  file: NoisyTournaments/P4/UB/R8_15.lean  (496s)
+R K=7 N=20  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR7_20  entries: NoisyTournament.P4.UBD.belowVB_R_7_20  file: NoisyTournaments/P4/UBD/R7_20.lean  (45s)
+R K=9 N=23  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR9_23  entries: NoisyTournament.P4.UBD.belowVB_R_9_23  file: NoisyTournaments/P4/UBD/R9_23.lean  (1325s)
+R K=6 N=13  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_13  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=6 N=14  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_14  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=6 N=15  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_15  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=6 N=16  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_16  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=7 N=12  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_7_12  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=7 N=16  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_7_16  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=8 N=15  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_8_15  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=10  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_10  file: NoisyTournaments/P4/VB/InTable.lean
 R K=6 N=11  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_11  file: NoisyTournaments/P4/VB/InTable.lean
 R K=6 N=12  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_6_12  file: NoisyTournaments/P4/VB/InTable.lean

@@ -1,3 +1,5 @@
+'NoisyTournament.Impl.verifyU_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Impl.isOptimalR_of_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.Impl.verifyBB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.Impl.vbNat_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.hDP_R_le_vbGreedy' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -308,6 +310,23 @@
  Classical.choice,
  Quot.sound,
  NoisyTournament.P4.VB.valR10_23._native.native_decide.ax_1_1]
+'NoisyTournament.P4.VB.valR10_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.VB.valR10_24._native.native_decide.ax_1_1]
+'NoisyTournament.P4.VB.vbR10_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P4.VB.successR10_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.VB.valR10_24._native.native_decide.ax_1_1]
+'NoisyTournament.P4.VB.optR_10_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.VB.valR10_24._native.native_decide.ax_1_1]
+'NoisyTournament.P4.VB.vbAttainedR_10_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.VB.valR10_24._native.native_decide.ax_1_1]
 'NoisyTournament.P4.VB.valR7_13' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -461,3 +480,212 @@
  Classical.choice,
  Quot.sound,
  NoisyTournament.P4.VB.valR9_21._native.native_decide.ax_1_1]
+'NoisyTournament.P4.BB.checkR7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.BB.checkR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.BB.hDP_R7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.BB.checkR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.BB.optR_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.BB.checkR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_13._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_13._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_14._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_14._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_15._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_6_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_16._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_12._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_7_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_16._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR7_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.belowVB_R_8_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR8_15._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR8_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_13._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_13._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR6_13._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_13._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_13._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_14._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_14._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR6_14._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_14._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_14._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR6_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_15._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR6_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR6_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR6_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR6_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_6_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_16._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR6_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_17._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR6_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_17._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR6_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR6_17._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_6_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR6_17._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR6_17._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_12._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR7_12._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR7_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR7_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR7_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR7_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_7_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR7_16._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR7_16._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.checkR8_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR8_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.hubR8_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR8_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.valR8_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.valR8_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UB.optR_8_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UB.checkR8_15._native.native_decide.ax_1_1,
+ NoisyTournament.P4.UB.valR8_15._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.checkR7_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR7_20._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.hubR7_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR7_20._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.vbR7_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P4.UBD.belowVB_R_7_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR7_20._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.checkR9_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR9_23._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.hubR9_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR9_23._native.native_decide.ax_1_1]
+'NoisyTournament.P4.UBD.vbR9_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.P4.UBD.belowVB_R_9_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ NoisyTournament.P4.UBD.checkR9_23._native.native_decide.ax_1_1]

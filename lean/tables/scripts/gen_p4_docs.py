@@ -6,11 +6,11 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(root)
 la = [l.rstrip('\n') for l in open('ext_ranges.la.txt')]
 ok = {}
-for f in ['logs/ext_summary.txt', 'logs/vb_summary.txt', 'logs/ct_summary.txt', 'logs/bb_summary.txt']:
+for f in ['logs/ext_summary.txt', 'logs/vb_summary.txt', 'logs/ct_summary.txt', 'logs/bb_summary.txt', 'logs/ub_summary.txt', 'logs/ubd_summary.txt']:
     if os.path.exists(f):
         for l in open(f):
             p = l.split()
-            if len(p) >= 2 and p[1] == 'OK': ok[p[0]] = p[2]
+            if len(p) >= 2 and p[1] == 'OK': ok[('UBD:' if 'ubd_summary' in f else 'UB:' if 'ub_summary' in f else 'BB:' if 'bb_summary' in f else '') + p[0]] = p[2]
 out = la[:]
 out.append('# --- agent P4 additions ---')
 # LA-checker extension modules added by P4
@@ -42,15 +42,29 @@ for K, N, f, t in sorted(vb):
     out.append(f"R K={K} N={N}  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_{K}_{N}, NoisyTournament.P4.VB.vbAttainedR_{K}_{N}  file: {f}  ({t})")
 for f in sorted(glob.glob('NoisyTournaments/P4/BB/R*.lean')):
     n = os.path.basename(f)[:-5]
-    if n not in ok: continue
+    if 'BB:' + n not in ok: continue
     K, N = map(int, n[1:].split('_'))
-    out.append(f"R K={K} N={N}  exact (branch-and-bound certificate, state volume bound)  check: NoisyTournament.P4.BB.check{n}  entries: NoisyTournament.P4.BB.optR_{K}_{N}  file: {f}  ({ok[n]})")
+    out.append(f"R K={K} N={N}  exact (branch-and-bound certificate, state volume bound)  check: NoisyTournament.P4.BB.check{n}  entries: NoisyTournament.P4.BB.optR_{K}_{N}  file: {f}  ({ok['BB:' + n]})")
+for f in sorted(glob.glob('NoisyTournaments/P4/UB/R*.lean')):
+    n = os.path.basename(f)[:-5]
+    if 'UB:' + n not in ok: continue
+    K, N = map(int, n[1:].split('_'))
+    out.append(f"R K={K} N={N}  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.check{n}  entries: NoisyTournament.P4.UB.optR_{K}_{N}  file: {f}  ({ok['UB:' + n]})")
+for f in sorted(glob.glob('NoisyTournaments/P4/UBD/R*.lean')):
+    n = os.path.basename(f)[:-5]
+    if 'UBD:' + n not in ok: continue
+    K, N = map(int, n[1:].split('_'))
+    out.append(f"R K={K} N={N}  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.check{n}  entries: NoisyTournament.P4.UBD.belowVB_R_{K}_{N}  file: {f}  ({ok['UBD:' + n]})")
+if 'UB:BelowVB' in ok:
+    for K, N in re.findall(r'theorem belowVB_R_(\d+)_(\d+)', open('NoisyTournaments/P4/UB/BelowVB.lean').read()):
+        out.append(f"R K={K} N={N}  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_{K}_{N}  file: NoisyTournaments/P4/UB/BelowVB.lean")
 if 'InTable' in ok:
     for K, N in re.findall(r'theorem vbAttainedR_(\d+)_(\d+)', open('NoisyTournaments/P4/VB/InTable.lean').read()):
         out.append(f"R K={K} N={N}  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_{K}_{N}  file: NoisyTournaments/P4/VB/InTable.lean")
 open('ext_ranges.txt', 'w').write('\n'.join(out) + '\n')
 # axioms file
-mods, thms = ["NoisyTournaments.P4.VBStrat", "NoisyTournaments.P4.CChecker", "NoisyTournaments.P4.BBChecker"], [
+mods, thms = ["NoisyTournaments.P4.VBStrat", "NoisyTournaments.P4.CChecker", "NoisyTournaments.P4.BBChecker", "NoisyTournaments.P4.UBChecker"], [
+    "NoisyTournament.Impl.verifyU_sound", "NoisyTournament.Impl.isOptimalR_of_ub",
     "NoisyTournament.Impl.verifyBB_sound", "NoisyTournament.Impl.vbNat_ge", "NoisyTournament.hDP_R_le_vbGreedy",
     "NoisyTournament.exists_vbset", "NoisyTournament.sum_le_vbGreedy",
     "NoisyTournament.Impl.verifyRootsC_sound", "NoisyTournament.Impl.successR_decodeR",
@@ -62,10 +76,10 @@ for f in sorted(glob.glob('NoisyTournaments/Tables/Ext/*.lean')):
     if any(('Ext/%s.lean' % n) in l for l in la) or n not in ok: continue
     mods.append(f[:-5].replace('/', '.'))
     thms += ['NoisyTournament.Tables.Ext.' + t for t in re.findall(r'^theorem (\S+)', open(f).read(), re.M)]
-for d, ns in [('NoisyTournaments/P4/CTab', 'NoisyTournament.P4.CTab'), ('NoisyTournaments/P4/VB', 'NoisyTournament.P4.VB'), ('NoisyTournaments/P4/BB', 'NoisyTournament.P4.BB')]:
+for d, ns, pre in [('NoisyTournaments/P4/CTab', 'NoisyTournament.P4.CTab', ''), ('NoisyTournaments/P4/VB', 'NoisyTournament.P4.VB', ''), ('NoisyTournaments/P4/BB', 'NoisyTournament.P4.BB', 'BB:'), ('NoisyTournaments/P4/UB', 'NoisyTournament.P4.UB', 'UB:'), ('NoisyTournaments/P4/UBD', 'NoisyTournament.P4.UBD', 'UBD:')]:
     for f in sorted(glob.glob(d + '/*.lean')):
         n = os.path.basename(f)[:-5]
-        if n not in ok: continue
+        if pre + n not in ok: continue
         mods.append(f[:-5].replace('/', '.'))
         thms += [ns + '.' + t for t in re.findall(r'^theorem (\S+)', open(f).read(), re.M)]
 open('scripts/AxiomsP4.lean', 'w').write('\n'.join('import ' + m for m in mods) + '\n\n' + '\n'.join('#print axioms ' + t for t in thms) + '\n')

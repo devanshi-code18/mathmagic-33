@@ -19,6 +19,8 @@ std + `<thm>._native.native_decide.ax_1_1` (compiled evaluation).
 | `exists_vbset`, `sum_le_vbGreedy`, `hDP_R_le_vbGreedy` | P4/StateVB.lean | Volume bound from any state (ranking, integer form): for antisymmetric `d` with `r` games left, some set of at most `2^r` index pairs `(σ, ω)`, `ω : Fin r → Bool`, carries total weight `Σ 2^(agree σ d + #true ω) ≥ hDP r d`, and no set of at most `m` pairs carries more than the greedy top-`m` sum `vbGreedy d r m E` (any `E ≥ agree σ d + r` for all σ); hence `hDP r d ≤ vbGreedy d r (2^r) E`. |
 | `Impl.vbNat_ge` | P4/BBChecker.lean | The native state volume bound is an upper bound: for `a.size = K²` and antisymmetric `toNet a`, `hDP R r (toNet a) ≤ vbNat (aboveTable K) (binomTable R') r a` (`vbNat` = `vbGreedy` with exponents read off the above-index table and binomials from a table proved equal to `Nat.choose`). |
 | `Impl.verifyBB_sound` | P4/BBChecker.lean | Branch-and-bound certificate checker soundness (ranking): for ANY certificate key levels (states for `r = 2..N`), if `verifyBB K b canon base1 vb par levels vals = true` (canon a checked relabelling, `base1` exact with one game left, `vb r a ≥ hDP r a` for antisymmetric states, `par > 0`), then `hDP N 0 = v` for every listed `(N, v)`. Each entry's value is its best exact game (both children exact: table entry, or the last-game evaluator); every other game is bounded above with the state volume bound; the entry is accepted only if no bounded game exceeds it. |
+| `Impl.verifyU_sound` | P4/UBChecker.lean | Upper-bound certificate checker (ranking): for ANY certificate state set (states for `r = 2..N`), if `verifyU K b canon base1 vb par levels vals = true` then `hDP N 0 ≤ v` for every listed `(N, v)`. Each certificate entry's value is the max over all games of `gain·u(child) + gain·u(child')`, `u` = the child's entry value if it is in the set, the exact last-game value with one game left, the state volume bound otherwise. |
+| `Impl.isOptimalR_of_ub` | P4/UBChecker.lean | If `hDP N 0 ≤ v` and some horizon-`N` ranking strategy has success `v/(K!·3^N)`, then `IsOptimalR (2/3) K N (v/(K!·3^N))`. |
 | `Impl.topSum_two_thirds`, `Impl.vbR_value` | P4/VBStrat.lean | `topSum(2/3, c, N, m) = topSumNat(c, N, m) / 3^N` with the integer greedy sum `topSumNat`; hence the ranking VB is `n/(K! 3^N)` when `topSumNat K! N 2^N = n` (evaluated by `decide`, kernel). |
 
 ## Volume-bound attainment (ranking), M5 brief cells
@@ -36,6 +38,18 @@ Cells R(6,10..12), R(7,13) are LA's verified table optima; there only the VB val
 `verifyBB_sound` applied to `checkRK_N` (native evaluation). Certificate = the state set of M5's
 branch-and-bound memo (`mm.c` mode `bb`, dumped with `DUMPMEMO`; `data/bb/R_K_N.cert`); values are
 recomputed and verified in Lean, M5's values are not used.
+
+## Upper-bound certificates (ranking)
+
+`NoisyTournament.P4.UB.optR_K_N : IsOptimalR (2/3 : ℚ) K N v` (exact optimum, native): `hubRK_N`
+(`verifyU_sound` + native `checkRK_N`) gives `hDP N 0 ≤ v`; an explicit strategy (M5 `mm` bb optimal
+tree, `data/vb/R_K_N.dat`) has exact value `v` (native `valRK_N`); `isOptimalR_of_ub`. Certificate =
+the minimal set of `mm` bb memo states needed to bound every game (`tools/bb/mm.c`, `UBCERT=`).
+`NoisyTournament.P4.UB.belowVB_R_K_N` (BelowVB.lean): `IsOptimalR (2/3) K N v ∧ v < (1/K!)·topSum(2/3,K!,N,2^N)`
+(VB value kernel).
+`NoisyTournament.P4.UBD.belowVB_R_K_N : ∀ t, successR (2/3) t < (1/K!)·topSum(2/3, K!, N, 2^N)`
+(native `checkRK_N`: root bound ≤ VB − 1 from a state set, e.g. the states expanded by M5's `mm vbt`
+tightness search, supplied by Q4).
 
 ## Extension tables
 
