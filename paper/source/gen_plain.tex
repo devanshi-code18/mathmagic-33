@@ -23,6 +23,8 @@ So, for example, with seven players the best ranking success is exactly $(4/3)^N
 \subsection{The structure of $g$}
 $g(K)$ is one case of a quantity defined for any partial knowledge: for the set of orders still possible, $f$ is the largest number of further games that can all be non-redundant, and $g(K)$ is $f$ of all $K!$ orders. Knowing more never allows more non-redundant games. If the known results split the players into groups stacked entirely above one another, the non-redundant games of the groups simply add up. Merging separate groups gives extra games: adding one new player to $K$ adds at least $\lfloor\log_2(K+1)\rfloor$, by binary insertion. Hence $g(K)\ge\sum_{i\le K}\lfloor\log_2i\rfloor$, the gap $\log_2K!-g(K)$ lies between $0$ and $\sum_{i\le K}\mathrm{frac}(\log_2i)$, and no formula $g(K)=\lfloor\log_2(K!/c)\rfloor$ with a constant $c$ fits every $K\ge3$ (Theorems~\ref{thm:gposet} and~\ref{thm:gbounds}).
 
+The gap $\log_2K!-g(K)$ grows at most by the loss of one explicit family: if $Y_k$ is what is known after $k$ disjoint games whose winners have been sorted, the gap for $2k$ players is at most the gap for $k$ players plus the loss of $Y_k$ (Theorem~\ref{thm:gpendant}).
+
 \subsection{Ranking three players: chase the runner-up}
 Keep a running count of upsets for each of the six orders. The \emph{leader} is the order with the fewest upsets; the \emph{runners-up} are the orders with the next fewest.
 \begin{quote}
@@ -81,6 +83,8 @@ For three to eight players this is exact: $3e+3$, $4e+5$, $5e+7$, $6e+10$, $7e+1
 
 For every number of players, each possible lie costs exactly $K$ games up to an additive constant that depends only on $K$: $Ke+S(K)\le N_K(e)\le Ke+K(K-1)/2$ (Theorems~\ref{thm:liarlower} and~\ref{thm:liarUpper}).
 
+With a single lie the exact answer is known further: one lie costs exactly $K$ games for every $K\le10$, that is $N_K(1)=K+S(K)$, so $28$ games for nine players and $32$ for ten (Theorem~\ref{thm:liarOne}).
+
 Picking only the best of three players against $e$ lies takes exactly $3e+2$ games, one fewer than ranking them, as Ravikumar, Ganesan and Lakshmanan showed~\cite{rgl} (re-proved here): always play two players that each still have at most $e$ losses, and at the end name the only player with at most $e$ losses (Theorem~\ref{thm:liarW3}).
 
 \subsection{Many games}
@@ -89,3 +93,5 @@ With random upsets the error of any schedule shrinks at most geometrically: no s
 For guessing the winner this speed is reached (Theorem~\ref{thm:expupperW}) by a simple rule that never needs to know $N$ or $p$. Keep a ``who-beat-whom'' forest: while there are several trees, let two roots play and put the loser under the winner; once everyone is in one tree, replay the weakest link (the parent--child pair with the smallest net record), cutting it when its record falls to zero; at the end, name the root. Its error is at most a polynomial in $N$ times $e^{-N\C_{1/K}(p)}$, so for the winner the error rate $e^{-N\C_{1/K}(p)}$ is exactly right, for the best strategy and for this one (Theorem~\ref{thm:explimitW}).
 
 For ranking the same rate is reached (Theorems~\ref{thm:expupperR} and~\ref{thm:explimitR}) by an equally simple rule that ignores $N$ and $p$: keep a current guess of the order; replay the neighbouring pair whose head-to-head record, counted in favour of the guess, is smallest; if the lower-placed player wins when that record is even, swap the two; at the end, name the current guess. So for every $K$ and every $p$ with $\frac12\le p<1$ the optimal error decays at exactly the rate $e^{-N\C_{1/K}(p)}$, for ranking and for picking the winner alike.
+
+For three players the bound is sharper: the optimal ranking error is at most a constant times $N\,e^{-N\C_{1/3}(p)}$, with a factor linear in $N$ (Theorem~\ref{thm:k3err}).

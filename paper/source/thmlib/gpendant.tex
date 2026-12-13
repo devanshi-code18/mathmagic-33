@@ -1,0 +1,9 @@
+\begin{theorem}[pendant pairs]\label{thm:gpendant}
+For $k,m\ge0$ let $Y_k+A_m$ be the partial order on $2k+m$ players in which $k$ disjoint pairs have been decided, the $k$ pair winners form a chain, and the other $m$ players are unrelated to everyone. Then $2^k\,k!\,e(Y_k+A_m)=(2k+m)!$; in particular $e(Y_k)=(2k-1)!!$. With $\delta(K)=\log_2K!-g(K)$ and the loss $\lambda$ of Theorem~\ref{thm:gposet},
+\[
+\delta(2k+m)\le\delta(k)+\lambda(Y_k+A_m);\qquad\text{in particular}\quad\delta(2k)\le\delta(k)+\lambda(Y_k).
+\]
+\end{theorem}
+\begin{proof}[Proof outline]
+Counting: each of the $k$ decided pairs halves the number of linear extensions, and the relative order of the $k$ winners splits the rest into $k!$ relabelled copies of $Y_k+A_m$. Recursion: play the $k$ pairs, then $g(k)$ non-redundant games among the winners, then non-redundant games for the resulting partial order; on every branch it has no more relations than a relabelled copy of $Y_k+A_m$, so by Theorem~\ref{thm:gposet}(i) at least $f(Y_k+A_m)$ further games are possible. Hence $g(2k+m)\ge k+g(k)+f(Y_k+A_m)$, and the counting identity turns this into the inequality.
+\end{proof}

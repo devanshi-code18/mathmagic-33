@@ -148,6 +148,19 @@ For a nonempty set $E$ of orders let $f(E)$ be the largest $n$ such that $n$ gam
 \end{proof}
 
 
+\begin{theorem}[pendant pairs]\label{thm:gpendant}
+For $k,m\ge0$ let $Y_k+A_m$ be the partial order on $2k+m$ players in which $k$ disjoint pairs have been decided, the $k$ pair winners form a chain, and the other $m$ players are unrelated to everyone. Then $2^k\,k!\,e(Y_k+A_m)=(2k+m)!$; in particular $e(Y_k)=(2k-1)!!$. With $\delta(K)=\log_2K!-g(K)$ and the loss $\lambda$ of Theorem~\ref{thm:gposet},
+\[
+\delta(2k+m)\le\delta(k)+\lambda(Y_k+A_m);\qquad\text{in particular}\quad\delta(2k)\le\delta(k)+\lambda(Y_k).
+\]
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} in \nolinkurl{Q2/PendantCount.lean}: \nolinkurl{NoisyTournament.Q2.card_Ext_Ypend}, \nolinkurl{NoisyTournament.Q2.card_Ext_Ypend_zero}, \nolinkurl{NoisyTournament.Q2.delta_pairs_le}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+Counting: each of the $k$ decided pairs halves the number of linear extensions, and the relative order of the $k$ winners splits the rest into $k!$ relabelled copies of $Y_k+A_m$. Recursion: play the $k$ pairs, then $g(k)$ non-redundant games among the winners, then non-redundant games for the resulting partial order; on every branch it has no more relations than a relabelled copy of $Y_k+A_m$, so by Theorem~\ref{thm:gposet}(i) at least $f(Y_k+A_m)$ further games are possible. Hence $g(2k+m)\ge k+g(k)+f(Y_k+A_m)$, and the counting identity turns this into the inequality.
+\end{proof}
+
+
 \begin{theorem}[the last game]\label{thm:last}
 Let $\frac12\le p\le1$, let $w\ge0$ be any weights on the $K!$ orders (for example the posterior after earlier games), and let $\pi_x=\sum_{\sigma:\,x\text{ best in }\sigma}w_\sigma$. Let $a$ have the largest $\pi$, and $b\ne a$ the largest $\pi$ among the other players. With exactly one game left, every strategy has weighted winner success at most $p\pi_a+\max(q\pi_a,p\pi_b)$, and the game $a$ vs $b$ attains it (guess $a$ if $a$ wins; if $b$ wins, guess $a$ when $p\pi_b\le q\pi_a$ and $b$ otherwise).
 \end{theorem}
@@ -429,6 +442,16 @@ Use the sign-mask policy and the potential argument of Theorem~\ref{thm:liarK4} 
 \end{proof}
 
 
+\begin{theorem}[one lie with nine or ten players]\label{thm:liarOne}
+$N_9(1)=28$ and $S(9)=19$; $N_{10}(1)=32$ and $S(10)=22$. Together with Theorems~\ref{thm:liarK3}, \ref{thm:liarK4}, \ref{thm:liarK567} and~\ref{thm:liarUpper}, one lie costs exactly $K$ games for every $K\le10$: $N_K(1)=K+S(K)$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.LiarOne.liar_nine_one} in \nolinkurl{MM33LC/LiarOne9.lean}; \nolinkurl{MM33LC.LiarOne.liar_ten_one} in \nolinkurl{MM33LC/LiarOne10.lean}; checker soundness \nolinkurl{MM33LC.LiarOne.liar_one_of_check} in \nolinkurl{MM33LC/LiarOne.lean} and \nolinkurl{MM33LC.LiarOne.liar_one_of_prefix2_checks} in \nolinkurl{MM33LC/LiarOneStream.lean} (kernel-checked); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+The lower bounds $N_K(1)\ge K+S(K)$ are Theorem~\ref{thm:liarlower}, and $S(K)\ge\lceil\log_2K!\rceil$, which is $19$ and $22$ here. For the upper bounds an explicit strategy is checked end to end: merge insertion~\cite{fordjohnson}, then the $K-1$ adjacent pairs of the result are played again in decreasing order of their deletion depth, and at the first disagreement an optimal decision tree for the remaining orders finishes the sort. A checker proved sound in the kernel runs this strategy against every true order and every position of the single lie (any oracle with at most one lie on the realized path agrees there with one that lies exactly once or never), and confirms the correct order within $28$ and $32$ games; the checks are run by compiled code. Then $S(K)\le N_K(1)-K$ gives the values of $S$. For $K=2$, $N_2(1)=3$ follows from Theorems~\ref{thm:liarlower} and~\ref{thm:liarUpper}.
+\end{proof}
+
+
 \begin{theorem}[picking the best of three against $e$ lies; Ravikumar, Ganesan and Lakshmanan~\cite{rgl}]\label{thm:liarW3}
 For all $e,N\ge0$: some strategy of horizon $N$ names the best player correctly for every order and every result sequence with at most $e$ upsets for that order if and only if $N\ge3e+2$. So the least such $N$ is $3e+2$.
 \end{theorem}
@@ -560,3 +583,18 @@ and the same limit holds for the error of the minimum-adjacent-margin rule of Th
 As for Theorem~\ref{thm:explimitW}, with Theorem~\ref{thm:expupperR} in place of Theorem~\ref{thm:expupperW}: the lower bound of Theorem~\ref{thm:explower} and the upper bound of Theorem~\ref{thm:expupperR} differ from $e^{-N\C_{1/K}(p)}$ by factors whose logarithm is $O(\sqrt N+L\log N)$.
 \end{proof}
 \noindent For $K=2$ the exponent is the Chernoff information~\cite{chernoff}; related work on noisy sorting and active hypothesis testing is discussed in Section~\ref{sec:related}.
+
+
+\begin{theorem}[three players: the ranking error up to a linear factor]\label{thm:k3err}
+Let $\frac12<p<1$, $t=(p/q)^{1/3}$ and $F=p^{2/3}q^{1/3}+p^{1/3}q^{2/3}=e^{-\C_{1/3}(p)}$, and let $F_0=\frac{3t}{t-1}+t$ and $W(t)=\frac{F_0}{t}+\frac1t+\frac{F_0}{t^2}$. For every $N\ge0$,
+\[
+1-\PR(3,N+1)\ \le\ \tfrac56\cdot2p\cdot F^N\big(t+t(t-1)\,N\,W(t)\big).
+\]
+In particular there is a constant $C=C(p)$ with $1-\PR(3,N)\le C\,N\,F^N$ for every $N\ge1$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33Q3.k3_error_upper}, \nolinkurl{MM33Q3.k3_error_O}, \nolinkurl{MM33Q3.A_bound} in \nolinkurl{MM33Q3/Main.lean}; \nolinkurl{MM33Q3.error_sandwich} in \nolinkurl{MM33Q3/Sandwich.lean}; \nolinkurl{MM33Q3.Ey_eq_A} in \nolinkurl{MM33Q3/PathSum.lean}; \nolinkurl{MM33Q3.stepOK} in \nolinkurl{MM33Q3/Upper.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+The optimal error is sandwiched between $E/6$ and $5E/6$, where $E$ is an explicit sum over the paths of the process of Theorem~\ref{thm:k3exact}. One-step inequalities for two Lyapunov functions, at every reachable state of that process, and backward induction bound $E$ by $2p\,F^N\big(t+t(t-1)NW(t)\big)$.
+\end{proof}
+\noindent For three players this improves the polynomial factor of Theorem~\ref{thm:expupperR}, of degree $6$ in $N$, to a linear one.

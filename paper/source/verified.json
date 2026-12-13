@@ -272,6 +272,24 @@
    "tex": "thmlib/liarUpper.tex",
    "check": "kernel",
    "lean_text": "\\nolinkurl{MM33LC.General.liar_upper_quadratic} in \\nolinkurl{MM33LC/General.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "liarOne",
+   "tex": "thmlib/liarOne.tex",
+   "check": "native",
+   "lean_text": "\\nolinkurl{MM33LC.LiarOne.liar_nine_one} in \\nolinkurl{MM33LC/LiarOne9.lean}; \\nolinkurl{MM33LC.LiarOne.liar_ten_one} in \\nolinkurl{MM33LC/LiarOne10.lean}; checker soundness \\nolinkurl{MM33LC.LiarOne.liar_one_of_check} in \\nolinkurl{MM33LC/LiarOne.lean} and \\nolinkurl{MM33LC.LiarOne.liar_one_of_prefix2_checks} in \\nolinkurl{MM33LC/LiarOneStream.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "k3err",
+   "tex": "thmlib/k3err.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33Q3.k3_error_upper}, \\nolinkurl{MM33Q3.k3_error_O}, \\nolinkurl{MM33Q3.A_bound} in \\nolinkurl{MM33Q3/Main.lean}; \\nolinkurl{MM33Q3.error_sandwich} in \\nolinkurl{MM33Q3/Sandwich.lean}; \\nolinkurl{MM33Q3.Ey_eq_A} in \\nolinkurl{MM33Q3/PathSum.lean}; \\nolinkurl{MM33Q3.stepOK} in \\nolinkurl{MM33Q3/Upper.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "gpendant",
+   "tex": "thmlib/gpendant.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{Q2/PendantCount.lean}: \\nolinkurl{NoisyTournament.Q2.card_Ext_Ypend}, \\nolinkurl{NoisyTournament.Q2.card_Ext_Ypend_zero}, \\nolinkurl{NoisyTournament.Q2.delta_pairs_le}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,
