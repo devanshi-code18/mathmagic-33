@@ -31,8 +31,12 @@ theorem gValues_2_16 :
 
 /-- **No constant `c`.** There is no real `c` with `g(K) = ⌊log₂ (K!/c)⌋` for all `K ≥ 3`. -/
 theorem no_constant_c :
-    ¬ ∃ c : ℝ, ∀ K : ℕ, 3 ≤ K → (gNR K : ℤ) = ⌊Real.logb 2 ((K.factorial : ℝ) / c)⌋ :=
-  no_constant_c_of gValues_2_13.2.2.2.2.2.2.2.1 g13_eq
+    ¬ ∃ c : ℝ, ∀ K : ℕ, 3 ≤ K → (gNR K : ℤ) = ⌊Real.logb 2 ((K.factorial : ℝ) / c)⌋ := by
+  have h9 : gNR 9 = 18 := by
+    have := g9_ge
+    have : gNR 9 < 19 := gNR_lt_of_factorial (by norm_num [Nat.factorial])
+    omega
+  exact no_constant_c_of h9 g13_eq
 
 theorem log2_factorial_values :
     Nat.log 2 (Nat.factorial 2) = 1 ∧ Nat.log 2 (Nat.factorial 3) = 2 ∧

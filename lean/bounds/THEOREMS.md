@@ -33,6 +33,11 @@ No `sorry`, no new axioms. "kernel" = axioms
 | g(15) | `g15_eq` (`g15_ge`, `g15_lt`) | MM33P3/G1415.lean, MM33P3/Data/G15*.lean | `g15_pos_check`, `g15_neg_chunk_r` (r = 0..3) | native_decide |
 | g(16) ≥ 43 | `g16_ge` | MM33P3/G1415.lean | `g15_pos_check` | L4 (kernel) + g(15) ≥ 39 |
 | g(17) bounds | `g17_bounds` | MM33P3/G1415.lean | `g15_pos_check` | L4 + counting |
+| g(16) < 44 | `NoisyTournament.LB.GCert.g16_lt_split` | MM33P3/Data/G16SNeg.lean, MM33P3/Data/G16S/*.lean | `g16_split_head`, `g16_part_j` (j = 0..39) | native_decide (split checker, soundness kernel) |
+| g(16) | `g16_eq` | MM33P3/GValues.lean | `g15_pos_check`, `g16_split_head`, `g16_part_j` | native_decide |
+| g(2..16) | `gValues_2_16` | MM33P3/GValues.lean | 75 certificate runs: LB's 20 (K ≤ 13) + P3's 55 (see axioms.txt) | native_decide |
+| no constant c | `no_constant_c` | MM33P3/GValues.lean | `g9_pos_check`, `g13_pos_check`, `g13_neg_chunk_r` (r = 0..5) | native_decide |
+| formulas | `g_eq_floor_log_sub`, `g_succ_formula`, `log2_factorial_values`, `log2_values` | MM33P3/GValues.lean | as gValues_2_16 (log values: kernel) | native_decide |
 
 * `g14_eq : gNR 14 = 35`. Lower bound: T4's positive certificate (101,069 entries, regenerated with
   `gsearch 14 25 -1`, sha256 695fa430…, equal to T4's NOTES.md) accepted by LB's verified `checkPos`
@@ -43,6 +48,22 @@ No `sorry`, no new axioms. "kernel" = axioms
   sha256 83c1dfda…; 98 s, 8 GB peak); refutation of `g(15) ≥ 40`, 726,759 entries (350 MB,
   sha256 e9ad26e3…), 4 chunks (~20 min each).
 * `g16_ge : 43 ≤ gNR 16`: L4 (`gNR_succ_ge 15`) and `g(15) ≥ 39`, `⌊log₂ 16⌋ = 4`.
+* `g16_lt_split : gNR 16 < 44`: T4's refutation certificate of `g(16) ≥ 44` (10,934,351 entries, 5.5 GB,
+  regenerated with `gsearch 16 25 44`, sha256 1369ac77…, equal to T4's NOTES.md) split by `tools/mksplit.py`
+  into an info table (`certs/split/g16.info`, claim and poset of every entry) and 40 consecutive parts with
+  cost-balanced lengths (`tools/g16_parts.txt`, from a 1/500 sample of per-line costs, `tools/balance.py`);
+  `g16_split_head` (root entry claims 44 on the empty poset) and `g16_part_j` (part `j` accepted by
+  `partOK`) are one native_decide each (parts: 33-49 min, 2.0-2.4 GB peak each); `gNR_lt_of_split`
+  (kernel) combines them, the offsets checked by `decide` (`chainOK`).
+* `g16_eq : gNR 16 = 43` (`g16_ge` and `g16_lt_split`).
+* `gValues_2_16`: `g(2..16) = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31, 35, 39, 43` (LB's `gValues_2_13`,
+  its K = 13 refutation rebuilt here in 6 chunks of 17 min, and P3's values).
+* `no_constant_c`: no real `c` with `g(K) = ⌊log₂ (K!/c)⌋` for all `K ≥ 3` (`no_constant_c_of` with
+  `g(9) = 18` from LB's `g9_ge` and `9! < 2^19`, and LB's `g13_eq`).
+* `log2_factorial_values`: `⌊log₂ K!⌋ = 1, 2, 4, 6, 9, 12, 15, 18, 21, 25, 28, 32, 36, 40, 44` for
+  `K = 2..16` (kernel). `g_eq_floor_log_sub`: for `2 ≤ K ≤ 16`,
+  `g(K) = ⌊log₂ K!⌋ − [K ∈ {7, 8, 11, 13, 14, 15, 16}]`. `g_succ_formula`: for `3 ≤ K ≤ 16`,
+  `g(K) = g(K − 1) + ⌊log₂ K⌋ + [K ∈ {6, 9, 12, 14, 15}]`.
 * `g17_bounds : 47 ≤ gNR 17 ∧ gNR 17 ≤ 48`: L4 from `g(16) ≥ 43` (`⌊log₂ 17⌋ = 4`), and `17! < 2^49`
   (`gNR_lt_of_factorial`). `g(17) = 47` (T4's computation, two hash seeds) has no certificate: T4's
   search needs ~1.36e9 table entries; at Lean's ~8 ms per entry (K = 16, `tools/NegBench.lean`) a
@@ -60,6 +81,7 @@ No `sorry`, no new axioms. "kernel" = axioms
 | L3 symmetric pair | `fR_swap` | MM33P3/Poset/Basic.lean | kernel |
 | Theorem A | `canReach_osum`, `fR_osum`, `fR_osum_of_strictOrder` | MM33P3/Poset/Sum.lean | kernel |
 | Theorem A (counts, loss) | `card_Ext_osum`, `loss_osum` | MM33P3/Poset/OsumCard.lean | kernel |
+| P7 loss unbounded | `fR_lam3`, `fR_lamPow`, `card_Ext_lamPow`, `loss_lamPow`, `loss_unbounded` | MM33P3/Poset/Unbounded.lean | kernel |
 | L5 merge | `fR_dsum_ge`, `gNR_add_ge` | MM33P3/Poset/Sum.lean | kernel |
 | binary insertion | `log_le_M` | MM33P3/Poset/Sum.lean | kernel |
 | L4 insertion | `fR_insert_ge`, `gNR_succ_ge` | MM33P3/Poset/Sum.lean | kernel |
@@ -84,6 +106,10 @@ English statements, exactly as formalized:
   `fR_osum`: if `P` and `Q` have linear extensions, `f(P ⊕ Q) = f(P) + f(Q)`; `fR_osum_of_strictOrder`:
   the same for strict partial orders (irreflexive, transitive). `card_Ext_osum`: `e(P ⊕ Q) = e(P)·e(Q)`.
   `loss_osum`: `λ(P ⊕ Q) = λ(P) + λ(Q)` when both have linear extensions.
+* **P7** (T4's THEORY.md; loss unbounded for general posets): `Λ = lam3` on `Fin 3` (`0 < 1`, `2` free):
+  `card_Ext_lam3`: `e(Λ) = 3`, `fR_lam3`: `f(Λ) = 1`. `lamPow r` = `Λ^{⊕r}` on `Fin (3r)`: `fR_lamPow`:
+  `f = r`, `card_Ext_lamPow`: `e = 3^r`, `loss_lamPow`: `λ = r (log₂ 3 − 1)`; `loss_unbounded`: for every real
+  `B` some `r` has `λ(Λ^{⊕r}) > B`.
 * **L5** `fR_dsum_ge`: if `P` (on `Fin a`) and `Q` (on `Fin b`) have linear extensions,
   `f(P) + f(Q) + M(a, b) ≤ f(P + Q)`. `gNR_add_ge`: `g(a) + g(b) + M(a, b) ≤ g(a + b)` for all `a, b`.
 * **Binary insertion** `log_le_M`: `⌊log₂ (n + 1)⌋ ≤ M(n, 1)` for all `n`.

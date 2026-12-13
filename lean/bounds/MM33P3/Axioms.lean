@@ -17,6 +17,11 @@ open NoisyTournament LB GCert P3
 #print axioms fR_osum_of_strictOrder
 #print axioms card_Ext_osum
 #print axioms loss_osum
+#print axioms fR_lam3
+#print axioms fR_lamPow
+#print axioms card_Ext_lamPow
+#print axioms loss_lamPow
+#print axioms loss_unbounded
 #print axioms fR_dsum_ge
 #print axioms gNR_add_ge
 #print axioms log_le_M
@@ -44,3 +49,6 @@ open NoisyTournament LB GCert P3
 #print axioms no_constant_c
 #print axioms g_eq_floor_log_sub
 #print axioms g_succ_formula
+#print axioms log2_factorial_values
+#print axioms log2_values
+#print axioms fR_antichain
