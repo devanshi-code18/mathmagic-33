@@ -1,7 +1,7 @@
 \begin{theorem}[bounds on $g$]\label{thm:gbounds}
 (i) $g(a+b)\ge g(a)+g(b)+M(a,b)$, and $g(K+1)\ge g(K)+\lfloor\log_2(K+1)\rfloor$.
 (ii) $\sum_{i=1}^K\lfloor\log_2i\rfloor\le g(K)$, and $0\le\log_2K!-g(K)\le\sum_{i=1}^K\mathrm{frac}(\log_2i)$, where $\mathrm{frac}$ is the fractional part.
-(iii) If $g(9)=18$ and $g(13)=31$, there is no real $c$ with $g(K)=\lfloor\log_2(K!/c)\rfloor$ for every $K\ge3$. With the values of Theorem~\ref{thm:gvalues}, there is no such $c$.
+(iii) There is no real $c$ with $g(K)=\lfloor\log_2(K!/c)\rfloor$ for every $K\ge3$; this already follows from $g(9)=18$ and $g(13)=31$.
 \end{theorem}
 \begin{proof}
 (i) is Theorem~\ref{thm:gposet}(iv) for empty orders, with $M(K,1)\ge\lfloor\log_2(K+1)\rfloor$. Iterating from $g(1)=0$ gives the lower bound in (ii); then $\log_2K!-g(K)\le\sum_i(\log_2i-\lfloor\log_2i\rfloor)$, and $\log_2K!-g(K)\ge0$ is Theorem~\ref{thm:bound}(iii). (iii) $g(9)=18$ forces $c\in(9!/2^{19},\,9!/2^{18}]\subseteq(0.69,\,1.39]$, and $g(13)=31$ forces $c\in(13!/2^{32},\,13!/2^{31}]\subseteq(1.44,\,2.90]$; the two intervals are disjoint.
