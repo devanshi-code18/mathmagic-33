@@ -6,8 +6,12 @@ Reused: LA's Bellman DP (`NoisyTournaments/Bellman.lean`: `dp`, `stratVal`, `isO
 K = 3 winner files (`MM33LD/W*.lean`: `postW`, `IsOptGame`, `w3_thm4`, `w3_oneGame`), copied verbatim
 from their bundles (LA 1490939085704539, LD 1738533881198211). New files: `MM33P2/*.lean`.
 
-Axioms: every theorem below prints `[propext, Classical.choice, Quot.sound]` (kernel proof, no
-`native_decide`, no `sorry`): `lake env lean Axioms.lean` (output in `axioms.txt`).
+Axioms (`lake env lean Axioms.lean`, output in `axioms.txt`): every theorem prints
+`[propext, Classical.choice, Quot.sound]` (kernel proof, no `native_decide`, no `sorry`) except the P2(e)
+breakpoint instances `w3_breakpoint_N` and their summary `w3_breakpoint_two_thirds`, which add their own
+compiled-evaluation axiom `w3_breakpoint_N._native.native_decide.ax_1_1` (our table check) and LA's
+`NoisyTournament.Tables[.Ext].hDP_W3_*._native.native_decide.ax_1_1` (LA's verified optimum at 2/3).
+The checker soundness and the analytic reduction (`checkT_sound`, `breakpoint_of_check`) are kernel.
 
 Notation: players `A = 0, B = 1, C = 2`; `q = 1 - p`; `x = p/q` (odds). `postW p t ω y` =
 `Σ_{σ : y on top} P(ω|σ)` (LD), exactly the leaf contribution to `successW`.
@@ -35,4 +39,16 @@ Notation: players `A = 0, B = 1, C = 2`; `q = 1 - p`; `x = p/q` (odds). `postW p
 | P2(d) Prop 6 | For `N ≥ 2`, `e = ⌊(N−2)/3⌋`: some strategy `t` is optimal for every `p ∈ (0,1)` with `p/q > 2^(N+1)`; `successW p t = (1/6) Σ_{j≤N} a_j p^(N−j) q^j` with `a_j` = #(order, path) pairs with `j` upsets whose guess is that order's winner; every strategy optimal for all `p` beyond some odds has the same `a_j`; and `a_j = 6·C(N,j)` for `j ≤ e`, `a_(e+1) < 6·C(N,e+1)` | `MM33P2.w3_prop6` | MM33P2/Prop6.lean |
 | P2(d) aux | `#{ω : σ has j upsets on ω} = C(N,j)` for every strategy and order; `a_j ≤ 6·C(N,j)`; `LiarPicks e t ↔ ∀ j ≤ e, a_j(t) = 6·C(N,j)`; success polynomial | `MM33P2.card_upsets_eq`, `MM33P2.acoef_le`, `MM33P2.liarPicks_iff_acoef`, `MM33P2.successW_eq_acoef` | MM33P2/Prop6.lean |
 
-Not yet in this bundle: P2(e) (p = 2/3 is a breakpoint of P_W(3,N) for N = 9..36), in progress.
+| P2(e) | For every `N` with `9 ≤ N ≤ 36`: the optimal winner probability `P_W(3,N)` as a function of `p` (`Vfun N p = (1/3!)·dp N 0`, the optimum by LA's Bellman theorem) is not differentiable at `p = 2/3`, and there is no polynomial `R` and `ε > 0` with `IsOptimalW p 3 N (R(p))` for all `|p − 2/3| < ε`: `p = 2/3` is a breakpoint of `P_W(3,N)`. **native_decide** (per N) | `MM33P2.w3_breakpoint_two_thirds`, `MM33P2.w3_breakpoint_9` … `MM33P2.w3_breakpoint_36` | MM33P2/BreakAll.lean, MM33P2/BreakA..D.lean |
+| P2(e) reduction (kernel) | If `hDP N 0 = hval` and `fullCheck N hval T₁ T₂ = true` then the breakpoint statement holds. `fullCheck`: both tables pass `checkT`, both policy strategies (games read from the tables) have success `hval/(6·3^N)` at `p = 2/3` (the optimum, by LA's `isOptimal_hDP`), and the derivatives of their success polynomials at `2/3` differ | `MM33P2.breakpoint_of_check` | MM33P2/Break.lean |
+| P2(e) criterion (kernel) | If `V ≥ f₁, f₂` everywhere, `f₁(p₀) = f₂(p₀) = V(p₀)` and `f₁'(p₀) ≠ f₂'(p₀)` then `V` is not differentiable at `p₀`; a function not differentiable at `p₀` is not `IsOptimalW`-equal to a polynomial near `p₀` | `MM33P2.not_differentiable_of_two`, `MM33P2.not_poly_of_not_diff` | MM33P2/Break.lean |
+| P2(e) checker (kernel) | Soundness of the profile-table checker: every entry of an accepted table is the count vector of the exponents of the policy strategy read from the table; `a_j` of a policy strategy = count of exponent `N − j` | `MM33P2.checkT_sound`, `MM33P2.acoef_polStrat` | MM33P2/Check.lean, MM33P2/Policy.lean |
+| OQ2 | No finite threshold description of the optimal K = 3 winner policy below `p = 2/3`: for every `p₀ < 2/3`, the set of `p ∈ (p₀, 2/3)` that are switch points of the optimal last game (`LastGameSwitch p`: at some leaf of some strategy, whether a fixed game is an optimal last game changes in every neighbourhood of `p` inside `(1/2,1)`) is infinite; equivalently no finite set contains them all | `MM33P2.w3_no_finite_threshold`, `MM33P2.w3_no_finite_threshold'` | MM33P2/Switch.lean |
+| OQ2 | Each `p_k = θ_k/(1+θ_k)`, `k ≥ 3`, is a last-game switch point (state "A beat B k times", game B–C); there is no last-game switch point in `(2/3, 1)` (LD's Thm 8(b)) | `MM33P2.pk_switch`, `MM33P2.w3_no_switch_above` | MM33P2/Switch.lean |
+
+How P2(e) is computed: for each N, `buildT N 1` and `buildT N 2` (unverified builder, `MM33P2/Build.lean`)
+run a lexicographic DP at `x = p/q = 2` in dual numbers (value, slope) over net states and keep, among
+the value-optimal games/guesses, the largest (mode 1) or smallest (mode 2) slope; they store the policy and
+the exponent count vectors. The kernel-proved checker re-verifies every table entry; the value check
+compares with LA's verified `hDP N 0`; the slope check is an exact rational inequality. Resources: all 28
+instances build in about 9 minutes, at most 7.5 GB per Lean process (N = 36: about 70 s).

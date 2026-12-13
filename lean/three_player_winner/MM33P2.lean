@@ -5,3 +5,9 @@ import MM33P2.LiarWin
 import MM33P2.Duel
 import MM33P2.Thm9
 import MM33P2.Prop6
+import MM33P2.Policy
+import MM33P2.Check
+import MM33P2.Build
+import MM33P2.Break
+import MM33P2.BreakAll
+import MM33P2.Switch

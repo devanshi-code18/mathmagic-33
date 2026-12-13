@@ -149,17 +149,18 @@ theorem liarPicks_iff_acoef {N : ℕ} (t : Strategy 3 (Fin 3) N) (e : ℕ) :
   · intro h σ ω hu; exact (acoef_eq_iff t _).1 (h _ hu) σ ω rfl
 
 /-- the success polynomial: `successW p t = (1/6) Σ_{j ≤ N} a_j(t) p^(N-j) q^j` -/
-theorem successW_eq_acoef (p : ℝ) {N : ℕ} (t : Strategy 3 (Fin 3) N) :
-    successW p t = (1 / 6) * ∑ j ∈ range (N + 1), (acoef t j : ℝ) * (p ^ (N - j) * (1 - p) ^ j) := by
+theorem successW_eq_acoef {F : Type*} [Field F] (p : F) {N : ℕ} (t : Strategy 3 (Fin 3) N) :
+    successW p t = (1 / 6) * ∑ j ∈ range (N + 1), (acoef t j : F) * (p ^ (N - j) * (1 - p) ^ j) := by
   unfold successW success
-  norm_num [Nat.factorial]
+  rw [show ((Nat.factorial 3 : ℕ) : F)⁻¹ = 1 / 6 by norm_num [Nat.factorial]]
+  congr 1
   have inner : ∀ σ : Ord3, ∀ ω : Fin N → Bool,
       (if WinnerCorrect (t.leafGuess ω) σ then pathProb p σ t ω else 0) =
       ∑ j ∈ range (N + 1), (if WinnerCorrect (t.leafGuess ω) σ ∧ t.upsets σ ω = j then
-        (1 : ℝ) else 0) * (p ^ (N - j) * (1 - p) ^ j) := by
+        (1 : F) else 0) * (p ^ (N - j) * (1 - p) ^ j) := by
     intro σ ω
     obtain ⟨hle, hpp⟩ := pathProb_eq p σ t ω
-    have : ∀ j, (if WinnerCorrect (t.leafGuess ω) σ ∧ t.upsets σ ω = j then (1 : ℝ) else 0) *
+    have : ∀ j, (if WinnerCorrect (t.leafGuess ω) σ ∧ t.upsets σ ω = j then (1 : F) else 0) *
         (p ^ (N - j) * (1 - p) ^ j) = if t.upsets σ ω = j then
           (if WinnerCorrect (t.leafGuess ω) σ then p ^ (N - j) * (1 - p) ^ j else 0) else 0 := by
       intro j; by_cases h1 : WinnerCorrect (t.leafGuess ω) σ <;> by_cases h2 : t.upsets σ ω = j <;>

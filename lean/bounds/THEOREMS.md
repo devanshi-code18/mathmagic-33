@@ -23,6 +23,30 @@ axioms. Axiom lines: `lake env lean MM33P3/Axioms.lean` (`axioms.txt`). "kernel"
   `chain m` (`i < j` on `Fin m`); `M a b := fR (dsum (chain a) (chain b))` (merging two chains).
 * `loss r := log₂ |Ext r| − fR r` (`λ(P)`, `MM33P3/Poset/OsumCard.lean`). `Nat.log 2 m = ⌊log₂ m⌋`.
 
+## P3(a): values of g
+
+| id | Lean name | file | axioms (besides propext, Classical.choice, Quot.sound) | check |
+|---|---|---|---|---|
+| g(14) | `NoisyTournament.P3.g14_eq` (`g14_ge`, `g14_lt`) | MM33P3/G1415.lean, MM33P3/Data/G14*.lean | `g14_pos_check`, `g14_neg_chunk_r` (r = 0..7) `._native.native_decide.ax_1_1` | native_decide |
+| g(15) | `g15_eq` (`g15_ge`, `g15_lt`) | MM33P3/G1415.lean, MM33P3/Data/G15*.lean | `g15_pos_check`, `g15_neg_chunk_r` (r = 0..3) | native_decide |
+| g(16) ≥ 43 | `g16_ge` | MM33P3/G1415.lean | `g15_pos_check` | L4 (kernel) + g(15) ≥ 39 |
+| g(17) bounds | `g17_bounds` | MM33P3/G1415.lean | `g15_pos_check` | L4 + counting |
+
+* `g14_eq : gNR 14 = 35`. Lower bound: T4's positive certificate (101,069 entries, regenerated with
+  `gsearch 14 25 -1`, sha256 695fa430…, equal to T4's NOTES.md) accepted by LB's verified `checkPos`
+  (one native_decide). Upper bound: T4's refutation certificate of `g(14) ≥ 36` (2,184,374 entries,
+  830 MB, sha256 8daeada2…) accepted by LB's streaming checker in 8 interleaved chunks
+  (`negChunkModOK`, one native_decide each, ~12.5 min, 2.9 GB peak), combined by LB's `negChunksMod_sound`.
+* `g15_eq : gNR 15 = 39`. Same method: positive certificate 1,212,996 entries (`gsearch 15 25 -1`,
+  sha256 83c1dfda…; 98 s, 8 GB peak); refutation of `g(15) ≥ 40`, 726,759 entries (350 MB,
+  sha256 e9ad26e3…), 4 chunks (~20 min each).
+* `g16_ge : 43 ≤ gNR 16`: L4 (`gNR_succ_ge 15`) and `g(15) ≥ 39`, `⌊log₂ 16⌋ = 4`.
+* `g17_bounds : 47 ≤ gNR 17 ∧ gNR 17 ≤ 48`: L4 from `g(16) ≥ 43` (`⌊log₂ 17⌋ = 4`), and `17! < 2^49`
+  (`gNR_lt_of_factorial`). `g(17) = 47` (T4's computation, two hash seeds) has no certificate: T4's
+  search needs ~1.36e9 table entries; at Lean's ~8 ms per entry (K = 16, `tools/NegBench.lean`) a
+  certificate check would take ~2000 CPU hours, and T4's series-decomposition search (`gsearch3`)
+  gives no real reduction (K = 13, t = 32: 5.76M vs 6.2M nodes). Out of reach.
+
 ## P3(b): poset theory (all kernel)
 
 | id | Lean name | file | check |

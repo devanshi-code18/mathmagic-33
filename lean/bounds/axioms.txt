@@ -28,3 +28,31 @@
  g11_part_1._native.native_decide.ax_1_1,
  g11_part_2._native.native_decide.ax_1_1,
  g11_split_head._native.native_decide.ax_1_1]
+'NoisyTournament.P3.g14_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g14_neg_chunk_0._native.native_decide.ax_1_1,
+ g14_neg_chunk_1._native.native_decide.ax_1_1,
+ g14_neg_chunk_2._native.native_decide.ax_1_1,
+ g14_neg_chunk_3._native.native_decide.ax_1_1,
+ g14_neg_chunk_4._native.native_decide.ax_1_1,
+ g14_neg_chunk_5._native.native_decide.ax_1_1,
+ g14_neg_chunk_6._native.native_decide.ax_1_1,
+ g14_neg_chunk_7._native.native_decide.ax_1_1,
+ g14_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.P3.g15_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g15_neg_chunk_0._native.native_decide.ax_1_1,
+ g15_neg_chunk_1._native.native_decide.ax_1_1,
+ g15_neg_chunk_2._native.native_decide.ax_1_1,
+ g15_neg_chunk_3._native.native_decide.ax_1_1,
+ g15_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.P3.g16_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g15_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.P3.g17_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g15_pos_check._native.native_decide.ax_1_1]

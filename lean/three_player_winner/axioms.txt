@@ -26,3 +26,61 @@
 'MM33P2.successW_eq_acoef' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MM33P2.liarPicks_iff_acoef' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MM33P2.w3_prop6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.acoef_polStrat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.checkT_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.not_differentiable_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.not_poly_of_not_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.breakpoint_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.w3_breakpoint_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_9._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_20._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_36._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.w3_breakpoint_two_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ w3_breakpoint_10._native.native_decide.ax_1_1,
+ w3_breakpoint_11._native.native_decide.ax_1_1,
+ w3_breakpoint_12._native.native_decide.ax_1_1,
+ w3_breakpoint_13._native.native_decide.ax_1_1,
+ w3_breakpoint_14._native.native_decide.ax_1_1,
+ w3_breakpoint_15._native.native_decide.ax_1_1,
+ w3_breakpoint_16._native.native_decide.ax_1_1,
+ w3_breakpoint_17._native.native_decide.ax_1_1,
+ w3_breakpoint_18._native.native_decide.ax_1_1,
+ w3_breakpoint_19._native.native_decide.ax_1_1,
+ w3_breakpoint_20._native.native_decide.ax_1_1,
+ w3_breakpoint_21._native.native_decide.ax_1_1,
+ w3_breakpoint_22._native.native_decide.ax_1_1,
+ w3_breakpoint_23._native.native_decide.ax_1_1,
+ w3_breakpoint_24._native.native_decide.ax_1_1,
+ w3_breakpoint_25._native.native_decide.ax_1_1,
+ w3_breakpoint_26._native.native_decide.ax_1_1,
+ w3_breakpoint_27._native.native_decide.ax_1_1,
+ w3_breakpoint_28._native.native_decide.ax_1_1,
+ w3_breakpoint_29._native.native_decide.ax_1_1,
+ w3_breakpoint_30._native.native_decide.ax_1_1,
+ w3_breakpoint_31._native.native_decide.ax_1_1,
+ w3_breakpoint_32._native.native_decide.ax_1_1,
+ w3_breakpoint_33._native.native_decide.ax_1_1,
+ w3_breakpoint_34._native.native_decide.ax_1_1,
+ w3_breakpoint_35._native.native_decide.ax_1_1,
+ w3_breakpoint_36._native.native_decide.ax_1_1,
+ w3_breakpoint_9._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.hDP_W3_1_12._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_13_30._native.native_decide.ax_1_1,
+ NoisyTournament.Tables.Ext.hDP_W3_31_40._native.native_decide.ax_1_1]
+'MM33P2.pk_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.w3_no_finite_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.w3_no_finite_threshold'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33P2.w3_no_switch_above' depends on axioms: [propext, Classical.choice, Quot.sound]

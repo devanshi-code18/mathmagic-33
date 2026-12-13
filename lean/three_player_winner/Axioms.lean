@@ -28,3 +28,16 @@ open MM33P2
 #print axioms MM33P2.successW_eq_acoef
 #print axioms MM33P2.liarPicks_iff_acoef
 #print axioms MM33P2.w3_prop6
+#print axioms MM33P2.acoef_polStrat
+#print axioms MM33P2.checkT_sound
+#print axioms MM33P2.not_differentiable_of_two
+#print axioms MM33P2.not_poly_of_not_diff
+#print axioms MM33P2.breakpoint_of_check
+#print axioms MM33P2.w3_breakpoint_9
+#print axioms MM33P2.w3_breakpoint_20
+#print axioms MM33P2.w3_breakpoint_36
+#print axioms MM33P2.w3_breakpoint_two_thirds
+#print axioms MM33P2.pk_switch
+#print axioms MM33P2.w3_no_finite_threshold
+#print axioms MM33P2.w3_no_finite_threshold'
+#print axioms MM33P2.w3_no_switch_above
