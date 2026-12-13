@@ -184,6 +184,13 @@
    "tex": "thmlib/explimitR.tex",
    "check": "kernel",
    "lean_text": "\\nolinkurl{LE.optimalRankingSuccess_exponent}, \\nolinkurl{LE.minmargin_ranking_exponent}, \\nolinkurl{LE.exists_optimal_ranking} in \\nolinkurl{LE/RankingLimit.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "pdep",
+   "tex": "thmlib/pdep.tex",
+   "check": "native",
+   "place": "open",
+   "lean_text": "\\nolinkurl{NoisyTournament.P1.Results.K4_N20_no_common_optimal}, \\nolinkurl{NoisyTournament.P1.Results.K4_N20_best_23_among_910_optimal} in \\nolinkurl{NoisyTournaments/P1/PDepK4.lean}; \\nolinkurl{NoisyTournament.P1.Results.K5_N16_no_common_optimal}, \\nolinkurl{NoisyTournament.P1.Results.K5_N16_best_23_among_910_optimal} in \\nolinkurl{NoisyTournaments/P1/PDepK5.lean}; checker soundness \\nolinkurl{NoisyTournament.P1.lex_pdep} in \\nolinkurl{NoisyTournaments/P1/Lex.lean} and \\nolinkurl{NoisyTournament.ImplP1.lverify_sound} in \\nolinkurl{NoisyTournaments/P1/LexChecker.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   }
  ],
  "friedman_all": true,

@@ -34,7 +34,7 @@ Friedman asked which tournament maximizes the chance of being correct.
 
 ## What is still open
 
-- A simple optimal rule for four or more players. We proved that none can be optimal for every p: no 4-player schedule of 20 games, and no 5-player schedule of 16 games, is optimal at both p = 2/3 and p = 9/10 (Lean, compiled evaluation).
+- A simple optimal rule for four or more players. For four and five players we proved that no single schedule is optimal for every p: no 4-player schedule of 20 games, and no 5-player schedule of 16 games, is optimal at both p = 2/3 and p = 9/10 (Lean, compiled evaluation).
 - Whether log₂ K! − g(K) stays bounded as K grows.
 
 ## How the results are checked

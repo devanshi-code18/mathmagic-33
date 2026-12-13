@@ -7,7 +7,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\input{gen_abstract}
+\input{abstract_final}
 \end{abstract}
 \input{gen_figures_front}
 
@@ -29,10 +29,12 @@ where a ranking guess $\tau$ is correct iff $\tau=\sigma$, and a winner guess $x
 
 An \emph{upset} on a path, for $\sigma$, is a game won by the worse player in $\sigma$. A ranking strategy \emph{sorts against $e$ lies} if its guess equals $\sigma$ for every $\sigma$ and every path with at most $e$ upsets for $\sigma$. $N_K(e)$ is the least horizon of a strategy that sorts $K$ players against $e$ lies, and $S(K)=N_K(0)$ is the least worst-case depth of a noiseless comparison tree that sorts $K$ players (a shallower sorting tree can be padded to any larger depth).
 
+\input{brief}
+
 \input{gen_figures_model}
 
 \section{How the results are verified}\label{sec:method}
-Every statement in this paper is a theorem checked in the Lean~4 proof assistant with the Mathlib library (Lean~4 v4.36.0, Mathlib commit fc4f59e; the Lean source is available from the author on request). For each we give the Lean name, the file, and the axioms the proof depends on (the output of \texttt{\#print axioms}). \emph{Kernel-checked}: the proof uses only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \emph{Verified with compiled evaluation}: a large finite computation is evaluated by compiled code (\texttt{native\_decide}); \texttt{\#print axioms} then lists, besides the standard axioms, an auxiliary axiom of the form \texttt{<theorem>.\_native.native\_decide.ax\_1\_1} for each such evaluation. The table computations were rebuilt from scratch, module by module, with every compiled evaluation re-run; the axiom lists given here are the printed ones. Computed values were first found by computer search (exact dynamic programming over the vectors of net results between pairs, with independent implementations and strategy replay) and are stated here only where a Lean-verified checker confirms them.
+Every statement in this paper is a theorem checked in the Lean~4 proof assistant with the Mathlib library (Lean~4 v4.36.0, Mathlib commit fc4f59e; the Lean source is at \url{https://github.com/devanshi-code18/mathmagic-33}). For each we give the Lean name, the file, and the axioms the proof depends on (the output of \texttt{\#print axioms}). \emph{Kernel-checked}: the proof uses only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \emph{Verified with compiled evaluation}: a large finite computation is evaluated by compiled code (\texttt{native\_decide}); \texttt{\#print axioms} then lists, besides the standard axioms, an auxiliary axiom of the form \texttt{<theorem>.\_native.native\_decide.ax\_1\_1} for each such evaluation. The table computations were rebuilt from scratch, module by module, with every compiled evaluation re-run; the axiom lists given here are the printed ones. Computed values were first found by computer search (exact dynamic programming over the vectors of net results between pairs, with independent implementations and strategy replay) and are stated here only where a Lean-verified checker confirms them.
 
 \section{The answers in plain words}\label{sec:plain}
 \input{gen_plain}
@@ -47,12 +49,15 @@ Every statement in this paper is a theorem checked in the Lean~4 proof assistant
 
 \FloatBarrier
 \section{Open questions}\label{sec:open}
+For four and five players no single schedule is optimal for every $p$:
+\input{gen_theorems_open}
+\noindent The following questions are open.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
 \item What are the optimal strategies and values for every $K$ and $N$, for ranking and for the winner?
 \item For three players guessing the winner, does the optimal policy change with $p$ at infinitely many thresholds accumulating at $p=2/3$, and does it have a finite description?
 \item Is $N_K(e)=Ke+S(K)$ for every $K\ge2$ and $e\ge0$? (Section~\ref{sec:theorems} settles $K=3,\dots,8$.)
 \item Is there a formula for $g(K)$, the largest number of games that never compare two players already ordered by earlier results? Is $\log_2K!-g(K)$ bounded? (For $K\le13$, $g(K)$ equals $\lfloor\log_2K!\rfloor$ or one less.)
-\item For $K\ge4$, how does the optimal ranking policy depend on $p$?
+\item For $K=4$ and $K=5$ the optimal ranking schedule depends on $p$ (Theorem~\ref{thm:pdep}). How does it depend on $p$ for $K\ge4$, and does it have a simple description?
 \end{enumerate}
 
 \begin{thebibliography}{9}\small
