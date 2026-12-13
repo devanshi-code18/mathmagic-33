@@ -46,6 +46,8 @@ Notation: players `A = 0, B = 1, C = 2`; `q = 1 - p`; `x = p/q` (odds). `postW p
 | OQ2 | No finite threshold description of the optimal K = 3 winner policy below `p = 2/3`: for every `p₀ < 2/3`, the set of `p ∈ (p₀, 2/3)` that are switch points of the optimal last game (`LastGameSwitch p`: at some leaf of some strategy, whether a fixed game is an optimal last game changes in every neighbourhood of `p` inside `(1/2,1)`) is infinite; equivalently no finite set contains them all | `MM33P2.w3_no_finite_threshold`, `MM33P2.w3_no_finite_threshold'` | MM33P2/Switch.lean |
 | OQ2 | Each `p_k = θ_k/(1+θ_k)`, `k ≥ 3`, is a last-game switch point (state "A beat B k times", game B–C); there is no last-game switch point in `(2/3, 1)` (LD's Thm 8(b)) | `MM33P2.pk_switch`, `MM33P2.w3_no_switch_above` | MM33P2/Switch.lean |
 
+| P2(e) extended | The same for every `N` with `9 ≤ N ≤ 62` (LA's verified W3 tables reach 62). **native_decide** (per N). Separate target: `lake build MM33P2.BreakAll62` (about 2 h 15 min, up to 16 GB for N = 61, 62); axioms in `axioms_ext.txt` | `MM33P2.w3_breakpoint_two_thirds_62`, `MM33P2.w3_breakpoint_37` … `MM33P2.w3_breakpoint_62` | MM33P2/BreakAll62.lean, MM33P2/BreakE..L.lean |
+
 How P2(e) is computed: for each N, `buildT N 1` and `buildT N 2` (unverified builder, `MM33P2/Build.lean`)
 run a lexicographic DP at `x = p/q = 2` in dual numbers (value, slope) over net states and keep, among
 the value-optimal games/guesses, the largest (mode 1) or smallest (mode 2) slope; they store the policy and

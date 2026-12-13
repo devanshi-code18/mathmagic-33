@@ -9,3 +9,11 @@ axlog=$(mktemp)
 trap 'rm -f -- "$axlog"' EXIT
 lake env lean Axioms.lean | tee "$axlog"
 diff -u axioms.txt "$axlog"
+# optional: P2(e) for N = 37..62 (about 2 h 15 min, up to 16 GB per Lean process)
+if [ "${WITH_EXT:-0}" = 1 ]; then
+  lake build MM33P2.BreakAll62
+  extlog=$(mktemp)
+  lake env lean AxiomsExt.lean | tee "$extlog"
+  diff -u axioms_ext.txt "$extlog"
+  rm -f -- "$extlog"
+fi
