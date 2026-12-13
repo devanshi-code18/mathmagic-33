@@ -42,3 +42,9 @@ precompileModules = true
 name = "MM33LB"
 roots = []
 globs = ["MM33LB.Basic", "MM33LB.Bound", "MM33LB.GCert.Lists", "MM33LB.GCert.Poset", "MM33LB.GCert.Count"]
+
+# Q4 (phase 3): volume-bound obstruction (Theorem C), high-p order of contact (Theorem A)
+[[lean_lib]]
+name = "MM33Q4"
+roots = []
+globs = ["NoisyTournaments.VolumeBound", "MM33LC.VBObstruction", "MM33LC.VBObstructionCells", "MM33LC.HighP"]
