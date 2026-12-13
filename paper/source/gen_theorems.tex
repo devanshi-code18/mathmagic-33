@@ -112,14 +112,14 @@ A game is \emph{redundant} if its two players are already ordered by the transit
 
 
 \begin{theorem}[values of $g$]\label{thm:gvalues}
-$g(K)=1,2,4,6,9,11,14,18,21,24,28,31$ for $K=2,\dots,13$. Hence, by Theorem~\ref{thm:bound}, for $\frac12<p\le1$ the optimal ranking success is exactly $(2p)^N/K!$ for $N\le g(K)$ and strictly smaller for $N>g(K)$, with these values of $g(K)$.
+$g(K)=1,2,4,6,9,11,14,18,21,24,28,31,35,39$ for $K=2,\dots,15$; moreover $43\le g(16)$ and $47\le g(17)\le48$. Hence, by Theorem~\ref{thm:bound}, for $\frac12<p\le1$ the optimal ranking success is exactly $(2p)^N/K!$ for $N\le g(K)$ and strictly smaller for $N>g(K)$, with these values of $g(K)$.
 \end{theorem}
-\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.GCert.gValues_2_13}, \nolinkurl{NoisyTournament.LB.GCert.g13_eq} in \nolinkurl{MM33LB/GCert/GValues.lean}; checker soundness \nolinkurl{checkPos_sound}, \nolinkurl{checkNeg_sound}, \nolinkurl{count_eq_card}, \nolinkurl{negChunksMod_sound} (kernel-checked); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}); $g(2)$ kernel-checked.}\par
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.GCert.gValues_2_13}, \nolinkurl{NoisyTournament.LB.GCert.g13_eq} in \nolinkurl{MM33LB/GCert/GValues.lean}; $K=14,\dots,17$: \nolinkurl{NoisyTournament.P3.g14_eq}, \nolinkurl{NoisyTournament.P3.g15_eq}, \nolinkurl{NoisyTournament.P3.g16_ge}, \nolinkurl{NoisyTournament.P3.g17_bounds} in \nolinkurl{MM33P3/G1415.lean}; checker soundness \nolinkurl{checkPos_sound}, \nolinkurl{checkNeg_sound}, \nolinkurl{count_eq_card}, \nolinkurl{negChunksMod_sound} (kernel-checked); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}); $g(2)$ kernel-checked.}\par
 
 \begin{proof}
-Lower bounds: for each $K$ a certificate describes a strategy that plays $g(K)$ games, none of them redundant, on every branch; a checker proved sound for every input confirms it. Upper bounds: for $K=2,3,4,5,6,9,10,12$ the value equals $\lfloor\log_2K!\rfloor$, and $2^{g(K)}\le K!$ (Theorem~\ref{thm:bound}(iii)) gives $g(K)\le\lfloor\log_2K!\rfloor$. For $K=7,8,11,13$ the value is one less than $\lfloor\log_2K!\rfloor$, and a negative certificate shows that no strategy plays $g(K)+1$ non-redundant games on every branch; for $K=13$ this certificate has $5{,}018{,}032$ entries and is checked in six parts, combined by a kernel-checked theorem. The certificate checks are run by compiled code; $g(2)=1$ is checked entirely in the kernel.
+Lower bounds: for each $K$ a certificate describes a strategy that plays $g(K)$ games, none of them redundant, on every branch; a checker proved sound for every input confirms it. Upper bounds: for $K=2,3,4,5,6,9,10,12$ the value equals $\lfloor\log_2K!\rfloor$, and $2^{g(K)}\le K!$ (Theorem~\ref{thm:bound}(iii)) gives $g(K)\le\lfloor\log_2K!\rfloor$. For $K=7,8,11,13$ the value is one less than $\lfloor\log_2K!\rfloor$, and a negative certificate shows that no strategy plays $g(K)+1$ non-redundant games on every branch; for $K=13$ this certificate has $5{,}018{,}032$ entries and is checked in six parts, combined by a kernel-checked theorem. For $K=14,15$ the value is one less than $\lfloor\log_2K!\rfloor$ and is proved the same way; for $K=14$ the positive certificate has $101{,}069$ entries and the negative one $2{,}184{,}374$, checked in eight parts. Finally $g(16)\ge g(15)+\lfloor\log_2 16\rfloor=43$ and $g(17)\ge g(16)+\lfloor\log_2 17\rfloor\ge47$ by Theorem~\ref{thm:gbounds}(i), and $g(17)\le48$ because $17!<2^{49}$. The certificate checks are run by compiled code; $g(2)=1$ is checked entirely in the kernel.
 \end{proof}
-\noindent From these values: $g(K)=\lfloor\log_2K!\rfloor$ for $K=2,\dots,6,9,10,12$, and $g(K)=\lfloor\log_2K!\rfloor-1$ for $K=7,8,11,13$.
+\noindent From these values: $g(K)=\lfloor\log_2K!\rfloor$ for $K=2,\dots,6,9,10,12$, and $g(K)=\lfloor\log_2K!\rfloor-1$ for $K=7,8,11,13,14,15$.
 
 
 \begin{theorem}[non-redundant depth of partial orders]\label{thm:gposet}
@@ -279,6 +279,17 @@ By Theorem~\ref{thm:w3thm4}, with $x=p/q>1$, every game is optimal iff $x^k-2x^{
 \end{proof}
 
 
+\begin{theorem}[three players: no finite threshold rule for the last game below $2/3$]\label{thm:w3nofinite}
+Call $p_0$ a \emph{switch point of the optimal last game} if at some position (the results of some strategy along some path) with one game left, some game is an optimal last game at some $p\in(\frac12,1)$ arbitrarily close to $p_0$ and is not an optimal last game at some other $p\in(\frac12,1)$ arbitrarily close to $p_0$. Every $p_k$ of Theorem~\ref{thm:w3switch} is a switch point; for every $p_0<\frac23$ infinitely many switch points lie in $(p_0,\frac23)$, so no finite set of thresholds below $\frac23$ describes the optimal last game at all positions; and no switch point lies in $(\frac23,1)$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.pk_switch}, \nolinkurl{MM33P2.w3_no_finite_threshold}, \nolinkurl{MM33P2.w3_no_finite_threshold'}, \nolinkurl{MM33P2.w3_no_switch_above} in \nolinkurl{MM33P2/Switch.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+At the position after A has beaten B $k\ge3$ times, the game A--B is optimal for $p\le p_k$ and not optimal for $p>p_k$ (Theorem~\ref{thm:w3switch}), so $p_k$ is a switch point. The $p_k$ increase strictly to $\frac23$, so every interval $(p_0,\frac23)$ contains infinitely many of them. For $p\ge\frac23$ the set of optimal last games at every position is the same for all $p$ (Theorem~\ref{thm:w3guess}(ii)), so no point of $(\frac23,1)$ is a switch point.
+\end{proof}
+\noindent The positions used in the proof, after A has beaten B several times, are not known to be reached by optimal play from the start; the theorem concerns the optimal last game at arbitrary positions.
+
+
 \begin{theorem}[three players: the winner problem is a problem of three duels]\label{thm:w3duel}
 Let $K=3$, $0<p<1$, $q=1-p$ and $x=p/q$. For the results $\omega$ of any strategy let $w_{ij}$ be the number of wins of $i$ over $j$, $d_{ij}=w_{ij}-w_{ji}$, $L(i,j)=p^{w_{ij}}q^{w_{ji}}$ and
 \[
@@ -315,6 +326,16 @@ Let $K=3$, $N\ge2$ and $e=\lfloor(N-2)/3\rfloor$. Write the winner success of a 
 
 \begin{proof}[Proof outline]
 For every strategy and every order exactly $\binom Nj$ result sequences have $j$ upsets, so $a_j\le6\binom Nj$, with equality for all $j\le e'$ iff the strategy names the best player whenever there are at most $e'$ upsets. As $p\to1$ the success is decided by the coefficient vector $(a_0,a_1,\dots)$ in lexicographic order, so the strategies optimal near $p=1$ (Theorem~\ref{thm:w3thm9}) are exactly those with the lexicographically largest vector. By Theorem~\ref{thm:liarW3}, a strategy correct against $e'$ upsets exists iff $3e'+2\le N$, that is iff $e'\le e$; hence the largest vector has $a_j=6\binom Nj$ for $j\le e$ and $a_{e+1}<6\binom N{e+1}$.
+\end{proof}
+
+
+\begin{theorem}[three players: $p=2/3$ is a breakpoint]\label{thm:w3break}
+For every $N$ with $9\le N\le36$, the optimal winner probability $\PW(3,N)$, as a function of $p$, is not differentiable at $p=\frac23$. Hence there is no polynomial $R$ with $\PW(3,N)=R(p)$ for all $p$ in a neighbourhood of $\frac23$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33P2.w3_breakpoint_two_thirds} in \nolinkurl{MM33P2/BreakAll.lean}, with the instances \nolinkurl{MM33P2.w3_breakpoint_9}, \dots, \nolinkurl{MM33P2.w3_breakpoint_36}; kernel-checked parts \nolinkurl{MM33P2.breakpoint_of_check}, \nolinkurl{MM33P2.not_differentiable_of_two}, \nolinkurl{MM33P2.not_poly_of_not_diff} in \nolinkurl{MM33P2/Break.lean} and \nolinkurl{MM33P2.checkT_sound} in \nolinkurl{MM33P2/Check.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+For each such $N$, two explicit strategies, read from tables of exponent profiles that a checker proved sound in the kernel accepts, both attain the optimum at $p=\frac23$ (the value of Theorem~\ref{thm:ext}) and have different derivatives there; the comparisons are run by compiled code. A function that dominates two differentiable functions, touches both at a point and their derivatives differ there, is not differentiable at that point; a polynomial would be.
 \end{proof}
 
 

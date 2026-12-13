@@ -61,7 +61,7 @@
    "id": "gvalues",
    "tex": "thmlib/gvalues.tex",
    "check": "native",
-   "lean_text": "\\nolinkurl{NoisyTournament.LB.GCert.gValues_2_13}, \\nolinkurl{NoisyTournament.LB.GCert.g13_eq} in \\nolinkurl{MM33LB/GCert/GValues.lean}; checker soundness \\nolinkurl{checkPos_sound}, \\nolinkurl{checkNeg_sound}, \\nolinkurl{count_eq_card}, \\nolinkurl{negChunksMod_sound} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide}); $g(2)$ kernel-checked."
+   "lean_text": "\\nolinkurl{NoisyTournament.LB.GCert.gValues_2_13}, \\nolinkurl{NoisyTournament.LB.GCert.g13_eq} in \\nolinkurl{MM33LB/GCert/GValues.lean}; $K=14,\\dots,17$: \\nolinkurl{NoisyTournament.P3.g14_eq}, \\nolinkurl{NoisyTournament.P3.g15_eq}, \\nolinkurl{NoisyTournament.P3.g16_ge}, \\nolinkurl{NoisyTournament.P3.g17_bounds} in \\nolinkurl{MM33P3/G1415.lean}; checker soundness \\nolinkurl{checkPos_sound}, \\nolinkurl{checkNeg_sound}, \\nolinkurl{count_eq_card}, \\nolinkurl{negChunksMod_sound} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide}); $g(2)$ kernel-checked."
   },
   {
    "id": "last",
@@ -254,6 +254,18 @@
    "check": "kernel",
    "place": "open",
    "lean_text": "in \\nolinkurl{NoisyTournaments/P1/Locality.lean}: \\nolinkurl{NoisyTournament.P1.locality}, \\nolinkurl{NoisyTournament.P1.locality_firstGames}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "w3nofinite",
+   "tex": "thmlib/w3nofinite.tex",
+   "check": "kernel",
+   "lean_text": "\\nolinkurl{MM33P2.pk_switch}, \\nolinkurl{MM33P2.w3_no_finite_threshold}, \\nolinkurl{MM33P2.w3_no_finite_threshold'}, \\nolinkurl{MM33P2.w3_no_switch_above} in \\nolinkurl{MM33P2/Switch.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
+  },
+  {
+   "id": "w3break",
+   "tex": "thmlib/w3break.tex",
+   "check": "native",
+   "lean_text": "\\nolinkurl{MM33P2.w3_breakpoint_two_thirds} in \\nolinkurl{MM33P2/BreakAll.lean}, with the instances \\nolinkurl{MM33P2.w3_breakpoint_9}, \\dots, \\nolinkurl{MM33P2.w3_breakpoint_36}; kernel-checked parts \\nolinkurl{MM33P2.breakpoint_of_check}, \\nolinkurl{MM33P2.not_differentiable_of_two}, \\nolinkurl{MM33P2.not_poly_of_not_diff} in \\nolinkurl{MM33P2/Break.lean} and \\nolinkurl{MM33P2.checkT_sound} in \\nolinkurl{MM33P2/Check.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   }
  ],
  "friedman_all": true,

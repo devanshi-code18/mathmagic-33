@@ -7,7 +7,7 @@ vals = json.load(open('values.json'))
 T = {(v['obj'], v['K'], v['N']): F(v['num'], v['den']) for v in vals}
 FR = {(v['obj'], v['K'], v['N']) for v in vals if v['friedman']}
 CANON = ['atmost', 'dp', 'vb', 'friedman', 'friedmanR', 'friedmanW', 'strategies', 'ext', 'tables', 'k2', 'bound', 'gvalues', 'gposet', 'gbounds',
-         'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3duel', 'w3thm9', 'w3prop6', 'relaxed', 'k3liar',
+         'last', 'lastR', 'knockout', 'k3', 'k3exact', 'k3zero', 'k3mono', 'w3one', 'w3guess', 'w3thm4', 'w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3prop6', 'w3break', 'relaxed', 'k3liar',
          'liarlower', 'liarS', 'liarK3', 'liarK4', 'liarK567', 'liarW3', 'explower', 'expupperW', 'explimitW', 'expupperR', 'explimitR', 'k3exp', 'uniform', 'pdep', 'minmargin', 'locality']
 thms = sorted(V['theorems'], key=lambda t: CANON.index(t['id']) if t['id'] in CANON else 99)
 ids = [t['id'] for t in thms]
@@ -66,7 +66,7 @@ for i in order:
         if i == 'bound' and has('gposet'):
             s += "\n" + open('plainlib/gstruct.tex').read()
         if i == 'w3thm4':
-            for extra in ('w3switch', 'w3duel', 'w3thm9'):
+            for extra in ('w3switch', 'w3nofinite', 'w3duel', 'w3thm9', 'w3break'):
                 if has(extra): s += "\n" + open(f'plainlib/{extra}.tex').read()
         if i == 'k3':
             for extra in ('k3zero', 'k3exact', 'k3mono'):
@@ -182,7 +182,7 @@ L = []
 if 'friedman' in verified_ids or V.get('friedman_all'): L.append("all 118 entries of your two tables are optimal.")
 elif 'friedmanR' in verified_ids: L.append("all 40 entries of your ranking table are optimal.")
 if 'k2' in verified_ids: L.append("2 players: best of N is optimal for every N and p.")
-if 'bound' in verified_ids and 'gvalues' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, attained exactly up to g(K) games (the most games that never compare two players already ordered by earlier results), g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31 for K = 2..13.")
+if 'bound' in verified_ids and 'gvalues' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, attained exactly up to g(K) games (the most games that never compare two players already ordered by earlier results), g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31, 35, 39 for K = 2..15.")
 elif 'bound' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, with equality exactly up to g(K) games (the most games that can all stay informative).")
 if 'k3' in verified_ids and 'k3exact' in verified_ids: L.append("3-player ranking is fully solved: one simple rule is optimal for every N and every p, with exact values for every N (one polynomial in p), e.g. 29792/59049 (about 50.5%) with 9 games.")
 elif 'k3' in verified_ids: L.append("3-player ranking is fully solved: one simple rule is optimal for every N and every p.")

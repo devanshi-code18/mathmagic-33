@@ -10,13 +10,14 @@ If A has beaten B and B has beaten C, the game A vs C is \emph{redundant}: an or
 Friedman's ``A plays everyone, then two with equal records play'' never asks a redundant question: after A plays B, C and D, two players with equal records against A are never ordered by the results. All $2^4$ result sequences are consistent, so the success probability is $(4/3)^4/24=32/243$.
 \end{example}
 
-The values of $g(K)$ are verified for $K\le13$ (Theorem~\ref{thm:gvalues}; $\dagger$: compiled evaluation):
+The values of $g(K)$ are verified for $K\le15$ (Theorem~\ref{thm:gvalues}; $\dagger$: compiled evaluation):
 \begin{center}\small
-\begin{tabular}{lcccccccccccc}\toprule
-$K$ & 2&3&4&5&6&7&8&9&10&11&12&13\\ \midrule
-$g(K)$ & 1&2$^\dagger$&4$^\dagger$&6$^\dagger$&9$^\dagger$&11$^\dagger$&14$^\dagger$&18$^\dagger$&21$^\dagger$&24$^\dagger$&28$^\dagger$&31$^\dagger$\\
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccccccccccc}\toprule
+$K$ & 2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \midrule
+$g(K)$ & 1&2$^\dagger$&4$^\dagger$&6$^\dagger$&9$^\dagger$&11$^\dagger$&14$^\dagger$&18$^\dagger$&21$^\dagger$&24$^\dagger$&28$^\dagger$&31$^\dagger$&35$^\dagger$&39$^\dagger$\\
 \bottomrule\end{tabular}
 \end{center}
+Also $43\le g(16)$ and $47\le g(17)\le48$ ($\dagger$).
 So, for example, with seven players the best ranking success is exactly $(4/3)^N/7!$ for up to $11$ games.
 
 \subsection{The structure of $g$}
@@ -60,9 +61,13 @@ For smaller $p$ the last game does depend on $p$. After A has beaten B in each o
 
 These switch points form an infinite increasing sequence: after A has beaten B $k$ times the last game switches at $p_k=\theta_k/(1+\theta_k)$, where $\theta_k$ solves $x^{k-1}=x^{k-2}+\dots+x+1$ ($\theta_3$ is the golden ratio), and the $p_k$ increase to $2/3$ (Theorem~\ref{thm:w3switch}).
 
+So no finite list of thresholds below $2/3$ describes the best last game at every position, while above $2/3$ there are no switch points at all (Theorem~\ref{thm:w3nofinite}). The positions involved, after A has beaten B several times, are not known to occur in optimal play from the start.
+
 For three players, guessing the winner is a problem about three separate duels. Given the results, the chance that a player is best depends only on the net head-to-head records $d_{ij}$, through $\pi_{ij}=x^{d_{ij}}/(1+x^{d_{ij}})$ with $x=p/q$, and the optimal winner success is $4/3$ times the best expected value of $\max_y\pi_{yz}\pi_{yv}$ in a model where each pair has its own random favourite (Theorem~\ref{thm:w3duel}).
 
 When upsets are very unlikely the optimal play no longer depends on $p$: with $r$ games left after the next one, the best next games are the same for all $p/q>C\cdot2^{r+1}$, where $C$ is the largest number of orders for which one guess can be right ($1$ for ranking, $(K-1)!$ for the winner); this holds for every $K$ (Theorem~\ref{thm:w3thm9}). For three players and $p/q>2^{N+1}$ one fixed tournament is optimal, and it names the best player correctly whenever there are at most $\lfloor(N-2)/3\rfloor$ upsets, the most that any tournament can guarantee (Theorem~\ref{thm:w3prop6}).
+
+For $9$ to $36$ games the optimal winner probability has a kink at $p=2/3$: it is not differentiable there, so no single polynomial in $p$ gives it on both sides (Theorem~\ref{thm:w3break}).
 
 \subsection{Guessing the winner: a knockout start}
 Splitting $2m$ players into $m$ first-round pairs and then playing optimally among the $m$ winners gives exactly $p$ times the $m$-player optimum with $N-m$ games (Theorem~\ref{thm:knockout}): the best player survives the first round with probability $p$, and the winners are then a fresh $m$-player problem. For four players and three games (``A vs B, C vs D, winners play'') this gives $\frac23\cdot\frac23=\frac49$, which is Friedman's verified value (Table~\ref{tab:verW}).
