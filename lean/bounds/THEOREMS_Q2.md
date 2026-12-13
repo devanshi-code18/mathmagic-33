@@ -51,6 +51,25 @@ Consequence: if `λ(Y_k) ≤ C` for all `k` then `δ(K) ≤ C log2 K + O(1)`.
   `m = 1`, `Y_k + A_1` has the same `e` and `f` as `Y_{k+1}` (`Y_{k+1} = (Y_k + A_1) ⊕ {top}`, hand
   proof, refereed), so `δ(2k+1) ≤ δ(k) + λ(Y_{k+1})`.
 
+## Q2.1c Band posets: a near-sorted family with linear loss (kernel)
+
+| Lean name | file | check |
+|---|---|---|
+| `NoisyTournament.Q2.card_Ext_band` | Q2/Band.lean | kernel |
+| `NoisyTournament.Q2.fR_band` | Q2/Band.lean | kernel |
+| `NoisyTournament.Q2.loss_band`, `loss_band_ge`, `loss_band_unbounded` | Q2/Band.lean | kernel |
+| `NoisyTournament.Q2.fR_split`, `card_Ext_split_at`, `Ext_eq_of_implied` | Q2/Band.lean | kernel |
+
+* `band n` on `Fin n`: `i ≺ j` iff `i + 2 ≤ j` (only consecutive elements incomparable, `B(n,2)`).
+* `card_Ext_band`: `e(B(n,2)) = F_{n+1}` (`Nat.fib (n + 1)`).
+* `fR_band`: `f(B(n,2)) = n / 2` (natural division, `⌊n/2⌋`).
+* `loss_band`: `λ(B(n,2)) = log₂ F_{n+1} − ⌊n/2⌋`; `loss_band_ge`:
+  `λ(B(n+1,2)) ≥ n (log₂ 3 − 1) − (n+1)/2` (from `3^n ≤ 2^n F_{n+2}`), and `log₂ 3 > 3/2`;
+  `loss_band_unbounded`: for every real `C` some `n` has `λ(B(n,2)) > C`.
+* Tools: `fR_split` (Theorem A at a value threshold `s` of `Fin n`: if everything below `s` is below
+  everything from `s` on, `f(r) = f(lower part) + f(upper part)`), `card_Ext_split_at` (same for `e`),
+  `Ext_eq_of_implied` (relations implied by two-step chains do not change the extensions).
+
 ## Q2.2 Split positive certificates (kernel soundness)
 
 | Lean name | file | check |

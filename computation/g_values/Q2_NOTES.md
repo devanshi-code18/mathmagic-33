@@ -47,14 +47,24 @@ f = floor(log2 e) except L = 10, 11. j = 3, L ≤ 16: max 1.415 (L = 12).
 
 Band poset B(n,2) on 0 < 1 < … < n−1 where only consecutive elements are incomparable:
 e = F_{n+1} (Fibonacci) and f(B(n,2)) = floor(n/2), so λ(B(n,2)) = log2 F_{n+1} − floor(n/2)
-≈ 0.194 n. Proof: every game is i vs i+1; the answer i < i+1 leaves B(i+1) ⊕ B(n−i−1), the answer
-i+1 < i leaves B(i) ⊕ C_2 ⊕ B(n−i−2) (i−1 < i+1 and i < i+2 are already known); by Theorem A
-f(B(n)) = 1 + max_i min(f(B(i+1)) + f(B(n−i−1)), f(B(i)) + f(B(n−i−2))), and floor(n/2) satisfies
-this recursion (even i attains it; odd i gives at most floor(n/2) − 1 on one side). Computed
-values agree for n ≤ 18; B(n,3) also grows linearly (λ = 0.83, 1.07, …, 2.34 for n = 6, 8, …, 18).
+≈ 0.19424 n. Count: the last position of a linear extension holds n−1 (and the rest is any extension of
+B(n−1)) or n−2 (then n−1 is second to last, since every element other than n−2 is below n−1, and
+the rest is any extension of B(n−2)), so e(B(n)) = e(B(n−1)) + e(B(n−2)), e(B(0)) = e(B(1)) = 1. Value: every game is i vs i+1; the answer
+i < i+1 leaves B(i+1) ⊕ B(n−i−1), the answer i+1 < i leaves B(i) ⊕ C_2 ⊕ B(n−i−2) (i−1 < i+1 and
+i < i+2 are already known); by Theorem A
+f(B(n)) = 1 + max_i min(f(B(i+1)) + f(B(n−i−1)), f(B(i)) + f(B(n−i−2))). Every i gives at most
+floor(n/2) (the second branch has floor(a/2) + floor(b/2) ≤ floor((n−2)/2) with a + b = n − 2),
+and even i attains floor(n/2); induction from f(B(0)) = f(B(1)) = 0. Computed values agree for
+n ≤ 18 (referee: n ≤ 14 with its own solver, SOUND, notes/referee_reports/Q2-band-posets.md).
+B(n,3) also grows linearly (λ = 0.83, 1.07, …, 2.34 for n = 6, 8, …, 18).
 Moral: an "almost sorted" state whose uncertainty is spread along the order as many weakly
 interacting local swaps loses linearly; by Theorem A every ordinal summand pays its own loss, so a
 strategy with bounded loss must keep its uncertainty from splitting into many lossy series pieces.
+
+Pendant posets (a chain plus pairwise incomparable elements, each below one chain element or free;
+Y_k and C_L + A_j are special cases), all of them with n ≤ 13 (7.7K posets, gbig, COMPUTED):
+max λ by n = 6..13: 0.907, 1.299, 1.299, 1.299, 1.469, 1.666, 1.688, 1.755. The worst cases have
+several elements under the same bound, i.e. contain an antichain to be sorted.
 
 ## 4. Status of (a), (b)
 
