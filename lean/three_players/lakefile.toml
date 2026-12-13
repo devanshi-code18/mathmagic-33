@@ -1,5 +1,5 @@
 name = "MM33LD"
-defaultTargets = ["MM33LD"]
+defaultTargets = ["MM33LD", "MM33Q3"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "MM33LD"
 
 [[lean_lib]]
 name = "NoisyTournaments"
+
+[[lean_lib]]
+name = "MM33Q3"

@@ -1,0 +1,6 @@
+'MM33Q3.error_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.Ey_eq_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.stepOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.A_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.k3_error_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.k3_error_O' depends on axioms: [propext, Classical.choice, Quot.sound]
