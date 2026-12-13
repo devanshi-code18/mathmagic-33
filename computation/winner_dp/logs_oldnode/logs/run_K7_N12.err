@@ -1,0 +1,47 @@
+K=7 gen G[1]: 1 states (0.0s)
+K=7 gen G[2]: 5 states (0.0s)
+K=7 gen G[3]: 20 states (0.0s)
+K=7 gen G[4]: 98 states (0.0s)
+K=7 gen G[5]: 482 states (0.0s)
+K=7 gen G[6]: 2537 states (0.0s)
+K=7 gen G[7]: 12699 states (0.0s)
+K=7 gen G[8]: 61149 states (0.0s)
+K=7 gen G[9]: 274697 states (0.1s)
+K=7 gen G[10]: 1151305 states (0.4s)
+K=7 gen G[11]: 4492936 states (1.8s)
+K=7 r=1: 5995930 states (7.5s)
+K=7 r=2: 1502994 states (1.1s)
+K=7 r=3: 351689 states (0.2s)
+K=7 r=4: 76992 states (0.1s)
+K=7 r=5: 15843 states (0.0s)
+K=7 r=6: 3144 states (0.0s)
+K=7 r=7: 607 states (0.0s)
+K=7 r=8: 125 states (0.0s)
+K=7 r=9: 27 states (0.0s)
+K=7 r=10: 7 states (0.0s)
+K=7 r=11: 2 states (0.0s)
+K=7 r=12: 1 states (0.0s)
+K=7 Nmax=12 solved in 11.3s
+	Command being timed: "./bin/wsolve 7 12 48 results 1 12"
+	User time (seconds): 507.38
+	System time (seconds): 0.33
+	Percent of CPU this job got: 4382%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 381868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11860
+	Voluntary context switches: 376
+	Involuntary context switches: 2174
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

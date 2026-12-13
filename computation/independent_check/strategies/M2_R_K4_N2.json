@@ -1,0 +1,1 @@
+{"K":4,"N":2,"objective":"R","claimed_value":"2/27","source":"M2 exact DP export (fast engine)","tree":{"play":["A","B"],"win":{"play":["A","C"],"win":{"guess":["A","B","C","D"]},"loss":{"guess":["C","A","B","D"]}},"loss":{"play":["A","C"],"win":{"guess":["B","A","C","D"]},"loss":{"guess":["B","C","A","D"]}}}}

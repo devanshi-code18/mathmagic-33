@@ -1,0 +1,10 @@
+\begin{theorem}[the winner error exponent]\label{thm:explimitW}
+For every $K\ge2$ and $\frac12\le p<1$, the optimal winner success $\PW(K,N)$ (an optimal strategy of horizon $N$ exists) satisfies
+\[
+\lim_{N\to\infty}-\frac1N\log\big(1-\PW(K,N)\big)=\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big),
+\]
+and the same limit holds for the error of the forest strategy of Theorem~\ref{thm:expupperW}.
+\end{theorem}
+\begin{proof}
+There are finitely many strategies of horizon $N$, so an optimal one exists. By Theorem~\ref{thm:explower} every strategy, in particular an optimal one and the forest strategy, has error at least $\frac1{K!}e^{-N\C_{1/K}(p)-r(1+K\sqrt{N+1})}$; by Theorem~\ref{thm:expupperW} the forest strategy, and hence an optimal one, has error at most $(N+1)4^{K(K-1)/2}e^{r(K-2)/K}e^{-N\C_{1/K}(p)}$. Taking $-\frac1N\log$, both prefactors contribute $O\big((\log N+\sqrt N)/N\big)\to0$.
+\end{proof}

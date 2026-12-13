@@ -1,0 +1,6 @@
+\begin{theorem}[five to eight players against $e$ lies]\label{thm:liarK567}
+For every $e\ge0$: $N_5(e)=5e+7$, $N_6(e)=6e+10$, $N_7(e)=7e+13$ and $N_8(e)=8e+16$.
+\end{theorem}
+\begin{proof}[Proof outline]
+The lower bounds are Corollary~\ref{cor:liarS}. The upper bounds use the same sign-mask policy and the same potential argument as Theorem~\ref{thm:liarK4}, with a certificate on the reachable masks for each $K\in\{5,6,7,8\}$ whose maximum is $S(K)=7,10,13,16$. The abstraction and the checkers that read the certificates are proved sound in the kernel; the evaluation of the certificates uses compiled code. For $K=8$ the checker visits all $1{,}937{,}327$ positive masks and $14{,}006{,}790$ zero-phase rows, with no pruning.
+\end{proof}

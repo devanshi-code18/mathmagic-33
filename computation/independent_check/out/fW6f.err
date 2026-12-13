@@ -1,0 +1,11 @@
+{"forward_depth": 1, "states": 1, "secs": 0.2}
+{"forward_depth": 2, "states": 6, "secs": 0.2}
+{"forward_depth": 3, "states": 24, "secs": 0.2}
+{"forward_depth": 4, "states": 126, "secs": 0.2}
+{"forward_depth": 5, "states": 603, "secs": 0.2}
+{"forward_depth": 6, "states": 2983, "secs": 0.3}
+{"forward_depth": 7, "states": 13681, "secs": 0.5}
+{"forward_depth": 8, "states": 59680, "secs": 1.2}
+{"forward_depth": 9, "states": 242298, "secs": 3.9}
+{"forward_depth": 10, "states": 923932, "secs": 13.4}
+{"forward_depth": 11, "states": 3309393, "secs": 57.2}

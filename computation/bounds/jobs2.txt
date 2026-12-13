@@ -1,0 +1,6 @@
+R 7 11 exact
+R 6 13 exact
+W 7 12 exact
+W 8 10 exact
+W 8 11 exact
+R 7 12 exact

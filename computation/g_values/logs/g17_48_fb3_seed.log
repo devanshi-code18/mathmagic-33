@@ -1,0 +1,10 @@
+[60s] nodes~186326016 entries=171252988 replaced=0
+[120s] nodes~390910976 entries=355093516 replaced=255
+[181s] nodes~583964672 entries=524572727 replaced=5972
+[241s] nodes~769731584 entries=684081258 replaced=47672
+[301s] nodes~954225664 entries=852108666 replaced=238570
+[361s] nodes~1162003456 entries=1039129193 replaced=970615
+[422s] nodes~1364716544 entries=1214017400 replaced=2766478
+[476s] nodes~1546978304 entries=1359293376 replaced=5782150
+K=17 t=48 : f>=t is FALSE  nodes~1546978304 entries=1359293376 replaced=5782150 threads=160 time=476.1s
+478.92 s 24063320 KB

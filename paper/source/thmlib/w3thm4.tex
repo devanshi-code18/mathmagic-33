@@ -1,0 +1,6 @@
+\begin{theorem}[three players: a family of switch points]\label{thm:w3thm4}
+Let $K=3$, $\frac12<p<1$, $x=p/q$ and $k\ge1$. After A has beaten B in each of the first $k$ games, with one game left: if $p(p^k+q^k)\le2q\,p^k$, equivalently $x^k-2x^{k-1}+1\le0$, that is $(x-1)(x^{k-1}-x^{k-2}-\dots-x-1)\le0$, every game is optimal; otherwise only A--C is optimal. For $k=3$ the switch point is the golden ratio: every game is optimal iff $p\le(\sqrt5-1)/2$.
+\end{theorem}
+\begin{proof}
+An order with A above B has no upsets and weight $p^k$; an order with B above A has $k$ upsets and weight $q^k$. Hence $W_A=2p^k$ (ABC, ACB), $W_C=p^k+q^k$ (CAB, CBA) and $W_B=2q^k$ (BAC, BCA), with $W_A>W_C>W_B$. By Theorem~\ref{thm:w3one} every game is optimal iff $p(W_A+W_C)\le W_A$, i.e.\ $p(p^k+q^k)\le2qp^k$; dividing by $q^{k+1}$ gives $x^k+1\le2x^{k-1}$. Otherwise the optimal games are the pairs of two likeliest champions, and the only such pair is $\{$A,C$\}$. For $k=3$, $x^3-2x^2+1=(x-1)(x^2-x-1)$, which for $x>1$ is at most $0$ iff $x\le\frac{1+\sqrt5}2$, i.e.\ $p\le\frac{\sqrt5-1}2$.
+\end{proof}

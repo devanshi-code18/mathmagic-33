@@ -1,0 +1,17 @@
+I(m=1,j=7) ins n=8 e=40320 log2e=15.2992 floor=15 f=14 loss=1.2992 nodes=232
+I(m=2,j=7) ins n=9 e=181440 log2e=17.4691 floor=17 f=17 loss=0.4691 nodes=159
+I(m=3,j=7) ins n=10 e=604800 log2e=19.2061 floor=19 f=18 loss=1.2061 nodes=1083
+I(m=4,j=7) ins n=11 e=1663200 log2e=20.6655 floor=20 f=19 loss=1.6655 nodes=58791
+I(m=5,j=7) ins n=12 e=3991680 log2e=21.9286 floor=21 f=21 loss=0.9286 nodes=15674
+I(m=6,j=7) ins n=13 e=8648640 log2e=23.0440 floor=23 f=22 loss=1.0440 nodes=68510
+I(m=7,j=7) ins n=14 e=17297280 log2e=24.0440 floor=24 f=23 loss=1.0440 nodes=16427
+I(m=8,j=7) ins n=15 e=32432400 log2e=24.9509 floor=24 f=24 loss=0.9509 nodes=664012
+I(m=9,j=7) ins n=16 e=57657600 log2e=25.7810 floor=25 f=25 loss=0.7810 nodes=6171217
+I(m=10,j=7) ins n=17 e=98017920 log2e=26.5465 floor=26 f=25 loss=1.5465 nodes=2620635
+I(m=11,j=7) ins n=18 e=160392960 log2e=27.2570 floor=27 f=26 loss=1.2570 nodes=4336615
+I(m=1,j=8) ins n=9 e=362880 log2e=18.4691 floor=18 f=18 loss=0.4691 nodes=160
+I(m=2,j=8) ins n=10 e=1814400 log2e=20.7911 floor=20 f=20 loss=0.7911 nodes=439
+I(m=3,j=8) ins n=11 e=6652800 log2e=22.6655 floor=22 f=22 loss=0.6655 nodes=19342
+I(m=4,j=8) ins n=12 e=19958400 log2e=24.2505 floor=24 f=23 loss=1.2505 nodes=13939
+I(m=5,j=8) ins n=13 e=51891840 log2e=25.6290 floor=25 f=24 loss=1.6290 nodes=1501933
+I(m=6,j=8) ins n=14 e=121080960 log2e=26.8514 floor=26 f=25 loss=1.8514 nodes=11835944

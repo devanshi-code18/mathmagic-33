@@ -1,0 +1,4 @@
+K=14 e=87178291200 t=36 : FALSE  nodes=2636928 table=2636928 time=42.4s
+K=14 e=87178291200 t=35 : TRUE  nodes=3138636 table=3101247 time=46.4s
+RESULT g(14) = 35   floor(log2 K!) = 36  canon=5421036 leaves=5898984 full=0
+46.75 s 3083384 KB

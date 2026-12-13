@@ -1,0 +1,12 @@
+K=4 M=0 states=1 H3a_viol=0  H3b_viol=0  H3c_viol=0 
+K=4 M=1 states=1 H3a_viol=1 d=[0,0,0,0,-1,0] H3b_viol=1 d=[0,0,0,0,-1,0] H3c_viol=0 
+K=4 M=2 states=5 H3a_viol=2 d=[0,0,0,0,0,2] H3b_viol=3 d=[0,0,0,0,0,2] H3c_viol=0 
+K=4 M=3 states=16 H3a_viol=5 d=[0,-3,0,0,0,0] H3b_viol=6 d=[0,-3,0,0,0,0] H3c_viol=0 
+K=4 M=4 states=44 H3a_viol=13 d=[0,0,-4,0,0,0] H3b_viol=15 d=[0,0,-4,0,0,0] H3c_viol=0 
+K=4 M=5 states=105 H3a_viol=25 d=[0,2,3,0,0,0] H3b_viol=29 d=[0,2,3,0,0,0] H3c_viol=0 
+K=4 M=6 states=236 H3a_viol=40 d=[0,-6,0,0,0,0] H3b_viol=44 d=[0,-6,0,0,0,0] H3c_viol=0 
+K=4 M=7 states=464 H3a_viol=69 d=[7,0,0,0,0,0] H3b_viol=71 d=[7,0,0,0,0,0] H3c_viol=0 
+K=4 M=8 states=863 H3a_viol=107 d=[2,0,-6,0,0,0] H3b_viol=113 d=[4,0,-4,0,0,0] H3c_viol=0 
+K=4 M=9 states=1501 H3a_viol=147 d=[0,3,6,0,0,0] H3b_viol=155 d=[0,3,6,0,0,0] H3c_viol=0 
+K=4 M=10 states=2475 H3a_viol=212 d=[0,0,0,-10,0,0] H3b_viol=216 d=[5,0,-5,0,0,0] H3c_viol=0 
+K=4 M=11 states=3908 H3a_viol=294 d=[-6,0,0,-5,0,0] H3b_viol=299 d=[-6,0,0,-5,0,0] H3c_viol=0 

@@ -1,0 +1,6 @@
+\begin{theorem}[the last game]\label{thm:last}
+Let $\frac12\le p\le1$, let $w\ge0$ be any weights on the $K!$ orders (for example the posterior after earlier games), and let $\pi_x=\sum_{\sigma:\,x\text{ best in }\sigma}w_\sigma$. Let $a$ have the largest $\pi$, and $b\ne a$ the largest $\pi$ among the other players. With exactly one game left, every strategy has weighted winner success at most $p\pi_a+\max(q\pi_a,p\pi_b)$, and the game $a$ vs $b$ attains it (guess $a$ if $a$ wins; if $b$ wins, guess $a$ when $p\pi_b\le q\pi_a$ and $b$ otherwise).
+\end{theorem}
+\begin{proof}
+For a game $(i,j)$ split $\pi_x=A_x+B_x$ according to whether $i$ is above $j$ in the order; then $A_i=\pi_i$, $B_i=0$, $A_j=0$, $B_j=\pi_j$. The best weighted success after this game is $\max_x(pA_x+qB_x)+\max_x(qA_x+pB_x)$, and each term is at most $p\pi_x$. If both maxima are attained at the same $x$ the total is at most $\pi_x\le\pi_a$; otherwise it is at most $p(\pi_{x_1}+\pi_{x_2})\le p(\pi_a+\pi_b)$. For the game $(a,b)$ the first maximum is $p\pi_a$ and the second is $\max(q\pi_a,p\pi_b)$, and $p\pi_a+\max(q\pi_a,p\pi_b)\ge\max(\pi_a,p(\pi_a+\pi_b))$.
+\end{proof}

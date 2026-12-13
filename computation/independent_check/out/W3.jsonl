@@ -1,0 +1,13 @@
+{"obj": "W", "K": 3, "N": 0, "num": 2, "den": 6, "value": "1/3", "dec": "0.3333333333", "friedman": "1/3", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 1, "num": 8, "den": 18, "value": "4/9", "dec": "0.4444444444", "friedman": "4/9", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 2, "num": 28, "den": 54, "value": "14/27", "dec": "0.5185185185", "friedman": "14/27", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 3, "num": 88, "den": 162, "value": "44/81", "dec": "0.5432098765", "friedman": "44/81", "cmp": "equal", "states": 1, "canon_calls": 1, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 4, "num": 280, "den": 486, "value": "140/243", "dec": "0.5761316872", "friedman": "140/243", "cmp": "equal", "states": 3, "canon_calls": 8, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 5, "num": 888, "den": 1458, "value": "148/243", "dec": "0.6090534979", "friedman": "148/243", "cmp": "equal", "states": 10, "canon_calls": 21, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 6, "num": 2752, "den": 4374, "value": "1376/2187", "dec": "0.6291723823", "friedman": "1376/2187", "cmp": "equal", "states": 27, "canon_calls": 64, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 7, "num": 8608, "den": 13122, "value": "4304/6561", "dec": "0.6559975613", "friedman": "4304/6561", "cmp": "equal", "states": 68, "canon_calls": 167, "secs": 0.0}
+{"obj": "W", "K": 3, "N": 8, "num": 26512, "den": 39366, "value": "13256/19683", "dec": "0.6734745720", "friedman": "13256/19683", "cmp": "equal", "states": 151, "canon_calls": 414, "secs": 0.01}
+{"obj": "W", "K": 3, "N": 9, "num": 81984, "den": 118098, "value": "13664/19683", "dec": "0.6942031194", "friedman": "13664/19683", "cmp": "equal", "states": 317, "canon_calls": 913, "secs": 0.02}
+{"obj": "W", "K": 3, "N": 10, "num": 251616, "den": 354294, "value": "41936/59049", "dec": "0.7101898423", "friedman": "41936/59049", "cmp": "equal", "states": 615, "canon_calls": 1910, "secs": 0.03}
+{"obj": "W", "K": 3, "N": 11, "num": 773088, "den": 1062882, "value": "128848/177147", "dec": "0.7273507313", "friedman": "128848/177147", "cmp": "equal", "states": 1135, "canon_calls": 3699, "secs": 0.05}
+{"obj": "W", "K": 3, "N": 12, "num": 2364224, "den": 3188646, "value": "1182112/1594323", "dec": "0.7414507600", "friedman": "1182112/1594323", "cmp": "equal", "states": 1990, "canon_calls": 6820, "secs": 0.07}

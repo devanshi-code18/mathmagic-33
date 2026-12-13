@@ -1,0 +1,1 @@
+4/3 N=120 L2CHECK r=1 states=2275519 exceptions=0 | L2CHECK r=2 states=2218873 exceptions=0 | L2CHECK r=3 states=2163175 exceptions=237 | exceptions outside near-cycle family: 0

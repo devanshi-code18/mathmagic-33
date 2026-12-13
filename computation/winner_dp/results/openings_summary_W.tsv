@@ -1,0 +1,263 @@
+K	N	optimal game 2 after A beats B
+2	2	rematch
+2	3	rematch
+2	4	rematch
+2	5	rematch
+2	6	rematch
+2	7	rematch
+2	8	rematch
+2	9	rematch
+2	10	rematch
+2	11	rematch
+2	12	rematch
+2	13	rematch
+2	14	rematch
+2	15	rematch
+2	16	rematch
+2	17	rematch
+2	18	rematch
+2	19	rematch
+2	20	rematch
+2	21	rematch
+2	22	rematch
+2	23	rematch
+2	24	rematch
+2	25	rematch
+2	26	rematch
+2	27	rematch
+2	28	rematch
+2	29	rematch
+2	30	rematch
+2	31	rematch
+2	32	rematch
+2	33	rematch
+2	34	rematch
+2	35	rematch
+2	36	rematch
+2	37	rematch
+2	38	rematch
+2	39	rematch
+2	40	rematch
+2	41	rematch
+2	42	rematch
+2	43	rematch
+2	44	rematch
+2	45	rematch
+2	46	rematch
+2	47	rematch
+2	48	rematch
+2	49	rematch
+2	50	rematch
+2	51	rematch
+2	52	rematch
+2	53	rematch
+2	54	rematch
+2	55	rematch
+2	56	rematch
+2	57	rematch
+2	58	rematch
+2	59	rematch
+2	60	rematch
+3	2	winner-new
+3	3	winner-new, loser-new
+3	4	rematch, winner-new
+3	5	winner-new, loser-new
+3	6	rematch, winner-new
+3	7	winner-new, loser-new
+3	8	rematch, winner-new
+3	9	winner-new, loser-new
+3	10	rematch, winner-new
+3	11	winner-new, loser-new
+3	12	rematch, winner-new
+3	13	winner-new, loser-new
+3	14	winner-new, loser-new
+3	15	winner-new, loser-new
+3	16	winner-new, loser-new
+3	17	winner-new, loser-new
+3	18	winner-new, loser-new
+3	19	winner-new, loser-new
+3	20	winner-new, loser-new
+3	21	winner-new, loser-new
+3	22	winner-new, loser-new
+3	23	winner-new, loser-new
+3	24	winner-new, loser-new
+3	25	winner-new, loser-new
+3	26	winner-new, loser-new
+3	27	winner-new, loser-new
+3	28	winner-new, loser-new
+3	29	winner-new, loser-new
+3	30	winner-new, loser-new
+3	31	winner-new, loser-new
+3	32	winner-new, loser-new
+3	33	winner-new, loser-new
+3	34	winner-new, loser-new
+3	35	winner-new, loser-new
+3	36	winner-new, loser-new
+3	37	winner-new, loser-new
+3	38	winner-new, loser-new
+3	39	winner-new, loser-new
+3	40	winner-new, loser-new
+3	41	winner-new, loser-new
+3	42	winner-new, loser-new
+3	43	winner-new, loser-new
+3	44	winner-new, loser-new
+3	45	winner-new, loser-new
+3	46	winner-new, loser-new
+3	47	winner-new, loser-new
+3	48	winner-new, loser-new
+3	49	winner-new, loser-new
+3	50	winner-new, loser-new
+3	51	winner-new, loser-new
+3	52	winner-new, loser-new
+3	53	winner-new, loser-new
+3	54	winner-new, loser-new
+3	55	winner-new, loser-new
+3	56	winner-new, loser-new
+3	57	winner-new, loser-new
+3	58	winner-new, loser-new
+3	59	winner-new, loser-new
+3	60	winner-new, loser-new
+4	2	winner-new
+4	3	new-new
+4	4	winner-new
+4	5	new-new
+4	6	winner-new
+4	7	new-new
+4	8	winner-new
+4	9	new-new
+4	10	winner-new
+4	11	new-new
+4	12	new-new
+4	13	new-new
+4	14	new-new
+4	15	rematch, new-new
+4	16	new-new
+4	17	rematch, new-new
+4	18	new-new
+4	19	rematch, new-new
+4	20	new-new
+4	21	rematch, new-new
+4	22	new-new
+4	23	rematch, new-new
+4	24	new-new
+4	25	rematch, new-new
+4	26	new-new
+4	27	rematch, new-new
+4	28	new-new
+4	29	rematch, new-new
+4	30	new-new
+4	31	rematch, new-new
+4	32	new-new
+4	33	rematch, new-new
+4	34	new-new
+4	35	rematch, new-new
+4	36	new-new
+4	37	rematch, new-new
+4	38	new-new
+4	39	rematch, new-new
+4	40	new-new
+5	2	winner-new
+5	3	new-new
+5	4	winner-new, new-new
+5	5	winner-new
+5	6	winner-new
+5	7	winner-new
+5	8	winner-new
+5	9	new-new
+5	10	winner-new
+5	11	new-new
+5	12	winner-new
+5	13	new-new
+5	14	winner-new
+5	15	winner-new, new-new
+5	16	new-new
+5	17	new-new
+5	18	new-new
+5	19	new-new
+5	20	new-new
+5	21	new-new
+5	22	new-new
+5	24	new-new
+5	26	new-new
+6	2	winner-new
+6	3	new-new
+6	4	winner-new, new-new
+6	5	winner-new, new-new
+6	6	new-new
+6	7	winner-new
+6	8	new-new
+6	9	winner-new, new-new
+6	10	new-new
+6	11	new-new
+6	12	new-new
+6	13	new-new
+6	14	new-new
+6	15	new-new
+6	16	winner-new, new-new
+6	17	new-new
+6	18	winner-new, new-new
+6	19	new-new
+6	20	winner-new, new-new
+6	21	new-new
+6	22	winner-new, new-new
+7	2	winner-new
+7	3	new-new
+7	4	winner-new, new-new
+7	5	winner-new, new-new
+7	6	winner-new, new-new
+7	7	new-new
+7	8	winner-new
+7	9	new-new
+7	10	winner-new, new-new
+7	11	winner-new
+7	12	winner-new
+7	13	winner-new
+7	14	new-new
+7	15	winner-new
+7	16	new-new
+7	17	winner-new
+7	18	new-new
+8	2	winner-new
+8	3	new-new
+8	4	winner-new, new-new
+8	5	winner-new, new-new
+8	6	winner-new, new-new
+8	7	new-new
+8	8	new-new
+8	9	new-new
+8	10	winner-new, new-new
+8	11	new-new
+8	12	winner-new, new-new
+8	13	new-new
+8	14	winner-new
+8	15	winner-new
+8	16	winner-new
+8	17	winner-new
+9	2	winner-new
+9	3	new-new
+9	4	winner-new, new-new
+9	5	winner-new, new-new
+9	6	winner-new, new-new
+9	7	new-new
+9	8	new-new
+9	9	new-new
+9	10	winner-new, new-new
+9	11	new-new
+9	12	winner-new, new-new
+9	13	new-new
+9	14	winner-new, new-new
+9	15	new-new
+9	16	new-new
+10	2	winner-new
+10	3	new-new
+10	4	winner-new, new-new
+10	5	winner-new, new-new
+10	6	winner-new, new-new
+10	7	new-new
+10	8	new-new
+10	9	new-new
+10	10	new-new
+10	11	new-new
+10	12	winner-new, new-new
+10	13	new-new
+10	14	winner-new, new-new

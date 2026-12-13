@@ -1,0 +1,15 @@
+certs/g14.pos: OK  f(antichain_14) >= 35  (101069 entries, python, 24 workers)
+
+real	0m1.128s
+user	0m16.512s
+sys	0m0.239s
+certs/g15.pos: OK  f(antichain_15) >= 39  (1212996 entries, python, 24 workers)
+
+real	0m12.988s
+user	3m22.551s
+sys	0m3.221s
+certs/g15.neg: OK  f(antichain_15) < 40  (726759 entries, python, 24 workers)
+
+real	17m2.408s
+user	402m31.823s
+sys	0m11.421s

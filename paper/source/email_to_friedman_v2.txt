@@ -1,0 +1,16 @@
+to: erichfriedman68@gmail.com
+subject: math magic #33 (noisy tournaments): verified results
+
+hi erich,
+
+i worked on unsolved problem #33 (feb 2020, optimal noisy tournaments) with computer search, wrote up the proofs and checked every result in the lean proof assistant.
+all 118 entries of your two tables are optimal.
+2 players: best of N is optimal for every N and p.
+ranking: success is at most (2p)^N/K!, attained exactly up to g(K) games (the most games that never compare two players already ordered by earlier results), g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31 for K = 2..13.
+3-player ranking is fully solved: one simple rule is optimal for every N and every p, with exact values for every N (one polynomial in p), e.g. 29792/59049 (about 50.5%) with 9 games.
+for 3 players every extra game strictly helps, for ranking and for the winner.
+sorting K players against e upsets needs exactly K*e + S(K) games for K = 3..8 (3e+3, 4e+5, 5e+7, 6e+10, 7e+13, 8e+16) and at least K*e + S(K) for every K.
+error rate: for every K and p the optimal error decays at exactly the rate C_{1/K}(p) = -log(p^{1/K} q^{1-1/K} + p^{1-1/K} q^{1/K}), for both ranking and picking the winner, and simple explicit strategies achieve it.
+pdf with the statements, proofs, lean references and verified tables: [link or attachment]
+
+devanshi jain

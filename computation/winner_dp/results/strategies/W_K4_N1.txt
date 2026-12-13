@@ -1,0 +1,11 @@
+# mm33 winner-objective strategy (deterministic, optimal)
+# players 0..K-1; d lists d_ij = (#games i beat j) - (#games j beat i) for i<j in order 01 02 03 12 13 23
+# line 'G n d.. i j': after n games with net matrix d, play i vs j (i wins -> d_ij+1)
+# line 'L N d.. x': after all N games, guess player x is the best
+K 4
+N 1
+F 24
+value 1/3
+G 0 0 0 0 0 0 0 0 1
+L 1 1 0 0 0 0 0 0
+L 1 -1 0 0 0 0 0 1

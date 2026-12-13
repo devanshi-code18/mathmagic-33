@@ -1,0 +1,12 @@
+M(9,9) merge n=18 e=48620 log2e=15.5693 floor=15 f=14 loss=1.5693 nodes=11102
+M(9,10) merge n=19 e=92378 log2e=16.4953 floor=16 f=15 loss=1.4953 nodes=46985
+M(10,10) merge n=20 e=184756 log2e=17.4953 floor=17 f=16 loss=1.4953 nodes=60091
+M(9,11) merge n=20 e=167960 log2e=17.3578 floor=17 f=15 loss=2.3578 nodes=519959
+M(10,11) merge n=21 e=352716 log2e=18.4281 floor=18 f=16 loss=2.4281 nodes=1436320
+M(11,11) merge n=22 e=705432 log2e=19.4281 floor=19 f=17 loss=2.4281 nodes=3674445
+M(8,12) merge n=20 e=125970 log2e=16.9427 floor=16 f=15 loss=1.9427 nodes=131601
+M(8,13) merge n=21 e=203490 log2e=17.6346 floor=17 f=16 loss=1.6346 nodes=220478
+M(9,12) merge n=21 e=293930 log2e=18.1651 floor=18 f=16 loss=2.1651 nodes=647078
+M(10,12) merge n=22 e=646646 log2e=19.3026 floor=19 f=17 loss=2.3026 nodes=2022674
+M(9,13) merge n=22 e=497420 log2e=18.9241 floor=18 f=17 loss=1.9241 nodes=534573
+M(8,14) merge n=22 e=319770 log2e=18.2867 floor=18 f=16 loss=2.2867 nodes=1195857

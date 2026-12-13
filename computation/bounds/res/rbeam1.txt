@@ -1,0 +1,20 @@
+R K=7 N=17 mode=bb param=17 from=0 num=6877872128 den=650866421520 states=13048 => 429867008/40679151345 = 0.010567256046083573
+pruned=0
+[3.27s 30368KB] R 7 17 bb 17 0 strat/R_7_17_b1.json
+  done: R 7 17 bb 17 0 strat/R_7_17_b1.json
+R K=9 N=18 mode=bb param=18 from=0 num=66046656512 den=140587147048320 states=5674 => 515989504/1098337086315 = 0.00046979156984599505
+pruned=0
+[11.26s 44452KB] R 9 18 bb 18 0 strat/R_9_18_b1.json
+  done: R 9 18 bb 18 0 strat/R_9_18_b1.json
+R K=8 N=18 mode=bb param=18 from=0 num=37871288320 den=15620794116480 states=22808 => 59173888/24407490807 = 0.002424415048146985
+pruned=0
+[14.57s 37580KB] R 8 18 bb 18 0 strat/R_8_18_b1.json
+  done: R 8 18 bb 18 0 strat/R_8_18_b1.json
+R K=9 N=19 mode=bb param=19 from=0 num=223292162048 den=421761441144960 states=15103 => 1744470016/3295011258945 = 0.0005294276343561102
+pruned=0
+[26.57s 43820KB] R 9 19 bb 19 0 strat/R_9_19_b1.json
+  done: R 9 19 bb 19 0 strat/R_9_19_b1.json
+R K=9 N=20 mode=bb param=20 from=0 num=724191150080 den=1265284323434880 states=61859 => 1131548672/1977006755367 = 0.0005723544792794326
+pruned=0
+[118.49s 44464KB] R 9 20 bb 20 0 strat/R_9_20_b1.json
+  done: R 9 20 bb 20 0 strat/R_9_20_b1.json

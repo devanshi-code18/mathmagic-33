@@ -1,0 +1,4 @@
+K=10 N=12 exit=1  	Maximum resident set size (kbytes): 2904
+K=10 N=13 exit=1  	Maximum resident set size (kbytes): 2868
+K=9 N=14 exit=0 K=9 N=14 solved in 2220.9s (rss 617 MB) 	Maximum resident set size (kbytes): 1741364
+K=9 N=15 exit=0 K=9 N=15 solved in 11202.9s (rss 1647 MB) 	Maximum resident set size (kbytes): 2861644

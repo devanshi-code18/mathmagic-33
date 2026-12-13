@@ -1,0 +1,7 @@
+K=5 N=26
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0] optimal: CD CE DE
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0] optimal: CD CE DE
+  depth 2 d=[1,0,0,0,0,0,0,1,0,0] optimal: AC
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0] optimal: BC
+  depth 2 d=[1,0,0,0,0,0,0,-1,0,0] optimal: AD
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0] optimal: BD

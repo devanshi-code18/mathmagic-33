@@ -1,0 +1,7 @@
+K=6; noiseless optimum 10; max e=2
+optimal-first left: additive constants (10, 12, 12); max t-Ku2=11; states=158938
+optimal-first hard-first: additive constants (10, 10, 10); max t-Ku2=9; states=225512
+optimal-first easy-first: additive constants (10, 13, 13); max t-Ku2=12; states=173811
+optimal-balanced left: additive constants (10, 11, 11); max t-Ku2=10; states=138619
+optimal-balanced hard-first: additive constants (10, 10, 10); max t-Ku2=9; states=194065
+optimal-balanced easy-first: additive constants (10, 13, 13); max t-Ku2=12; states=148581

@@ -1,0 +1,7 @@
+K=4; noiseless optimum 5; max e=10
+optimal-first left: additive constants (5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6); max t-Ku2=5; states=24171
+optimal-first hard-first: additive constants (5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5); max t-Ku2=4; states=30654
+optimal-first easy-first: additive constants (5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6); max t-Ku2=5; states=33166
+optimal-balanced left: additive constants (5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5); max t-Ku2=4; states=21898
+optimal-balanced hard-first: additive constants (5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5); max t-Ku2=4; states=27264
+optimal-balanced easy-first: additive constants (5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6); max t-Ku2=5; states=27131

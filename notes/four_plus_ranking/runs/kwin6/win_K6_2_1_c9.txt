@@ -1,0 +1,48 @@
+ROOT N 2 opt 16 mmonly 16 EQUAL
+r 2 states 5078319 minmargin_fail 0
+ROOT N 3 opt 64 mmonly 64 EQUAL
+r 3 states 1891782 minmargin_fail 0
+ROOT N 4 opt 256 mmonly 256 EQUAL
+r 4 states 664551 minmargin_fail 0
+EXCESS r 4 N_min 12 max_excess 1 d -2 0 0 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 opt 32
+EXCESS r 4 N_min 13 max_excess 1 d -3 0 0 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 opt 32
+EXCESS r 4 N_min 14 max_excess 1 d -4 0 0 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 opt 32
+EXCESS r 4 N_min 15 max_excess 1 d -5 0 0 0 0 -1 -1 0 0 -1 -1 0 0 -1 -1 opt 32
+ROOT N 5 opt 1024 mmonly 1024 EQUAL
+r 5 states 219065 minmargin_fail 0
+EXCESS r 5 N_min 12 max_excess 1 d -2 -1 0 0 1 0 -1 -1 0 0 1 0 0 0 0 opt 16
+EXCESS r 5 N_min 13 max_excess 1 d -3 -1 0 0 1 0 -1 -1 0 0 1 0 0 0 0 opt 16
+EXCESS r 5 N_min 14 max_excess 1 d -4 -1 0 0 1 0 -1 -1 0 0 1 0 0 0 0 opt 16
+EXCESS r 5 N_min 15 max_excess 1 d -5 -1 0 0 1 0 -1 -1 0 0 1 0 0 0 0 opt 16
+ROOT N 6 opt 4096 mmonly 4096 EQUAL
+r 6 states 67427 minmargin_fail 0
+EXCESS r 6 N_min 12 max_excess 1 d -2 -1 0 0 1 0 -1 0 0 0 0 0 0 0 -1 opt 280
+EXCESS r 6 N_min 13 max_excess 1 d -3 -1 0 0 1 0 -1 0 0 0 0 0 0 0 -1 opt 280
+EXCESS r 6 N_min 14 max_excess 1 d -4 -1 0 0 1 0 -1 0 0 0 0 0 0 0 -1 opt 280
+EXCESS r 6 N_min 15 max_excess 1 d -5 -1 0 0 1 0 -1 0 0 0 0 0 0 0 -1 opt 280
+ROOT N 7 opt 16384 mmonly 16384 EQUAL
+r 7 states 19338 minmargin_fail 0
+EXCESS r 7 N_min 12 max_excess 1 d -2 0 0 0 1 -1 0 0 0 -1 0 0 0 0 0 opt 64
+EXCESS r 7 N_min 13 max_excess 1 d -3 0 0 0 1 -1 0 0 0 -1 0 0 0 0 0 opt 64
+EXCESS r 7 N_min 14 max_excess 1 d -4 0 0 0 1 -1 0 0 0 -1 0 0 0 0 0 opt 64
+EXCESS r 7 N_min 15 max_excess 1 d -5 0 0 0 1 -1 0 0 0 -1 0 0 0 0 0 opt 64
+ROOT N 8 opt 65536 mmonly 65536 EQUAL
+r 8 states 5165 minmargin_fail 0
+EXCESS r 8 N_min 15 max_excess 1 d -2 -1 0 1 1 -1 0 0 0 0 0 0 -1 0 0 opt 12
+ROOT N 9 opt 262144 mmonly 262144 EQUAL
+r 9 states 1307 minmargin_fail 0
+EXCESS r 9 N_min 15 max_excess 1 d -2 0 0 0 0 -1 -1 0 0 -1 0 0 -1 0 0 opt 1024
+ROOT N 10 opt 892928 mmonly 892928 EQUAL
+r 10 states 317 minmargin_fail 0
+EXCESS r 10 N_min 15 max_excess 1 d -2 0 0 0 1 -1 0 0 0 -1 0 0 0 0 0 opt 64
+ROOT N 11 opt 2834432 mmonly 2834432 EQUAL
+r 11 states 79 minmargin_fail 0
+EXCESS r 11 N_min 15 max_excess 1 d -1 -1 0 0 1 0 0 0 0 0 0 0 0 -1 0 opt 16
+ROOT N 12 opt 9863168 mmonly 9863168 EQUAL
+r 12 states 20 minmargin_fail 0
+ROOT N 13 opt 34504704 mmonly 34504704 EQUAL
+r 13 states 6 minmargin_fail 0
+ROOT N 14 opt 111738880 mmonly 111738880 EQUAL
+r 14 states 2 minmargin_fail 0
+ROOT N 15 opt 370245632 mmonly 370245632 EQUAL
+r 15 states 1 minmargin_fail 0

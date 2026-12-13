@@ -1,0 +1,11 @@
+bin/
+logs/*.err
+results/json/
+results/strategies_big/
+# big strategy files (in the strategies tarball artifact)
+results/strategies/W_K5_N24.txt
+results/strategies/W_K5_N26.txt
+results/strategies/W_K6_N20.txt
+results/strategies/W_K6_N21.txt
+results/strategies/W_K7_N17.txt
+results/strategies/W_K9_N16.txt

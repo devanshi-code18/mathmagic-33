@@ -1,0 +1,9 @@
+K 4 N 1 count 1 | 0 2
+K 4 N 2 count 1 | 0 0 4
+K 4 N 3 count 1 | 0 0 0 8
+K 4 N 4 count 1 | 0 0 0 0 16
+K 4 N 5 count 1 | 0 0 0 0 8 24
+K 4 N 6 count 1 | 0 0 0 0 0 40 24
+K 4 N 7 count 1 | 0 0 0 0 0 0 104 24
+K 4 N 8 count 1 | 0 0 0 0 0 0 64 168 24
+K 4 N 9 count 1 | 0 0 0 0 0 0 0 272 216 24

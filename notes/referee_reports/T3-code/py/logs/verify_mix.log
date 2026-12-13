@@ -1,0 +1,12 @@
+mix 3 40 4000 3040 R {'paths': 4000, 'err': 3025, 'maxmarks': 1, 'maxscore': 2, 'nint': 2} W {'paths': 4000, 'err': 2537, 'maxmarks': 0, 'maxscore': 1, 'nint': 0}
+mix 3 150 4000 3150 R {'paths': 4000, 'err': 2955, 'maxmarks': 1, 'maxscore': 2, 'nint': 2} W {'paths': 4000, 'err': 2469, 'maxmarks': 0, 'maxscore': 1, 'nint': 0}
+mix 3 400 4000 3400 R {'paths': 4000, 'err': 2934, 'maxmarks': 1, 'maxscore': 2, 'nint': 2} W {'paths': 4000, 'err': 2404, 'maxmarks': 0, 'maxscore': 1, 'nint': 0}
+mix 4 40 4000 4040 R {'paths': 4000, 'err': 2803, 'maxmarks': 2, 'maxscore': 4, 'nint': 5} W {'paths': 4000, 'err': 1959, 'maxmarks': 0, 'maxscore': 2, 'nint': 0}
+mix 4 150 4000 4150 R {'paths': 4000, 'err': 2584, 'maxmarks': 2, 'maxscore': 4, 'nint': 5} W {'paths': 4000, 'err': 1813, 'maxmarks': 0, 'maxscore': 2, 'nint': 0}
+mix 4 400 4000 4400 R {'paths': 4000, 'err': 2583, 'maxmarks': 2, 'maxscore': 4, 'nint': 5} W {'paths': 4000, 'err': 1732, 'maxmarks': 0, 'maxscore': 2, 'nint': 0}
+mix 5 40 4000 5040 R {'paths': 4000, 'err': 2715, 'maxmarks': 3, 'maxscore': 8, 'nint': 6} W {'paths': 4000, 'err': 1530, 'maxmarks': 0, 'maxscore': 3, 'nint': 0}
+mix 5 150 4000 5150 R {'paths': 4000, 'err': 2400, 'maxmarks': 3, 'maxscore': 7, 'nint': 9} W {'paths': 4000, 'err': 1354, 'maxmarks': 0, 'maxscore': 3, 'nint': 0}
+mix 5 400 4000 5400 R {'paths': 4000, 'err': 2277, 'maxmarks': 3, 'maxscore': 5, 'nint': 7} W {'paths': 4000, 'err': 1286, 'maxmarks': 0, 'maxscore': 3, 'nint': 0}
+mix 6 40 4000 6040 R {'paths': 4000, 'err': 2771, 'maxmarks': 4, 'maxscore': 12, 'nint': 8} W {'paths': 4000, 'err': 1421, 'maxmarks': 0, 'maxscore': 4, 'nint': 0}
+mix 6 150 4000 6150 R {'paths': 4000, 'err': 2182, 'maxmarks': 4, 'maxscore': 8, 'nint': 11} W {'paths': 4000, 'err': 1067, 'maxmarks': 0, 'maxscore': 4, 'nint': 0}
+mix 6 400 4000 6400 R {'paths': 4000, 'err': 2071, 'maxmarks': 4, 'maxscore': 10, 'nint': 12} W {'paths': 4000, 'err': 1071, 'maxmarks': 0, 'maxscore': 4, 'nint': 0}

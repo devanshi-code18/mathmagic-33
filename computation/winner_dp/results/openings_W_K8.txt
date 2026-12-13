@@ -1,0 +1,88 @@
+K=8 N=1
+K=8 N=2
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH
+K=8 N=3
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD
+K=8 N=4
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+K=8 N=5
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+K=8 N=6
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+K=8 N=7
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD EF EG EH FG FH GH
+K=8 N=8
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD EF EG EH FG FH GH
+K=8 N=9
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD EF EG EH FG FH GH
+K=8 N=10
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG AH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG BH DE DF DG DH EF EG EH FG FH GH
+K=8 N=11
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD EF EG EH FG FH GH
+K=8 N=12
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG AH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG BH DE DF DG DH EF EG EH FG FH GH
+K=8 N=13
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC EF EG EH FG FH GH
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD EF EG EH FG FH GH
+K=8 N=14
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[-1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH EF EG EH FG FH GH
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH
+  depth 2 d=[-1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG CH

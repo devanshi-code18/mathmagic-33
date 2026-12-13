@@ -1,0 +1,110 @@
+{
+ "_doc": "Edit to restrict every figure to the Lean-verified range, then run ./make_all.sh. R/W: largest N drawn per K (omit a K to drop it; {} draws none). liar_K: K values on the staircase; liar_claim: lower_bound (Lean-verified: at least Ke+S(K)) or exact. table_rows/html_rows: rows in the table figure / HTML. ranges_verified.json is the current Lean-verified subset. table_R/table_W (optional): restrict the table figure and HTML further. table_dagger: entries marked with a dagger (Lean-verified optimal, compiled evaluation).",
+ "R": {
+  "2": 79,
+  "3": 240,
+  "4": 77,
+  "5": 33,
+  "6": 22,
+  "7": 18,
+  "8": 18,
+  "9": 21,
+  "10": 24
+ },
+ "W": {
+  "2": 60,
+  "3": 62,
+  "4": 61,
+  "5": 34,
+  "6": 21,
+  "7": 18,
+  "8": 17,
+  "9": 15,
+  "10": 14
+ },
+ "W_brackets": true,
+ "liar_K": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "liar_e_max": 6,
+ "show_two_solver_dots": true,
+ "fig1_tree_N": 3,
+ "liar_claim": {
+  "3": "exact",
+  "4": "exact",
+  "5": "exact",
+  "6": "exact",
+  "7": "exact",
+  "8": "exact"
+ },
+ "table_rows": 20,
+ "html_rows": 30,
+ "S_compiled": [
+  6,
+  7,
+  8
+ ],
+ "_lean": "Lean-verified (coordinator 2026-12-13): liarNumber K e >= K e + S(K) for all K >= 2 (kernel); S(2..8) = 1,3,5,7,10,13,16 (K <= 5 kernel, K = 6..8 native_decide, marked with a dagger); liarNumber 3 e = 3e+3 exact (kernel); error lower bound for every K (no figure). No table values verified yet.",
+ "claims": {
+  "ceiling": true,
+  "error_lower_bound_all_K": true,
+  "winner_error_upper_bound_forest": true,
+  "ranking_error_upper_bound": true,
+  "g_markers": true,
+  "ranking_error_exponent": true,
+  "winner_error_exponent": true,
+  "k3_rule_optimal": true
+ },
+ "fig5_K": [
+  3,
+  4,
+  5
+ ],
+ "fig5_K_main": 3,
+ "exact_compiled": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "fig5_NMAX_ranking": 2000,
+ "table_dagger": {
+  "R": {
+   "3": [
+    41,
+    100
+   ],
+   "4": 40,
+   "5": 18,
+   "6": 14,
+   "7": 13
+  },
+  "W": {
+   "3": 62,
+   "4": 40,
+   "5": 19,
+   "6": 15,
+   "7": 13,
+   "8": 12
+  }
+ },
+ "g_compiled": true,
+ "g_verified_K": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ]
+}

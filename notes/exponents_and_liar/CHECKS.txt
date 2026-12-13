@@ -1,0 +1,51 @@
+K=3: exhaustive liar rows (e,N,states,minimum wrong-order upsets)
+0 2 2 0
+0 3 3 1
+1 5 8 1
+1 6 12 2
+2 8 21 2
+2 9 26 3
+3 11 40 3
+3 12 49 4
+4 14 69 4
+4 15 80 5
+5 17 107 5
+5 18 123 6
+6 20 158 6
+6 21 177 7
+K=3: labelled transcript witness checks: ({'negative_witnesses': 23106, 'error_paths': 40960, 'result_paths': 8192, 'positive_witnesses': 3726}, 2)
+K=3: exact 480 policy rows to N=100; all reference checks passed
+K=4: exhaustive liar rows (e,N,states,minimum wrong-order upsets)
+0 5 12 0
+0 6 20 1
+1 9 64 1
+1 10 87 2
+2 13 190 2
+2 14 246 3
+3 17 468 3
+3 18 575 4
+4 21 988 4
+4 22 1176 5
+5 25 1893 5
+5 26 2190 6
+6 29 3331 6
+6 30 3800 7
+K=4: labelled transcript witness checks: ({'negative_witnesses': 124876, 'error_paths': 188416, 'result_paths': 8192, 'positive_witnesses': 39974}, 3)
+K=4: exact 380 policy rows to N=38; all reference checks passed
+K=5: exhaustive liar rows (e,N,states,minimum wrong-order upsets)
+0 9 119 0
+0 10 184 1
+1 14 765 1
+1 15 1014 2
+2 19 3028 2
+2 20 3884 3
+3 24 9878 3
+3 25 12257 4
+4 29 27641 4
+4 30 33490 5
+5 34 68604 5
+5 35 81272 6
+6 39 154474 6
+6 40 180010 7
+K=5: labelled transcript witness checks: ({'negative_witnesses': 561008, 'error_paths': 974848, 'result_paths': 8192, 'positive_witnesses': 213664}, 3)
+K=5: exact 360 policy rows to N=40; all reference checks passed

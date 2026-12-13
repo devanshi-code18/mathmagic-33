@@ -1,0 +1,11 @@
+\begin{theorem}[two players]\label{thm:k2}
+Let $K=2$, $\frac12\le p\le1$ and $N\ge0$. For ranking and for the winner alike, the optimum is best-of-$N$ with ties split:
+\begin{align*}
+\PR(2,N)=\PW(2,N)&=\sum_{k:\,N<2k\le2N}\binom Nk p^kq^{N-k}+[N\text{ even}]\,\tfrac12\binom N{N/2}(pq)^{N/2}\\
+&=\tfrac12\sum_{k=0}^N\binom Nk\max\big(p^kq^{N-k},\,q^kp^{N-k}\big),
+\end{align*}
+and $\PR(2,2m)=\PR(2,2m-1)$ for every $m\ge1$.
+\end{theorem}
+\begin{proof}
+There is one pair, so every strategy plays A--B in all $N$ games and differs only in its guesses. A leaf with $k$ wins for A has probability $p^kq^{N-k}$ if A is better and $q^kp^{N-k}$ otherwise; each order has prior $\frac12$, so the best guess at that leaf is worth $\frac12\max(p^kq^{N-k},q^kp^{N-k})$, and there are $\binom Nk$ such leaves. This gives the second formula; the first follows by sorting the terms ($k>N/2$: A is guessed; $k=N/2$: a tie, worth half). For $N=2m$, condition on the first $2m-1$ games: the last game can change the majority decision only from a lead of exactly one, where it either keeps the decision or produces a tie worth $\frac12$ to each side, and the two cases have equal total weight; so $\PR(2,2m)=\PR(2,2m-1)$.
+\end{proof}

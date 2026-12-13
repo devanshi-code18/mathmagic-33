@@ -1,0 +1,14 @@
+{"N": 16, "depth": 1, "r": 15, "states": 1, "avg_key_bytes": 646.0, "secs": 1.9}
+{"N": 16, "depth": 2, "r": 14, "states": 5, "avg_key_bytes": 815.2, "secs": 4.2}
+{"N": 16, "depth": 3, "r": 13, "states": 15, "avg_key_bytes": 1146.7, "secs": 6.2}
+{"N": 16, "depth": 4, "r": 12, "states": 66, "avg_key_bytes": 1379.2, "secs": 8.6}
+{"N": 16, "depth": 5, "r": 11, "states": 287, "avg_key_bytes": 1622.8, "secs": 11.1}
+{"N": 16, "depth": 6, "r": 10, "states": 1419, "avg_key_bytes": 1841.1, "secs": 16.0}
+{"N": 16, "depth": 7, "r": 9, "states": 6844, "avg_key_bytes": 2036.5, "secs": 28.5}
+{"N": 16, "depth": 8, "r": 8, "states": 32499, "avg_key_bytes": 2199.6, "secs": 72.1}
+{"N": 16, "depth": 9, "r": 7, "states": 145338, "avg_key_bytes": 2133.2, "secs": 221.1}
+{"N": 16, "depth": 10, "r": 6, "states": 610635, "avg_key_bytes": 1757.9, "secs": 607.3}
+{"N": 16, "depth": 11, "r": 5, "states": 2395590, "avg_key_bytes": 1173.6, "secs": 1597.9}
+{"N": 16, "depth": 12, "r": 4, "states": 8745374, "avg_key_bytes": 682.4, "secs": 3435.4}
+/usr/local/fbcode/platform010/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-_p2rko47', '/mp-fy8dayen', '/mp-tlcvsbju', '/mp-iukth0lj', '/mp-w4o5ruih', '/mp-xyv812la'}
+  warnings.warn(

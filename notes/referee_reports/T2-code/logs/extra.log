@@ -1,0 +1,6 @@
+thm8 r=0: 77938 canonical states M<=70; differences across x>=2: 0
+thm8 r=1: 74670 canonical states M<=69; differences across x>=2: 0
+reduction x=3/2: (4/3)*duel == P_W for N<=10: True
+reduction x=3/1: (4/3)*duel == P_W for N<=10: True
+reduction x=9/1: (4/3)*duel == P_W for N<=10: True
+reduction x=11/10: (4/3)*duel == P_W for N<=10: True

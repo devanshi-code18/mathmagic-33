@@ -1,0 +1,7 @@
+src/kpoly
+src/kenv
+src/klex
+src/kwin
+runs/k4_36/
+runs/k4_23/
+*.bin

@@ -1,0 +1,32 @@
+name = "MM33LC"
+version = "0.1.0"
+defaultTargets = ["MM33LC"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Keep input-bearing theorem modules out of the checker shared library.
+[[lean_lib]]
+name = "MM33LCCore"
+roots = []
+globs = [
+  "MM33LC.Defs", "MM33LC.Order", "MM33LC.Compression", "MM33LC.LowerBound",
+  "MM33LC.Optima", "MM33LC.Bridge", "MM33LC.SortCert", "MM33LC.SmallSort",
+  "MM33LC.SharedSmallSort", "MM33LC.Policy", "MM33LC.Three", "MM33LC.Positive",
+  "MM33LC.Margins", "MM33LC.MaskStrategy", "MM33LC.MaskCert", "MM33LC.MaskBits",
+  "MM33LC.FastBits", "MM33LC.PackedMask"
+]
+
+[[lean_lib]]
+name = "MM33LCEval"
+precompileModules = true
+
+[[lean_lib]]
+name = "MM33LC"
+roots = []
+globs = ["MM33LC", "MM33LC.More", "MM33LC.EightFast", "MM33LC.Four", "MM33LC.MaskData4"]
+
+[[lean_lib]]
+name = "NoisyTournaments"

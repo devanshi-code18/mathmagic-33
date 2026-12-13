@@ -1,0 +1,6 @@
+R 8 18 bb 18 0 strat/R_8_18_b1.json
+R 9 19 bb 19 0 strat/R_9_19_b1.json
+R 7 17 bb 17 0 strat/R_7_17_b1.json
+R 9 18 bb 18 0 strat/R_9_18_b1.json
+R 10 18 bb 18 0 strat/R_10_18_b1.json
+R 9 20 bb 20 0 strat/R_9_20_b1.json

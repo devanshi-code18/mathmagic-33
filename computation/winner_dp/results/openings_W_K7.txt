@@ -1,0 +1,95 @@
+K=7 N=1
+K=7 N=2
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+K=7 N=3
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: AC
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: BC
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: AD
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: BD
+K=7 N=4
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+K=7 N=5
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+K=7 N=6
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+K=7 N=7
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: AC EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: BC EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: AD EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: BD EF EG FG
+K=7 N=8
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+K=7 N=9
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: AC EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: BC EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: AD EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: BD EF EG FG
+K=7 N=10
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG DE DF DG EF EG FG
+K=7 N=11
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+K=7 N=12
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG EF EG FG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+K=7 N=13
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+K=7 N=14
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG DE DF DG EF EG FG
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: AC
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0] optimal: BC
+  depth 2 d=[1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: AD
+  depth 2 d=[-1,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0] optimal: BD
+K=7 N=15
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AD AE AF AG
+  depth 2 d=[-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BD BE BF BG
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG
+  depth 2 d=[-1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: CD CE CF CG

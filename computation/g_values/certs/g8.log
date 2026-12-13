@@ -1,0 +1,5 @@
+K=8 e=40320 t=15 : FALSE  nodes=196 table=196 time=0.0s
+K=8 e=40320 t=14 : TRUE  nodes=232 table=218 time=0.0s
+dump_pos: 38 entries
+dump_neg: 162 entries
+RESULT g(8) = 14   floor(log2 K!) = 15  canon=355 leaves=444 full=0

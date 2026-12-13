@@ -1,0 +1,128 @@
+# mm33 ranking strategy v1. Players 0..K-1. d entries in PAIRS order, d_ij = #(i beat j) - #(j beat i).
+# M r d.. -> i j [opt p1 p2 ..]: at state d with r games left play i vs j (opt = all optimal pair indices).
+# G d.. -> order: final guess, best first. P(correct) = WEIGHT / (K! 3^N).
+K 2
+N 14
+WEIGHT 8575488
+VALUE 476416/531441
+PAIRS 01
+M 14 0 -> 0 1 opt 0
+M 13 -1 -> 0 1 opt 0
+M 12 -2 -> 0 1 opt 0
+M 11 -3 -> 0 1 opt 0
+M 10 -4 -> 0 1 opt 0
+M 9 -5 -> 0 1 opt 0
+M 8 -6 -> 0 1 opt 0
+M 7 -7 -> 0 1 opt 0
+M 6 -8 -> 0 1 opt 0
+M 5 -9 -> 0 1 opt 0
+M 4 -10 -> 0 1 opt 0
+M 3 -11 -> 0 1 opt 0
+M 2 -12 -> 0 1 opt 0
+M 1 -13 -> 0 1 opt 0
+G -14 -> 1 0
+G -12 -> 1 0
+M 1 -11 -> 0 1 opt 0
+G -10 -> 1 0
+M 2 -10 -> 0 1 opt 0
+M 1 -9 -> 0 1 opt 0
+G -8 -> 1 0
+M 3 -9 -> 0 1 opt 0
+M 2 -8 -> 0 1 opt 0
+M 1 -7 -> 0 1 opt 0
+G -6 -> 1 0
+M 4 -8 -> 0 1 opt 0
+M 3 -7 -> 0 1 opt 0
+M 2 -6 -> 0 1 opt 0
+M 1 -5 -> 0 1 opt 0
+G -4 -> 1 0
+M 5 -7 -> 0 1 opt 0
+M 4 -6 -> 0 1 opt 0
+M 3 -5 -> 0 1 opt 0
+M 2 -4 -> 0 1 opt 0
+M 1 -3 -> 0 1 opt 0
+G -2 -> 1 0
+M 6 -6 -> 0 1 opt 0
+M 5 -5 -> 0 1 opt 0
+M 4 -4 -> 0 1 opt 0
+M 3 -3 -> 0 1 opt 0
+M 2 -2 -> 0 1 opt 0
+M 1 -1 -> 0 1 opt 0
+G 0 -> 1 0
+M 7 -5 -> 0 1 opt 0
+M 6 -4 -> 0 1 opt 0
+M 5 -3 -> 0 1 opt 0
+M 4 -2 -> 0 1 opt 0
+M 3 -1 -> 0 1 opt 0
+M 2 0 -> 0 1 opt 0
+M 1 1 -> 0 1 opt 0
+G 2 -> 0 1
+M 8 -4 -> 0 1 opt 0
+M 7 -3 -> 0 1 opt 0
+M 6 -2 -> 0 1 opt 0
+M 5 -1 -> 0 1 opt 0
+M 4 0 -> 0 1 opt 0
+M 3 1 -> 0 1 opt 0
+M 2 2 -> 0 1 opt 0
+M 1 3 -> 0 1 opt 0
+G 4 -> 0 1
+M 9 -3 -> 0 1 opt 0
+M 8 -2 -> 0 1 opt 0
+M 7 -1 -> 0 1 opt 0
+M 6 0 -> 0 1 opt 0
+M 5 1 -> 0 1 opt 0
+M 4 2 -> 0 1 opt 0
+M 3 3 -> 0 1 opt 0
+M 2 4 -> 0 1 opt 0
+M 1 5 -> 0 1 opt 0
+G 6 -> 0 1
+M 10 -2 -> 0 1 opt 0
+M 9 -1 -> 0 1 opt 0
+M 8 0 -> 0 1 opt 0
+M 7 1 -> 0 1 opt 0
+M 6 2 -> 0 1 opt 0
+M 5 3 -> 0 1 opt 0
+M 4 4 -> 0 1 opt 0
+M 3 5 -> 0 1 opt 0
+M 2 6 -> 0 1 opt 0
+M 1 7 -> 0 1 opt 0
+G 8 -> 0 1
+M 11 -1 -> 0 1 opt 0
+M 10 0 -> 0 1 opt 0
+M 9 1 -> 0 1 opt 0
+M 8 2 -> 0 1 opt 0
+M 7 3 -> 0 1 opt 0
+M 6 4 -> 0 1 opt 0
+M 5 5 -> 0 1 opt 0
+M 4 6 -> 0 1 opt 0
+M 3 7 -> 0 1 opt 0
+M 2 8 -> 0 1 opt 0
+M 1 9 -> 0 1 opt 0
+G 10 -> 0 1
+M 12 0 -> 0 1 opt 0
+M 11 1 -> 0 1 opt 0
+M 10 2 -> 0 1 opt 0
+M 9 3 -> 0 1 opt 0
+M 8 4 -> 0 1 opt 0
+M 7 5 -> 0 1 opt 0
+M 6 6 -> 0 1 opt 0
+M 5 7 -> 0 1 opt 0
+M 4 8 -> 0 1 opt 0
+M 3 9 -> 0 1 opt 0
+M 2 10 -> 0 1 opt 0
+M 1 11 -> 0 1 opt 0
+G 12 -> 0 1
+M 13 1 -> 0 1 opt 0
+M 12 2 -> 0 1 opt 0
+M 11 3 -> 0 1 opt 0
+M 10 4 -> 0 1 opt 0
+M 9 5 -> 0 1 opt 0
+M 8 6 -> 0 1 opt 0
+M 7 7 -> 0 1 opt 0
+M 6 8 -> 0 1 opt 0
+M 5 9 -> 0 1 opt 0
+M 4 10 -> 0 1 opt 0
+M 3 11 -> 0 1 opt 0
+M 2 12 -> 0 1 opt 0
+M 1 13 -> 0 1 opt 0
+G 14 -> 0 1

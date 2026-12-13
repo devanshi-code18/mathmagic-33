@@ -1,0 +1,14 @@
+\begin{theorem}[four players against $e$ lies]\label{thm:liarK4}
+For every $e\ge0$: $N_4(e)=4e+5$.
+\end{theorem}
+\begin{proof}[Proof outline]
+The lower bound $N_4(e)\ge4e+5$ is Corollary~\ref{cor:liarS}. The upper bound uses a horizon-free policy and a finite certificate; we describe both, for general $K$ where possible.
+
+\emph{The policy.} Keep an order $\pi$ that agrees with the sign of every nonzero net record, and record which pairs have nonzero records (the \emph{sign mask}). If all $K-1$ consecutive records of $\pi$ are positive, play a consecutive pair of smallest margin (ties broken by a fixed priority that depends only on the mask). Otherwise the signs have several linear extensions, and the policy plays a pair that splits them along an optimal noiseless sorting tree; such a pair has record $0$. After a result that contradicts $\pi$, $\pi$ moves to the first linear extension of the signs including the new result.
+
+\emph{Bookkeeping.} After $t$ games let $\ell$ be the number of upsets for $\pi$ (it has the fewest) and $m$ the smallest consecutive margin. Every other order reverses some consecutive pair of $\pi$, so it has at least $\ell+m$ upsets, and the order obtained by swapping a pair of margin $m$ has exactly that many. With $B=t-K\ell$, the quantity to bound is $t-K(\ell+m)=B-Km$: if $B-Km\le S(K)-1$ at every time and on every path, then at $t=Ke+S(K)$ every order other than $\pi$ has more than $e$ upsets, and guessing $\pi$ is correct whenever the true order has at most $e$.
+
+\emph{Blocks.} Within a maximal run of states with $m>0$ (a positive block) the order and the mask stay fixed. Summing the $\pm1$ steps on the consecutive margins shows that a block that ends when an edge of priority rank $j$ reaches $0$ changes $B$ by at most $j-(K-1)$, and that inside a block $B-Km$ is at least $2$ below its value at the block's entry. A zero phase between positive blocks consists of optimal noiseless sorting games, each adding one sign and raising $B$ by $1$; its length $c=|P'|-|P|+1$ depends only on the masks $P$ before and $P'$ after. These steps form a finite graph on positive-entry masks with edge weights $j-(K-1)+c$, and the graph has no positive cycles (a cycle keeps the mask size, which forces $c=1$ and weight at most $0$).
+
+\emph{Certificate.} An integer potential $G(P)$ on the reachable positive-entry masks with $G(P)\ge|P|$ for the masks reached from the start and $G(P')\ge G(P)+j-(K-1)+c$ on every transition gives $B\le G(P)$ at every block entry, by induction. With $\max G=S(K)$ this yields $B-Km\le S(K)-2$ inside positive blocks and $B-Km=B\le S(K)-1$ in zero phases, as required. For $K=4$ there are seven positive-entry masks, which expand to 32 transition rows; the certificate with $\max G=S(4)=5$ is checked row by row by the kernel, using a checker proved sound once for all $K$ and all entry margins.
+\end{proof}

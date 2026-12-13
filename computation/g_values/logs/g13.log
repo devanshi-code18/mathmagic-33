@@ -1,0 +1,28 @@
+K=13 e=6227020800 t=32 : FALSE  nodes=6201077 table=6201053 time=65.1s
+K=13 e=6227020800 t=31 : TRUE  nodes=6243885 table=6238486 time=65.3s
+dump_pos: 46689 entries
+dump_neg: 5166132 entries
+RESULT g(13) = 31   floor(log2 K!) = 32  canon=12032058 leaves=12594749 full=0
+	Command being timed: "./gsearch 13 26 -1 certs/g13"
+	User time (seconds): 176.97
+	System time (seconds): 2.32
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:02.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3046844
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 353307
+	Voluntary context switches: 1540
+	Involuntary context switches: 1303
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3209448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

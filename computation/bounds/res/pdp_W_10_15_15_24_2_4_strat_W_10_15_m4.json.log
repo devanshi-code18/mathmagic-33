@@ -1,0 +1,28 @@
+level 1: 1 states (cap 2048)
+level 2: 3 states (cap 2048)
+level 3: 7 states (cap 2048)
+level 4: 22 states (cap 2048)
+level 5: 62 states (cap 2048)
+level 6: 212 states (cap 2048)
+level 7: 722 states (cap 4096)
+level 8: 2934 states (cap 8192)
+level 9: 12845 states (cap 32768)
+level 10: 59460 states (cap 131072)
+level 11: 277740 states (cap 524288)
+level 12: 1286359 states (cap 2097152)
+level 13: 5836719 states (cap 16777216)
+backward level 13 done
+backward level 12 done
+backward level 11 done
+backward level 10 done
+backward level 9 done
+backward level 8 done
+backward level 7 done
+backward level 6 done
+backward level 5 done
+backward level 4 done
+backward level 3 done
+backward level 2 done
+backward level 1 done
+backward level 0 done
+  [400.80s 1024284KB] pdp W 10 15 15 24 2 4 strat/W_10_15_m4.json

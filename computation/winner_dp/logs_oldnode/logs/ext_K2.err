@@ -1,0 +1,263 @@
+K=2 gen G[1]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[2]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[3]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[4]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[5]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[6]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[7]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[8]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[9]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[10]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[11]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[12]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[13]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[14]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[15]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[16]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[17]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[18]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[19]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[20]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[21]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[22]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[23]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[24]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[25]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[26]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[27]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[28]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[29]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[30]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[31]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[32]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[33]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[34]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[35]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[36]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[37]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[38]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[39]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[40]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[41]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[42]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[43]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[44]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[45]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[46]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[47]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[48]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[49]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[50]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[51]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[52]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[53]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[54]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[55]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[56]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[57]: 1 states (0.0s, rss 2 MB)
+K=2 gen G[58]: 1 states (0.0s, rss 2 MB)
+K=2 values allocated (rss 2 MB)
+K=2 r=1: 59 states (0.0s)
+K=2 r=2: 59 states (0.0s)
+K=2 r=3: 58 states (0.0s)
+K=2 r=4: 57 states (0.0s)
+K=2 r=5: 56 states (0.0s)
+K=2 r=6: 55 states (0.0s)
+K=2 r=7: 54 states (0.0s)
+K=2 r=8: 53 states (0.0s)
+K=2 r=9: 52 states (0.0s)
+K=2 r=10: 51 states (0.0s)
+K=2 r=11: 50 states (0.0s)
+K=2 r=12: 49 states (0.0s)
+K=2 r=13: 48 states (0.0s)
+K=2 r=14: 47 states (0.0s)
+K=2 r=15: 46 states (0.0s)
+K=2 r=16: 45 states (0.0s)
+K=2 r=17: 44 states (0.0s)
+K=2 r=18: 43 states (0.0s)
+K=2 r=19: 42 states (0.0s)
+K=2 r=20: 41 states (0.0s)
+K=2 r=21: 40 states (0.0s)
+K=2 r=22: 39 states (0.0s)
+K=2 r=23: 38 states (0.0s)
+K=2 r=24: 37 states (0.0s)
+K=2 r=25: 36 states (0.0s)
+K=2 r=26: 35 states (0.0s)
+K=2 r=27: 34 states (0.0s)
+K=2 r=28: 33 states (0.0s)
+K=2 r=29: 32 states (0.0s)
+K=2 r=30: 31 states (0.0s)
+K=2 r=31: 30 states (0.0s)
+K=2 r=32: 29 states (0.0s)
+K=2 r=33: 28 states (0.0s)
+K=2 r=34: 27 states (0.0s)
+K=2 r=35: 26 states (0.0s)
+K=2 r=36: 25 states (0.0s)
+K=2 r=37: 24 states (0.0s)
+K=2 r=38: 23 states (0.0s)
+K=2 r=39: 22 states (0.0s)
+K=2 r=40: 21 states (0.0s)
+K=2 r=41: 20 states (0.0s)
+K=2 r=42: 19 states (0.0s)
+K=2 r=43: 18 states (0.0s)
+K=2 r=44: 17 states (0.0s)
+K=2 r=45: 16 states (0.0s)
+K=2 r=46: 15 states (0.0s)
+K=2 r=47: 14 states (0.0s)
+K=2 r=48: 13 states (0.0s)
+K=2 r=49: 12 states (0.0s)
+K=2 r=50: 11 states (0.0s)
+K=2 r=51: 10 states (0.0s)
+K=2 r=52: 9 states (0.0s)
+K=2 r=53: 8 states (0.0s)
+K=2 r=54: 7 states (0.0s)
+K=2 r=55: 6 states (0.0s)
+K=2 r=56: 5 states (0.0s)
+K=2 r=57: 4 states (0.0s)
+K=2 r=58: 3 states (0.0s)
+K=2 r=59: 2 states (0.0s)
+K=2 r=60: 1 states (0.0s)
+K=2 Nmax=60 solved in 0.0s (rss 2 MB)
+K=2 N=1 strategy: 3 nodes
+K=2 N=1 extracted (0.0s)
+K=2 N=2 strategy: 6 nodes
+K=2 N=2 extracted (0.0s)
+K=2 N=3 strategy: 10 nodes
+K=2 N=3 extracted (0.0s)
+K=2 N=4 strategy: 15 nodes
+K=2 N=4 extracted (0.0s)
+K=2 N=5 strategy: 21 nodes
+K=2 N=5 extracted (0.0s)
+K=2 N=6 strategy: 28 nodes
+K=2 N=6 extracted (0.0s)
+K=2 N=7 strategy: 36 nodes
+K=2 N=7 extracted (0.0s)
+K=2 N=8 strategy: 45 nodes
+K=2 N=8 extracted (0.0s)
+K=2 N=9 strategy: 55 nodes
+K=2 N=9 extracted (0.0s)
+K=2 N=10 strategy: 66 nodes
+K=2 N=10 extracted (0.0s)
+K=2 N=11 strategy: 78 nodes
+K=2 N=11 extracted (0.0s)
+K=2 N=12 strategy: 91 nodes
+K=2 N=12 extracted (0.0s)
+K=2 N=13 strategy: 105 nodes
+K=2 N=13 extracted (0.0s)
+K=2 N=14 strategy: 120 nodes
+K=2 N=14 extracted (0.0s)
+K=2 N=15 strategy: 136 nodes
+K=2 N=15 extracted (0.0s)
+K=2 N=16 strategy: 153 nodes
+K=2 N=16 extracted (0.0s)
+K=2 N=17 strategy: 171 nodes
+K=2 N=17 extracted (0.0s)
+K=2 N=18 strategy: 190 nodes
+K=2 N=18 extracted (0.0s)
+K=2 N=19 strategy: 210 nodes
+K=2 N=19 extracted (0.0s)
+K=2 N=20 strategy: 231 nodes
+K=2 N=20 extracted (0.0s)
+K=2 N=21 strategy: 253 nodes
+K=2 N=21 extracted (0.0s)
+K=2 N=22 strategy: 276 nodes
+K=2 N=22 extracted (0.0s)
+K=2 N=23 strategy: 300 nodes
+K=2 N=23 extracted (0.1s)
+K=2 N=24 strategy: 325 nodes
+K=2 N=24 extracted (0.1s)
+K=2 N=25 strategy: 351 nodes
+K=2 N=25 extracted (0.1s)
+K=2 N=26 strategy: 378 nodes
+K=2 N=26 extracted (0.1s)
+K=2 N=27 strategy: 406 nodes
+K=2 N=27 extracted (0.1s)
+K=2 N=28 strategy: 435 nodes
+K=2 N=28 extracted (0.1s)
+K=2 N=29 strategy: 465 nodes
+K=2 N=29 extracted (0.1s)
+K=2 N=30 strategy: 496 nodes
+K=2 N=30 extracted (0.1s)
+K=2 N=31 strategy: 528 nodes
+K=2 N=31 extracted (0.1s)
+K=2 N=32 strategy: 561 nodes
+K=2 N=32 extracted (0.1s)
+K=2 N=33 strategy: 595 nodes
+K=2 N=33 extracted (0.1s)
+K=2 N=34 strategy: 630 nodes
+K=2 N=34 extracted (0.1s)
+K=2 N=35 strategy: 666 nodes
+K=2 N=35 extracted (0.1s)
+K=2 N=36 strategy: 703 nodes
+K=2 N=36 extracted (0.1s)
+K=2 N=37 strategy: 741 nodes
+K=2 N=37 extracted (0.1s)
+K=2 N=38 strategy: 780 nodes
+K=2 N=38 extracted (0.1s)
+K=2 N=39 strategy: 820 nodes
+K=2 N=39 extracted (0.1s)
+K=2 N=40 strategy: 861 nodes
+K=2 N=40 extracted (0.1s)
+K=2 N=41 strategy: 903 nodes
+K=2 N=41 extracted (0.1s)
+K=2 N=42 strategy: 946 nodes
+K=2 N=42 extracted (0.1s)
+K=2 N=43 strategy: 990 nodes
+K=2 N=43 extracted (0.1s)
+K=2 N=44 strategy: 1035 nodes
+K=2 N=44 extracted (0.1s)
+K=2 N=45 strategy: 1081 nodes
+K=2 N=45 extracted (0.1s)
+K=2 N=46 strategy: 1128 nodes
+K=2 N=46 extracted (0.1s)
+K=2 N=47 strategy: 1176 nodes
+K=2 N=47 extracted (0.1s)
+K=2 N=48 strategy: 1225 nodes
+K=2 N=48 extracted (0.1s)
+K=2 N=49 strategy: 1275 nodes
+K=2 N=49 extracted (0.1s)
+K=2 N=50 strategy: 1326 nodes
+K=2 N=50 extracted (0.1s)
+K=2 N=51 strategy: 1378 nodes
+K=2 N=51 extracted (0.1s)
+K=2 N=52 strategy: 1431 nodes
+K=2 N=52 extracted (0.1s)
+K=2 N=53 strategy: 1485 nodes
+K=2 N=53 extracted (0.1s)
+K=2 N=54 strategy: 1540 nodes
+K=2 N=54 extracted (0.1s)
+K=2 N=55 strategy: 1596 nodes
+K=2 N=55 extracted (0.1s)
+K=2 N=56 strategy: 1653 nodes
+K=2 N=56 extracted (0.1s)
+K=2 N=57 strategy: 1711 nodes
+K=2 N=57 extracted (0.1s)
+K=2 N=58 strategy: 1770 nodes
+K=2 N=58 extracted (0.1s)
+K=2 N=59 strategy: 1830 nodes
+K=2 N=59 extracted (0.1s)
+K=2 N=60 strategy: 1891 nodes
+K=2 N=60 extracted (0.2s)
+	Command being timed: "./bin/wsolve 2 60 64 results 1 60 1"
+	User time (seconds): 0.46
+	System time (seconds): 3.29
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1487343
+	Voluntary context switches: 16825
+	Involuntary context switches: 496
+	Swaps: 0
+	File system inputs: 3568
+	File system outputs: 1496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

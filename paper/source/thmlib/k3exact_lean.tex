@@ -1,0 +1,14 @@
+\begin{theorem}[three players: exact values]\label{thm:k3exact}
+Let $K=3$. For a state, let $x\ge y\ge z\ge0$ be the sorted absolute values of $S_\sigma$ over one order $\sigma$ from each pair of mutually reversed orders (all three have the parity of the number of games played). For every leaf payoff $\psi$ that is a nondecreasing function of $S^*=x$, the optimal value $F_r$ with $r$ games left satisfies
+\[
+F_0(x,y,z)=\psi(x),\qquad F_{r+1}(x,y,z)=F_r\big(\mathrm{sort}\,|(x+1,\,y-1,\,z-1)|\big)+F_r\big(\mathrm{sort}\,|(x-1,\,y+1,\,z+1)|\big),
+\]
+where $|\cdot|$ takes absolute values and sort orders decreasingly. Consequently, for every $N$ and every $\frac12<p<1$,
+\[
+\PR(3,N)=\frac16\sum_{j=0}^Nc_N(j)\,p^{N-j}(1-p)^j ,
+\]
+where $c_N(j)$ is the number of the $2^N$ leaves of this process, started at $(0,0,0)$, whose leading order has exactly $j$ upsets: integers that do not depend on $p$, so one polynomial gives the optimum for every $p$. At $p=2/3$ the optimum is an explicit integer divided by $6\cdot3^N$, evaluated in the kernel for $N\le40$ (Table~\ref{tab:k3R} and Appendix~\ref{app:tables}); for example $\PR(3,9)=29792/59049\approx50.45\%$ and $\PR(3,20)=7305656320/10460353203$.
+\end{theorem}
+\begin{proof}
+Relax the game: besides the three games allow the fourth split that puts the three orders $\{v_0,v_2,v_4\}$ of the hexagon on one side; then a move puts one order of each reversed pair on each side, and each result moves every $S_\sigma$ by $\pm1$. Lemma~A of Theorem~\ref{thm:k3} holds verbatim, and Lemma~B holds by five cases in the sorted coordinates ($x>y>z$; $x>y=z>0$; $x=y>z$; $x=y=z>0$; $y=z=0$), with symmetries the permutations and sign changes of the three coordinates; so every minimum-margin split is optimal in the relaxed game. A runner-up separated from the leader by the fourth split is also separated by a real game, so a real minimum-margin game is optimal in the relaxed game, and the relaxed optimum equals the true optimum. The displayed recursion is the relaxed split that puts the two largest coordinates on opposite sides and the third with the second: it separates the leader from a runner-up (or two co-leaders), so it has minimum margin and is optimal. A leaf with final $x=N-2j$ has weight $p^{N-j}q^j$, and the uniform prior contributes $\frac16$. For $N\le40$ the integers at $p=2/3$ are evaluated by the kernel.
+\end{proof}

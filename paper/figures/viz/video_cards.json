@@ -1,0 +1,61 @@
+{
+ "_doc": "End cards of the explainer video, shown in this order when enabled. Switch a card on when its result is Lean-verified, then re-render (python3 video2.py render). Placeholders {NG}, {P9}, {FRIED} are filled from the exact data.",
+ "title_end": "Noisy tournaments",
+ "cards": [
+  {
+   "key": "problem",
+   "heading": "The problem",
+   "enabled": true,
+   "text": "K players, N games. Each game is won by the better player with probability 2/3. Choose the games, then guess the order."
+  },
+  {
+   "key": "rule",
+   "heading": "The rule",
+   "enabled": true,
+   "text": "Play the game that separates the two most likely orders."
+  },
+  {
+   "key": "liar_lower",
+   "heading": "Machine-checked",
+   "enabled": true,
+   "text": "If up to e games can be upsets, sorting K players takes exactly K·e + S(K) games for 3 to 8 players, and at least that many for every K. S(K) is the number needed with no upsets."
+  },
+  {
+   "key": "exponent",
+   "heading": "Machine-checked",
+   "enabled": true,
+   "text": "For every K and p, the best possible error falls at the exact exponential rate C, for the winner and for the full order.",
+   "formula": "$C = -\\ln\\left(p^{1/K}\\, q^{1-1/K} + p^{1-1/K}\\, q^{1/K}\\right)$"
+  },
+  {
+   "key": "friedman",
+   "heading": "Machine-checked",
+   "enabled": true,
+   "text": "All {FRIED} entries of Friedman's 2020 tables are optimal."
+  },
+  {
+   "key": "friedman_R40",
+   "heading": "Machine-checked",
+   "enabled": false,
+   "text": "All 40 entries of Friedman's 2020 ranking table are optimal."
+  },
+  {
+   "key": "p_ng",
+   "heading": "Machine-checked",
+   "enabled": true,
+   "text": "With {NG} games this rule names the right order {P9}% of the time ({P9F}). No strategy does better."
+  },
+  {
+   "key": "k3_optimal",
+   "heading": "Machine-checked",
+   "enabled": true,
+   "text": "For 3 players this rule is optimal for every number of games and every p."
+  },
+  {
+   "key": "liar_k3",
+   "heading": "Result",
+   "enabled": false,
+   "text": "For 3 players, 3e + 3 games always find the order, and fewer never can."
+  }
+ ]
+}

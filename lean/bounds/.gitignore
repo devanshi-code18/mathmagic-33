@@ -1,0 +1,3 @@
+.lake/
+*.olean
+certs/g13.neg

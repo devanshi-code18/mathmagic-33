@@ -1,0 +1,6 @@
+\begin{theorem}[explicit optimal strategies]\label{thm:strategies}
+(i) For every fixed strategy $t$ of horizon $N$, $\mathrm{success}(t)$ at $p=2/3$ equals an integer computed by a recursion over the tree of $t$, divided by $K!\,3^N$ (for general $p$, an analogous recursion over net-result states). (ii) For every entry of Friedman's ranking table ($K=2,\dots,6$, $N\le7$) and of his winner table ($K=2,\dots,7$, $N\le12$), an explicit decision tree, written in the players' actual labels, attains the optimal value of that entry.
+\end{theorem}
+\begin{proof}
+(i) Sum the leaf contributions over the tree, multiplying by $2$ or $1$ per game as in Theorem~\ref{thm:dp}(iii). (ii) Each tree is read off the verified dynamic-programming tables by choosing an optimal game at every state, and its value is computed exactly by the recursion of (i); a checker proved sound in the kernel confirms that the value equals the optimum, and the computations are run by compiled code.
+\end{proof}

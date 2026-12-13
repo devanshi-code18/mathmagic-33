@@ -1,0 +1,3 @@
+#!/bin/sh
+# wrapper: lazy memo for the first on-the-fly level (2^FMLOG slots)
+FMLOG=${FMLOG:-25} exec ~/mm33/M5/pdp_bin "$@"

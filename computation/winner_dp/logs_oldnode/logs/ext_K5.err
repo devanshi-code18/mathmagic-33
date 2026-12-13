@@ -1,0 +1,111 @@
+K=5 gen G[1]: 1 states (0.0s, rss 2 MB)
+K=5 gen G[2]: 5 states (0.0s, rss 2 MB)
+K=5 gen G[3]: 19 states (0.0s, rss 2 MB)
+K=5 gen G[4]: 80 states (0.0s, rss 2 MB)
+K=5 gen G[5]: 273 states (0.0s, rss 2 MB)
+K=5 gen G[6]: 908 states (0.0s, rss 2 MB)
+K=5 gen G[7]: 2649 states (0.0s, rss 2 MB)
+K=5 gen G[8]: 7145 states (0.0s, rss 2 MB)
+K=5 gen G[9]: 17623 states (0.0s, rss 3 MB)
+K=5 gen G[10]: 40599 states (0.0s, rss 4 MB)
+K=5 gen G[11]: 87581 states (0.0s, rss 6 MB)
+K=5 gen G[12]: 179061 states (0.1s, rss 9 MB)
+K=5 gen G[13]: 348391 states (0.1s, rss 17 MB)
+K=5 gen G[14]: 649777 states (0.2s, rss 30 MB)
+K=5 gen G[15]: 1166257 states (0.4s, rss 55 MB)
+K=5 gen G[16]: 2023993 states (0.7s, rss 97 MB)
+K=5 gen G[17]: 3406843 states (1.2s, rss 169 MB)
+K=5 gen G[18]: 5580620 states (2.0s, rss 286 MB)
+K=5 gen G[19]: 8917383 states (3.2s, rss 473 MB)
+K=5 gen G[20]: 13933970 states (4.4s, rss 765 MB)
+K=5 values allocated (rss 1728 MB)
+K=5 r=1: 36363179 states (1.0s)
+K=5 r=2: 36363179 states (7.5s)
+K=5 r=3: 22429209 states (3.3s)
+K=5 r=4: 13511826 states (2.1s)
+K=5 r=5: 7931206 states (1.2s)
+K=5 r=6: 4524363 states (0.7s)
+K=5 r=7: 2500370 states (0.4s)
+K=5 r=8: 1334113 states (0.2s)
+K=5 r=9: 684336 states (0.1s)
+K=5 r=10: 335945 states (0.1s)
+K=5 r=11: 156884 states (0.1s)
+K=5 r=12: 69303 states (0.0s)
+K=5 r=13: 28704 states (0.0s)
+K=5 r=14: 11081 states (0.0s)
+K=5 r=15: 3936 states (0.0s)
+K=5 r=16: 1287 states (0.0s)
+K=5 r=17: 379 states (0.0s)
+K=5 r=18: 106 states (0.0s)
+K=5 r=19: 26 states (0.0s)
+K=5 r=20: 7 states (0.0s)
+K=5 r=21: 2 states (0.0s)
+K=5 r=22: 1 states (0.0s)
+K=5 Nmax=22 solved in 29.7s (rss 1729 MB)
+K=5 N=1 strategy: 3 nodes
+K=5 N=1 extracted (0.0s)
+K=5 N=2 strategy: 7 nodes
+K=5 N=2 extracted (0.0s)
+K=5 N=3 strategy: 15 nodes
+K=5 N=3 extracted (0.0s)
+K=5 N=4 strategy: 31 nodes
+K=5 N=4 extracted (0.0s)
+K=5 N=5 strategy: 63 nodes
+K=5 N=5 extracted (0.0s)
+K=5 N=6 strategy: 103 nodes
+K=5 N=6 extracted (0.0s)
+K=5 N=7 strategy: 163 nodes
+K=5 N=7 extracted (0.0s)
+K=5 N=8 strategy: 271 nodes
+K=5 N=8 extracted (0.0s)
+K=5 N=9 strategy: 683 nodes
+K=5 N=9 extracted (0.0s)
+K=5 N=10 strategy: 999 nodes
+K=5 N=10 extracted (0.0s)
+K=5 N=11 strategy: 1803 nodes
+K=5 N=11 extracted (0.0s)
+K=5 N=12 strategy: 2694 nodes
+K=5 N=12 extracted (0.0s)
+K=5 N=13 strategy: 3987 nodes
+K=5 N=13 extracted (0.1s)
+K=5 N=14 strategy: 7339 nodes
+K=5 N=14 extracted (0.1s)
+K=5 N=15 strategy: 13015 nodes
+K=5 N=15 extracted (0.1s)
+K=5 N=16 strategy: 21995 nodes
+K=5 N=16 extracted (0.1s)
+K=5 N=17 strategy: 30135 nodes
+K=5 N=17 extracted (0.1s)
+K=5 N=18 strategy: 45587 nodes
+K=5 N=18 extracted (0.2s)
+K=5 N=19 strategy: 59789 nodes
+K=5 N=19 extracted (0.2s)
+K=5 N=20 strategy: 113167 nodes
+K=5 N=20 extracted (0.3s)
+K=5 N=21 strategy: 144185 nodes
+K=5 N=21 extracted (0.4s)
+K=5 N=22 strategy: 318489 nodes
+K=5 N=22 extracted (0.9s)
+	Command being timed: "./bin/wsolve 5 22 96 results 1 22 1"
+	User time (seconds): 2381.80
+	System time (seconds): 11.12
+	Percent of CPU this job got: 7331%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:32.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1750860
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1042902
+	Voluntary context switches: 19362
+	Involuntary context switches: 34021
+	Swaps: 0
+	File system inputs: 384
+	File system outputs: 47776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

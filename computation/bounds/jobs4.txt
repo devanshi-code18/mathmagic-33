@@ -1,0 +1,18 @@
+W 8 12 bb
+W 8 14 bb 10
+W 9 14 bb 9
+W 10 16 bb 8
+W 9 16 bb 8
+W 10 14 bb 8
+W 8 16 bb 9
+W 8 13 restr 3
+W 8 14 restr 3
+W 8 16 restr 3
+W 9 12 restr 3
+W 9 14 restr 3
+W 9 16 restr 3
+W 10 14 restr 3
+W 10 16 restr 3
+W 8 14 restr 4
+W 9 12 restr 4
+W 10 12 restr 4

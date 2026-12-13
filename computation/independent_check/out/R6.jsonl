@@ -1,0 +1,10 @@
+{"obj": "R", "K": 6, "N": 0, "num": 1, "den": 720, "value": "1/720", "dec": "0.0013888889", "friedman": "1/720", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 6, "N": 1, "num": 4, "den": 2160, "value": "1/540", "dec": "0.0018518519", "friedman": "1/540", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 6, "N": 2, "num": 16, "den": 6480, "value": "1/405", "dec": "0.0024691358", "friedman": "1/405", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 6, "N": 3, "num": 64, "den": 19440, "value": "4/1215", "dec": "0.0032921811", "friedman": "4/1215", "cmp": "equal", "states": 1, "canon_calls": 1, "secs": 0.02}
+{"obj": "R", "K": 6, "N": 4, "num": 256, "den": 58320, "value": "16/3645", "dec": "0.0043895748", "friedman": "16/3645", "cmp": "equal", "states": 3, "canon_calls": 32, "secs": 0.03}
+{"obj": "R", "K": 6, "N": 5, "num": 1024, "den": 174960, "value": "64/10935", "dec": "0.0058527663", "friedman": "64/10935", "cmp": "equal", "states": 10, "canon_calls": 93, "secs": 0.09}
+{"obj": "R", "K": 6, "N": 6, "num": 4096, "den": 524880, "value": "256/32805", "dec": "0.0078036885", "friedman": "256/32805", "cmp": "equal", "states": 34, "canon_calls": 304, "secs": 0.27}
+{"obj": "R", "K": 6, "N": 7, "num": 16384, "den": 1574640, "value": "1024/98415", "dec": "0.0104049179", "friedman": "1024/98415", "cmp": "equal", "states": 138, "canon_calls": 1025, "secs": 1.22}
+{"obj": "R", "K": 6, "N": 8, "num": 65536, "den": 4723920, "value": "4096/295245", "dec": "0.0138732239", "friedman": null, "cmp": "n/a", "states": 585, "canon_calls": 4146, "secs": 5.39}
+{"obj": "R", "K": 6, "N": 9, "num": 262144, "den": 14171760, "value": "16384/885735", "dec": "0.0184976319", "friedman": null, "cmp": "n/a", "states": 2641, "canon_calls": 17557, "secs": 28.26}

@@ -1,0 +1,191 @@
+K=4 gen G[1]: 1 states (0.0s, rss 2 MB)
+K=4 gen G[2]: 5 states (0.0s, rss 2 MB)
+K=4 gen G[3]: 16 states (0.0s, rss 2 MB)
+K=4 gen G[4]: 44 states (0.0s, rss 2 MB)
+K=4 gen G[5]: 105 states (0.0s, rss 2 MB)
+K=4 gen G[6]: 236 states (0.0s, rss 2 MB)
+K=4 gen G[7]: 464 states (0.0s, rss 2 MB)
+K=4 gen G[8]: 863 states (0.0s, rss 2 MB)
+K=4 gen G[9]: 1501 states (0.0s, rss 2 MB)
+K=4 gen G[10]: 2475 states (0.0s, rss 2 MB)
+K=4 gen G[11]: 3908 states (0.0s, rss 2 MB)
+K=4 gen G[12]: 5962 states (0.0s, rss 3 MB)
+K=4 gen G[13]: 8785 states (0.0s, rss 3 MB)
+K=4 gen G[14]: 12618 states (0.0s, rss 3 MB)
+K=4 gen G[15]: 17692 states (0.0s, rss 3 MB)
+K=4 gen G[16]: 24285 states (0.0s, rss 4 MB)
+K=4 gen G[17]: 32721 states (0.0s, rss 5 MB)
+K=4 gen G[18]: 43385 states (0.0s, rss 5 MB)
+K=4 gen G[19]: 56644 states (0.0s, rss 7 MB)
+K=4 gen G[20]: 73000 states (0.0s, rss 8 MB)
+K=4 gen G[21]: 92941 states (0.0s, rss 10 MB)
+K=4 gen G[22]: 117024 states (0.1s, rss 13 MB)
+K=4 gen G[23]: 145872 states (0.1s, rss 16 MB)
+K=4 gen G[24]: 180187 states (0.1s, rss 20 MB)
+K=4 gen G[25]: 220649 states (0.1s, rss 24 MB)
+K=4 gen G[26]: 268119 states (0.1s, rss 30 MB)
+K=4 gen G[27]: 323440 states (0.1s, rss 37 MB)
+K=4 gen G[28]: 387542 states (0.2s, rss 45 MB)
+K=4 gen G[29]: 461441 states (0.2s, rss 54 MB)
+K=4 gen G[30]: 546254 states (0.2s, rss 66 MB)
+K=4 gen G[31]: 643072 states (0.2s, rss 79 MB)
+K=4 gen G[32]: 753209 states (0.3s, rss 95 MB)
+K=4 gen G[33]: 877957 states (0.3s, rss 114 MB)
+K=4 gen G[34]: 1018717 states (0.4s, rss 135 MB)
+K=4 gen G[35]: 1176996 states (0.5s, rss 160 MB)
+K=4 gen G[36]: 1354420 states (0.5s, rss 188 MB)
+K=4 gen G[37]: 1552585 states (0.6s, rss 221 MB)
+K=4 gen G[38]: 1773356 states (0.6s, rss 258 MB)
+K=4 gen G[39]: 2018572 states (0.7s, rss 300 MB)
+K=4 gen G[40]: 2290199 states (0.9s, rss 348 MB)
+K=4 gen G[41]: 2590329 states (1.0s, rss 403 MB)
+K=4 gen G[42]: 2921195 states (1.1s, rss 464 MB)
+K=4 values allocated (rss 2700 MB)
+K=4 r=1: 21998787 states (0.7s)
+K=4 r=2: 21998787 states (2.5s)
+K=4 r=3: 19077592 states (1.8s)
+K=4 r=4: 16487263 states (1.8s)
+K=4 r=5: 14197064 states (1.6s)
+K=4 r=6: 12178492 states (1.3s)
+K=4 r=7: 10405136 states (1.2s)
+K=4 r=8: 8852551 states (1.0s)
+K=4 r=9: 7498131 states (0.9s)
+K=4 r=10: 6321135 states (0.7s)
+K=4 r=11: 5302418 states (0.5s)
+K=4 r=12: 4424461 states (0.4s)
+K=4 r=13: 3671252 states (0.3s)
+K=4 r=14: 3028180 states (0.3s)
+K=4 r=15: 2481926 states (0.3s)
+K=4 r=16: 2020485 states (0.3s)
+K=4 r=17: 1632943 states (0.2s)
+K=4 r=18: 1309503 states (0.2s)
+K=4 r=19: 1041384 states (0.2s)
+K=4 r=20: 820735 states (0.1s)
+K=4 r=21: 640548 states (0.1s)
+K=4 r=22: 494676 states (0.1s)
+K=4 r=23: 377652 states (0.1s)
+K=4 r=24: 284711 states (0.1s)
+K=4 r=25: 211711 states (0.1s)
+K=4 r=26: 155067 states (0.1s)
+K=4 r=27: 111682 states (0.0s)
+K=4 r=28: 78961 states (0.0s)
+K=4 r=29: 54676 states (0.0s)
+K=4 r=30: 36984 states (0.0s)
+K=4 r=31: 24366 states (0.0s)
+K=4 r=32: 15581 states (0.0s)
+K=4 r=33: 9619 states (0.0s)
+K=4 r=34: 5711 states (0.0s)
+K=4 r=35: 3236 states (0.0s)
+K=4 r=36: 1735 states (0.0s)
+K=4 r=37: 872 states (0.0s)
+K=4 r=38: 408 states (0.0s)
+K=4 r=39: 172 states (0.0s)
+K=4 r=40: 67 states (0.0s)
+K=4 r=41: 23 states (0.0s)
+K=4 r=42: 7 states (0.0s)
+K=4 r=43: 2 states (0.0s)
+K=4 r=44: 1 states (0.0s)
+K=4 Nmax=44 solved in 26.4s (rss 3016 MB)
+K=4 N=1 strategy: 3 nodes
+K=4 N=1 extracted (0.0s)
+K=4 N=2 strategy: 7 nodes
+K=4 N=2 extracted (0.0s)
+K=4 N=3 strategy: 15 nodes
+K=4 N=3 extracted (0.0s)
+K=4 N=4 strategy: 31 nodes
+K=4 N=4 extracted (0.0s)
+K=4 N=5 strategy: 51 nodes
+K=4 N=5 extracted (0.0s)
+K=4 N=6 strategy: 101 nodes
+K=4 N=6 extracted (0.0s)
+K=4 N=7 strategy: 179 nodes
+K=4 N=7 extracted (0.0s)
+K=4 N=8 strategy: 299 nodes
+K=4 N=8 extracted (0.0s)
+K=4 N=9 strategy: 407 nodes
+K=4 N=9 extracted (0.0s)
+K=4 N=10 strategy: 719 nodes
+K=4 N=10 extracted (0.0s)
+K=4 N=11 strategy: 1201 nodes
+K=4 N=11 extracted (0.0s)
+K=4 N=12 strategy: 2417 nodes
+K=4 N=12 extracted (0.0s)
+K=4 N=13 strategy: 3399 nodes
+K=4 N=13 extracted (0.0s)
+K=4 N=14 strategy: 6009 nodes
+K=4 N=14 extracted (0.0s)
+K=4 N=15 strategy: 5022 nodes
+K=4 N=15 extracted (0.0s)
+K=4 N=16 strategy: 12411 nodes
+K=4 N=16 extracted (0.1s)
+K=4 N=17 strategy: 6539 nodes
+K=4 N=17 extracted (0.0s)
+K=4 N=18 strategy: 25839 nodes
+K=4 N=18 extracted (0.1s)
+K=4 N=19 strategy: 8398 nodes
+K=4 N=19 extracted (0.1s)
+K=4 N=20 strategy: 45729 nodes
+K=4 N=20 extracted (0.1s)
+K=4 N=21 strategy: 11151 nodes
+K=4 N=21 extracted (0.1s)
+K=4 N=22 strategy: 81543 nodes
+K=4 N=22 extracted (0.2s)
+K=4 N=23 strategy: 15170 nodes
+K=4 N=23 extracted (0.1s)
+K=4 N=24 strategy: 118797 nodes
+K=4 N=24 extracted (0.2s)
+K=4 N=25 strategy: 22003 nodes
+K=4 N=25 extracted (0.1s)
+K=4 N=26 strategy: 151289 nodes
+K=4 N=26 extracted (0.3s)
+K=4 N=27 strategy: 80252 nodes
+K=4 N=27 extracted (0.2s)
+K=4 N=28 strategy: 211777 nodes
+K=4 N=28 extracted (0.4s)
+K=4 N=29 strategy: 116289 nodes
+K=4 N=29 extracted (0.2s)
+K=4 N=30 strategy: 340141 nodes
+K=4 N=30 extracted (0.7s)
+K=4 N=31 strategy: 202536 nodes
+K=4 N=31 extracted (0.5s)
+K=4 N=32 strategy: 559397 nodes
+K=4 N=32 extracted (1.1s)
+K=4 N=33 strategy: 239871 nodes
+K=4 N=33 extracted (0.6s)
+K=4 N=34 strategy: 872309 nodes
+K=4 N=34 extracted (1.9s)
+K=4 N=35 strategy: 286052 nodes
+K=4 N=35 extracted (0.6s)
+K=4 N=36 strategy: 1244959 nodes
+K=4 N=36 extracted (2.1s)
+K=4 N=37 strategy: 356093 nodes
+K=4 N=37 extracted (0.6s)
+K=4 N=38 strategy: 1851411 nodes
+K=4 N=38 extracted (3.9s)
+K=4 N=39 strategy: 471310 nodes
+K=4 N=39 extracted (1.1s)
+K=4 N=40 strategy: 2753510 nodes
+K=4 N=40 extracted (7.1s)
+	Command being timed: "./bin/wsolve 4 44 64 results 1 40 1"
+	User time (seconds): 1366.43
+	System time (seconds): 47.39
+	Percent of CPU this job got: 2866%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3594596
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3986820
+	Voluntary context switches: 44040
+	Involuntary context switches: 39852
+	Swaps: 0
+	File system inputs: 160
+	File system outputs: 456224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

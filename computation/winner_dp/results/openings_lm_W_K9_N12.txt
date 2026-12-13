@@ -1,0 +1,7 @@
+K=9 N=12
+  depth 1 d=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: AC AD AE AF AG AH AI CD CE CF CG CH CI DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI
+  depth 1 d=[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: BC BD BE BF BG BH BI CD CE CF CG CH CI DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI
+  depth 2 d=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI
+  depth 2 d=[-1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI
+  depth 2 d=[1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI
+  depth 2 d=[-1,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] optimal: DE DF DG DH DI EF EG EH EI FG FH FI GH GI HI

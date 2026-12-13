@@ -1,0 +1,2 @@
+{"obj": "W", "K": 8, "N": 8, "num": 82736640, "den": 264539520, "value": "76/243", "dec": "0.3127572016", "friedman": null, "cmp": "n/a", "states": 846, "canon_calls": 0, "bottom_states": 684, "secs": 68.3, "engine": "fast", "vl": 2, "nosym": false}
+{"obj": "W", "K": 8, "N": 9, "num": 261273600, "den": 793618560, "value": "80/243", "dec": "0.3292181070", "friedman": null, "cmp": "n/a", "states": 4962, "canon_calls": 0, "bottom_states": 4116, "secs": 409.19, "engine": "fast", "vl": 2, "nosym": false}

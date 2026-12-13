@@ -1,0 +1,12 @@
+\begin{definition}[$g(K)$]
+A game is \emph{redundant} if its two players are already ordered by the transitive closure of the earlier results. $g(K)$ is the largest $n$ such that some strategy plays $n$ games without a redundant game on any branch. Equivalently (and this is the form used in the proofs): $n$ more games can be played non-redundantly from a set $E$ of orders consistent with the results if $n=0$ and $E\ne\emptyset$, or some pair $i,j$ splits $E$ into two parts from each of which $n-1$ more games can be played non-redundantly; $g(K)$ is the largest $n$ for which this holds from the set of all $K!$ orders.
+\end{definition}
+
+\begin{theorem}[the ranking ceiling]\label{thm:bound}
+(i) For $\frac12\le p\le1$, every $K$, $N$ and every strategy, $\mathrm{success}_R\le(2p)^N/K!$; at $p=2/3$ this is $(4/3)^N/K!$.
+(ii) For $\frac12<p\le1$, the optimum equals this ceiling, $\PR(K,N)=(2p)^N/K!$, if and only if $N\le g(K)$; equivalently, some strategy of horizon $N$ attains $(2p)^N/K!$ iff $N\le g(K)$.
+(iii) $2^{g(K)}\le K!$.
+\end{theorem}
+\begin{proof}
+(i) Each leaf contributes at most $\frac1{K!}\max_\sigma\Pr[\omega\mid\sigma]\le\frac1{K!}p^N$, and there are $2^N$ leaves. (ii) Equality needs, at every leaf, some order with no upsets, i.e.\ every leaf's results consistent with some order. If on some branch a game is played whose result is implied by earlier results, the opposite result closes a cycle, every leaf below has at least one upset for every order, and the inequality is strict because $q<p$. Conversely, if no game on any branch is redundant, every leaf is consistent with some order and the ceiling is attained. Such a strategy of horizon $N$ exists iff $N\le g(K)$. (iii) A strategy that plays $g(K)$ non-redundant games has $2^{g(K)}$ leaves with pairwise disjoint, nonempty sets of consistent orders.
+\end{proof}

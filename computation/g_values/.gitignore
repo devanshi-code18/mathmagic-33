@@ -1,0 +1,11 @@
+gsearch
+gsearch2
+gsearch3
+gbig
+gbig2
+gpar
+gpar2
+vcheck
+certs/g1[3-9].*
+certs/g17_*
+*.o

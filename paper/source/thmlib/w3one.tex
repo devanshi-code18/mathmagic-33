@@ -1,0 +1,6 @@
+\begin{theorem}[three players: all optimal last games]\label{thm:w3one}
+Let $K=3$ and $\frac12<p<1$. At any position with one game left, let $W_y$ be the (unnormalised) probability that $y$ is the best player, $W_{\max}=\max_yW_y$, and $M_2$ the largest value of $W_y+W_z$ over pairs $y\ne z$. A game $\{i,j\}$ is an optimal last game if and only if $pM_2\le W_{\max}$ (and then every game is optimal) or $W_i+W_j=M_2$.
+\end{theorem}
+\begin{proof}[Proof outline]
+By Theorem~\ref{thm:last}, the best value with one game left is $\max(W_a,\,p(W_a+W_b))$, where $a$ and $b$ are the two likeliest champions, so $M_2=W_a+W_b$. If $pM_2\le W_{\max}$, every game is worth at least $W_a$ (keep guessing $a$) and at most $\max(W_a,pM_2)=W_a$. Otherwise the optimum is $pM_2$; a game $\{i,j\}$ is worth at most $p(W_i+W_j)$ when the two outcomes lead to different guesses and at most $W_{\max}<pM_2$ otherwise, so it is optimal only if $W_i+W_j=M_2$, and then it attains $pM_2$ as in Theorem~\ref{thm:last}. The formal proof checks that for three players the bound $p(W_i+W_j)$ is attained exactly when $W_i+W_j=M_2$.
+\end{proof}

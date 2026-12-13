@@ -1,0 +1,70 @@
+'NoisyTournament.LB.k2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.k2_even_eq_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.F2_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.successR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.exists_successR_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.isOptimalR_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.two_pow_gNR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.lastGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.knockout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.knockout_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.checkPos_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.checkNeg_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.count_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.gValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g10_pos_check._native.native_decide.ax_1_1,
+ g11_neg_check._native.native_decide.ax_1_1,
+ g11_pos_check._native.native_decide.ax_1_1,
+ g12_pos_check._native.native_decide.ax_1_1,
+ g3_pos_check._native.native_decide.ax_1_1,
+ g4_pos_check._native.native_decide.ax_1_1,
+ g5_pos_check._native.native_decide.ax_1_1,
+ g6_pos_check._native.native_decide.ax_1_1,
+ g7_neg_check._native.native_decide.ax_1_1,
+ g7_pos_check._native.native_decide.ax_1_1,
+ g8_neg_check._native.native_decide.ax_1_1,
+ g8_pos_check._native.native_decide.ax_1_1,
+ g9_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.LB.GCert.g13_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g13_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.LB.gNR_eq_notes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.nonredundant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.g13_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g13_neg_chunk_0._native.native_decide.ax_1_1,
+ g13_neg_chunk_1._native.native_decide.ax_1_1,
+ g13_neg_chunk_2._native.native_decide.ax_1_1,
+ g13_neg_chunk_3._native.native_decide.ax_1_1,
+ g13_neg_chunk_4._native.native_decide.ax_1_1,
+ g13_neg_chunk_5._native.native_decide.ax_1_1,
+ g13_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.LB.GCert.gValues_2_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g10_pos_check._native.native_decide.ax_1_1,
+ g11_neg_check._native.native_decide.ax_1_1,
+ g11_pos_check._native.native_decide.ax_1_1,
+ g12_pos_check._native.native_decide.ax_1_1,
+ g13_neg_chunk_0._native.native_decide.ax_1_1,
+ g13_neg_chunk_1._native.native_decide.ax_1_1,
+ g13_neg_chunk_2._native.native_decide.ax_1_1,
+ g13_neg_chunk_3._native.native_decide.ax_1_1,
+ g13_neg_chunk_4._native.native_decide.ax_1_1,
+ g13_neg_chunk_5._native.native_decide.ax_1_1,
+ g13_pos_check._native.native_decide.ax_1_1,
+ g3_pos_check._native.native_decide.ax_1_1,
+ g4_pos_check._native.native_decide.ax_1_1,
+ g5_pos_check._native.native_decide.ax_1_1,
+ g6_pos_check._native.native_decide.ax_1_1,
+ g7_neg_check._native.native_decide.ax_1_1,
+ g7_pos_check._native.native_decide.ax_1_1,
+ g8_neg_check._native.native_decide.ax_1_1,
+ g8_pos_check._native.native_decide.ax_1_1,
+ g9_pos_check._native.native_decide.ax_1_1]
+'NoisyTournament.LB.GCert.negChunksMod_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.countA_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]

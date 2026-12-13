@@ -1,0 +1,439 @@
+\begin{theorem}[exactly $N$ or at most $N$ games]\label{thm:atmost}
+For $K\ge2$, every $p$ and either objective, the optimum over strategies of exactly $N$ games equals the optimum over strategies of at most $N$ games. So Friedman's ``tournament of $N$ games'' means the same in either reading.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.isOptimal_atMost}, \nolinkurl{exists_depth_eq}, \nolinkurl{success_pad} in \nolinkurl{AtMost.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+A strategy of depth less than $N$ can be padded with extra games whose results are ignored, keeping every guess, and this does not change its success; conversely a depth-$N$ strategy is one of depth at most $N$.
+\end{proof}
+
+
+\begin{theorem}[dynamic programming]\label{thm:dp}
+Let $K\ge2$ and $N\ge0$. (i) For every $p$ and either objective, the optimum over all strategies of horizon $N$ equals $\frac1{K!}$ times the value of the Bellman recursion: at a leaf, the best guess's total $\sum_\sigma[\text{correct}]\cdot\Pr[\text{results}\mid\sigma]$; at a node, the maximum over games of the sum over the two outcomes. (ii) For $p\in[0,1]$ the same recursion can be run on net-result states $d_{ij}=\#(i\text{ beat }j)-\#(j\text{ beat }i)$. (iii) At $p=2/3$, $\PR(K,N)$ and $\PW(K,N)$ equal $h_N(0)/(K!\,3^N)$, where $h$ is an integer recursion on net-result states (leaf: $\max_g\sum_{\sigma\text{ correct for }g}2^{a_\sigma(d)}$ with $a_\sigma(d)$ the number of games won by the better player in $\sigma$; each game contributes a factor $2$ or $1$), and $h$ is invariant under relabelling the players.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{isOptimal_dp}, \nolinkurl{isOptimalR_dp}, \nolinkurl{isOptimalW_dp} in \nolinkurl{Bellman.lean}; \nolinkurl{isOptimal_netDP}, \nolinkurl{isOptimal_hDP} in \nolinkurl{NetDP.lean}; \nolinkurl{hDP_relabel_R}, \nolinkurl{hDP_relabel_W} in \nolinkurl{Invariance.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+(i) A strategy is a game at the root followed by two strategies of horizon $N-1$, one for each outcome, chosen independently; its success is the sum of their contributions, so the best total is the maximum over the root game of the sum of the two best sub-totals, and at depth $0$ the best guess is chosen leafwise. (ii) The probability of a result sequence given $\sigma$ is $p^{N-u_\sigma}q^{u_\sigma}$, where $u_\sigma$, the number of upsets, depends only on the net results of the pairs; so every leaf value, and by induction every value of the recursion, depends only on $d$. (iii) At $p=2/3$ multiply by $3^N$: each game contributes $2$ if won by the better player and $1$ otherwise, so all values are integers; relabelling the players permutes the orders and preserves every leaf value.
+\end{proof}
+
+
+\begin{theorem}[volume bound]\label{thm:vb}
+Let $\frac12\le p\le1$. For every strategy of horizon $N$:
+$\mathrm{success}_R\le\frac1{K!}\,T_N\big(K!\big)$ and $\mathrm{success}_W\le\frac{(K-1)!}{K!}\,T_N\big(K\big)$, where $T_N(M)$ is the sum of the $2^N$ largest elements of the multiset containing $M\binom Nj$ copies of $p^{N-j}q^j$ for $j=0,\dots,N$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{vb_R}, \nolinkurl{vb_W} in \nolinkurl{VolumeBound.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+For each order $\sigma$, exactly $\binom Nj$ of the $2^N$ leaves have $j$ upsets for $\sigma$ (at every node one child adds an upset for $\sigma$). Ranking: the success is $\frac1{K!}\sum_\ell\max_\sigma\Pr[\ell\mid\sigma]$, a sum of $2^N$ values $\Pr[\ell\mid\sigma_\ell]$ taken at distinct leaves, hence at distinct pairs (leaf, order), from the multiset of all $K!\cdot2^N$ values; it is at most the sum of the $2^N$ largest. Winner: split the orders into $(K-1)!$ classes of $K$ orders, each class containing one order with each player on top. Then $\max_x\sum_{\sigma:\,\mathrm{top}=x}\Pr[\ell\mid\sigma]\le\sum_{\text{classes }c}\max_{\sigma\in c}\Pr[\ell\mid\sigma]$, and for each class the argument for ranking, applied to its $K$ orders, bounds $\sum_\ell\max_{\sigma\in c}\Pr[\ell\mid\sigma]$ by $T_N(K)$.
+\end{proof}
+
+
+\begin{theorem}[Friedman's ranking table]\label{thm:friedmanR}
+At $p=2/3$, for $K=2,\dots,6$ and $N=0,\dots,7$, the optimum $\PR(K,N)$ is the value in Table~\ref{tab:verR}. These are exactly the 40 values in Friedman's ranking table; each is optimal.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.Tables.optR_K_N} with table checks \nolinkurl{Tables.hDP_RK_0_7} in \nolinkurl{Tables/R2.lean}, \dots, \nolinkurl{Tables/R6.lean}; checker soundness \nolinkurl{Impl.verifyRoots_sound}, \nolinkurl{Impl.checkTables_sound} in \nolinkurl{Checker.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}
+By Theorem~\ref{thm:dp}(iii), $\PR(K,N)=h_N(0)/(K!\,3^N)$. A table checker, proved sound in the kernel, accepts precomputed tables of the integer recursion $h$ (over relabelling classes of net-result states) for $K=2,\dots,6$ and all $N\le7$ and confirms the root values; the check of the tables is run by compiled code.
+\end{proof}
+
+
+\begin{theorem}[Friedman's winner table]\label{thm:friedmanW}
+At $p=2/3$, for $K=2,\dots,7$ and $N=0,\dots,12$, the optimum $\PW(K,N)$ is the value in Table~\ref{tab:verW}. These are exactly the 78 values in Friedman's winner table; each is optimal.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.Tables.optW_K_N} with table checks \nolinkurl{Tables.hDP_WK_0_0}, \nolinkurl{Tables.hDP_WK_1_12} in \nolinkurl{Tables/W2.lean}, \dots, \nolinkurl{Tables/W7z.lean}; the corollary: \nolinkurl{NoisyTournament.Tables.friedmanR_exact}, \nolinkurl{NoisyTournament.Tables.friedmanW_exact} in \nolinkurl{Friedman.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}
+As for Theorem~\ref{thm:friedmanR}, with the winner recursion. For $K=5,6,7$ the tables start from one game left, whose values are given by the last-game rule (Theorem~\ref{thm:last}, in its integer form).
+\end{proof}
+
+\begin{corollary}[all of Friedman's tables]\label{cor:friedman}
+All 118 best-known values in Friedman's two tables are the exact optima at $p=2/3$, over all adaptive strategies of exactly $N$ games.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{thm:friedmanR} and~\ref{thm:friedmanW}.
+\end{proof}
+
+
+\begin{theorem}[explicit optimal strategies]\label{thm:strategies}
+(i) For every fixed strategy $t$ of horizon $N$, $\mathrm{success}(t)$ at $p=2/3$ equals an integer computed by a recursion over the tree of $t$, divided by $K!\,3^N$ (for general $p$, an analogous recursion over net-result states). (ii) For every entry of Friedman's ranking table ($K=2,\dots,6$, $N\le7$) and of his winner table ($K=2,\dots,7$, $N\le12$), an explicit decision tree, written in the players' actual labels, attains the optimal value of that entry.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} (i) \nolinkurl{success_eq_hStratVal}, \nolinkurl{stratVal_eq_netStratVal} in \nolinkurl{StratEval.lean} (kernel-checked); (ii) \nolinkurl{NoisyTournament.Strategies.stratR_K_N}, \nolinkurl{NoisyTournament.Strategies.stratW_K_N} in \nolinkurl{Strategies/R2.lean}, \dots, \nolinkurl{Strategies/W7.lean}, with \nolinkurl{Impl.successR_extract}, \nolinkurl{Impl.successW_extract} in \nolinkurl{Extract.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}
+(i) Sum the leaf contributions over the tree, multiplying by $2$ or $1$ per game as in Theorem~\ref{thm:dp}(iii). (ii) Each tree is read off the verified dynamic-programming tables by choosing an optimal game at every state, and its value is computed exactly by the recursion of (i); a checker proved sound in the kernel confirms that the value equals the optimum, and the computations are run by compiled code.
+\end{proof}
+
+
+\begin{theorem}[verified values beyond Friedman's tables]\label{thm:ext}
+At $p=2/3$ the optimum over all strategies of exactly $N$ games equals the value given in Tables~\ref{tab:extR}--\ref{tab:extW} and Appendix~\ref{app:tables} for ranking with $K=2$, $N\le79$; $K=3$, $N\le100$; $K=4$, $N\le40$; $K=5$, $N\le18$; $K=6$, $N\le14$; $K=7$, $N\le13$; and for the winner with $K=2$, $N\le60$; $K=3$, $N\le62$; $K=4$, $N\le40$; $K=5$, $N\le19$; $K=6$, $N\le15$; $K=7$, $N=13$; $K=8$, $N\le12$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \nolinkurl{Tables/Ext/*.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}
+As for Theorem~\ref{thm:friedmanR}: the sound table checker confirms the root values of the integer recursion of Theorem~\ref{thm:dp}(iii), and the checks are run by compiled code. (The values for $K=2$, both objectives, and for ranking with $K=3$, $N\le40$, are also covered by the kernel-checked Theorems~\ref{thm:k2} and~\ref{thm:k3exact}.)
+\end{proof}
+
+
+\begin{theorem}[two players]\label{thm:k2}
+Let $K=2$, $\frac12\le p\le1$ and $N\ge0$. For ranking and for the winner alike, the optimum is best-of-$N$ with ties split:
+\begin{align*}
+\PR(2,N)=\PW(2,N)&=\sum_{k:\,N<2k\le2N}\binom Nk p^kq^{N-k}+[N\text{ even}]\,\tfrac12\binom N{N/2}(pq)^{N/2}\\
+&=\tfrac12\sum_{k=0}^N\binom Nk\max\big(p^kq^{N-k},\,q^kp^{N-k}\big),
+\end{align*}
+and $\PR(2,2m)=\PR(2,2m-1)$ for every $m\ge1$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.k2_exact}, \nolinkurl{NoisyTournament.LB.F2_closed}, \nolinkurl{NoisyTournament.LB.k2_even_eq_odd} in \nolinkurl{MM33LB/K2.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+There is one pair, so every strategy plays A--B in all $N$ games and differs only in its guesses. A leaf with $k$ wins for A has probability $p^kq^{N-k}$ if A is better and $q^kp^{N-k}$ otherwise; each order has prior $\frac12$, so the best guess at that leaf is worth $\frac12\max(p^kq^{N-k},q^kp^{N-k})$, and there are $\binom Nk$ such leaves. This gives the second formula; the first follows by sorting the terms ($k>N/2$: A is guessed; $k=N/2$: a tie, worth half). For $N=2m$, condition on the first $2m-1$ games: the last game can change the majority decision only from a lead of exactly one, where it either keeps the decision or produces a tie worth $\frac12$ to each side, and the two cases have equal total weight; so $\PR(2,2m)=\PR(2,2m-1)$.
+\end{proof}
+
+
+\begin{definition}[$g(K)$]
+A game is \emph{redundant} if its two players are already ordered by the transitive closure of the earlier results. $g(K)$ is the largest $n$ such that some strategy plays $n$ games without a redundant game on any branch. Equivalently (and this is the form used in the proofs): $n$ more games can be played non-redundantly from a set $E$ of orders consistent with the results if $n=0$ and $E\ne\emptyset$, or some pair $i,j$ splits $E$ into two parts from each of which $n-1$ more games can be played non-redundantly; $g(K)$ is the largest $n$ for which this holds from the set of all $K!$ orders.
+\end{definition}
+
+\begin{theorem}[the ranking ceiling]\label{thm:bound}
+(i) For $\frac12\le p\le1$, every $K$, $N$ and every strategy, $\mathrm{success}_R\le(2p)^N/K!$; at $p=2/3$ this is $(4/3)^N/K!$.
+(ii) For $\frac12<p\le1$, the optimum equals this ceiling, $\PR(K,N)=(2p)^N/K!$, if and only if $N\le g(K)$; equivalently, some strategy of horizon $N$ attains $(2p)^N/K!$ iff $N\le g(K)$.
+(iii) $2^{g(K)}\le K!$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} (i)--(iii) \nolinkurl{NoisyTournament.LB.successR_le}, \nolinkurl{NoisyTournament.LB.isOptimalR_bound_iff}, \nolinkurl{NoisyTournament.LB.exists_successR_eq_iff}, \nolinkurl{NoisyTournament.LB.two_pow_gNR_le} in \nolinkurl{MM33LB/Bound.lean} ($g$ is \nolinkurl{gNR}); \nolinkurl{NoisyTournament.LB.gNR_eq_notes}, \nolinkurl{nonredundant_iff} in \nolinkurl{MM33LB/Closure.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+(i) Each leaf contributes at most $\frac1{K!}\max_\sigma\Pr[\omega\mid\sigma]\le\frac1{K!}p^N$, and there are $2^N$ leaves. (ii) Equality needs, at every leaf, some order with no upsets, i.e.\ every leaf's results consistent with some order. If on some branch a game is played whose result is implied by earlier results, the opposite result closes a cycle, every leaf below has at least one upset for every order, and the inequality is strict because $q<p$. Conversely, if no game on any branch is redundant, every leaf is consistent with some order and the ceiling is attained. Such a strategy of horizon $N$ exists iff $N\le g(K)$. (iii) A strategy that plays $g(K)$ non-redundant games has $2^{g(K)}$ leaves with pairwise disjoint, nonempty sets of consistent orders.
+\end{proof}
+
+
+\begin{theorem}[values of $g$]\label{thm:gvalues}
+$g(K)=1,2,4,6,9,11,14,18,21,24,28,31$ for $K=2,\dots,13$. Hence, by Theorem~\ref{thm:bound}, for $\frac12<p\le1$ the optimal ranking success is exactly $(2p)^N/K!$ for $N\le g(K)$ and strictly smaller for $N>g(K)$, with these values of $g(K)$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.GCert.gValues_2_13}, \nolinkurl{NoisyTournament.LB.GCert.g13_eq} in \nolinkurl{MM33LB/GCert/GValues.lean}; checker soundness \nolinkurl{checkPos_sound}, \nolinkurl{checkNeg_sound}, \nolinkurl{count_eq_card}, \nolinkurl{negChunksMod_sound} (kernel-checked); axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\texttt{native\_decide}); $g(2)$ kernel-checked.}\par
+
+\begin{proof}
+Lower bounds: for each $K$ a certificate describes a strategy that plays $g(K)$ games, none of them redundant, on every branch; a checker proved sound for every input confirms it. Upper bounds: for $K=2,3,4,5,6,9,10,12$ the value equals $\lfloor\log_2K!\rfloor$, and $2^{g(K)}\le K!$ (Theorem~\ref{thm:bound}(iii)) gives $g(K)\le\lfloor\log_2K!\rfloor$. For $K=7,8,11,13$ the value is one less than $\lfloor\log_2K!\rfloor$, and a negative certificate shows that no strategy plays $g(K)+1$ non-redundant games on every branch; for $K=13$ this certificate has $5{,}018{,}032$ entries and is checked in six parts, combined by a kernel-checked theorem. The certificate checks are run by compiled code; $g(2)=1$ is checked entirely in the kernel.
+\end{proof}
+\noindent From these values: $g(K)=\lfloor\log_2K!\rfloor$ for $K=2,\dots,6,9,10,12$, and $g(K)=\lfloor\log_2K!\rfloor-1$ for $K=7,8,11,13$.
+
+
+\begin{theorem}[the last game]\label{thm:last}
+Let $\frac12\le p\le1$, let $w\ge0$ be any weights on the $K!$ orders (for example the posterior after earlier games), and let $\pi_x=\sum_{\sigma:\,x\text{ best in }\sigma}w_\sigma$. Let $a$ have the largest $\pi$, and $b\ne a$ the largest $\pi$ among the other players. With exactly one game left, every strategy has weighted winner success at most $p\pi_a+\max(q\pi_a,p\pi_b)$, and the game $a$ vs $b$ attains it (guess $a$ if $a$ wins; if $b$ wins, guess $a$ when $p\pi_b\le q\pi_a$ and $b$ otherwise).
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.lastGame} in \nolinkurl{MM33LB/LastGame.lean}; integer form at $p=2/3$: \nolinkurl{hDP_W_one} in \nolinkurl{LastGame.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+For a game $(i,j)$ split $\pi_x=A_x+B_x$ according to whether $i$ is above $j$ in the order; then $A_i=\pi_i$, $B_i=0$, $A_j=0$, $B_j=\pi_j$. The best weighted success after this game is $\max_x(pA_x+qB_x)+\max_x(qA_x+pB_x)$, and each term is at most $p\pi_x$. If both maxima are attained at the same $x$ the total is at most $\pi_x\le\pi_a$; otherwise it is at most $p(\pi_{x_1}+\pi_{x_2})\le p(\pi_a+\pi_b)$. For the game $(a,b)$ the first maximum is $p\pi_a$ and the second is $\max(q\pi_a,p\pi_b)$, and $p\pi_a+\max(q\pi_a,p\pi_b)\ge\max(\pi_a,p(\pi_a+\pi_b))$.
+\end{proof}
+
+
+\begin{theorem}[the last game for ranking]\label{thm:lastR}
+Let $K\ge2$ and $p=2/3$. At a position with one game left, give each order $\tau$ the weight $w_\tau=2^{a_\tau}$, where $a_\tau$ is the number of games so far consistent with $\tau$. The best value of the last game (in the units of Theorem~\ref{thm:dp}(iii)) is $\max_{\tau\ne\tau'}\big[2w_\tau+\max(w_\tau,2w_{\tau'})\big]$; it is attained by any game on which a most likely order $\tau$ and a next most likely order $\tau'$ disagree.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.hDP_R_one} in \nolinkurl{RLastGame.lean}, with \nolinkurl{Impl.phiRFast_spec}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+A game multiplies the weight of every order by $2$ in one outcome and by $1$ in the other, and the value of a game is the sum over the two outcomes of the largest new weight. If both maxima are attained by the same order $\sigma$, the value is $3w_\sigma\le3w_\tau$. Otherwise they are attained by distinct orders $\sigma_1,\sigma_2$, and the value is at most $2w_{\sigma_1}+2w_{\sigma_2}\le2w_\tau+2w_{\tau'}$. Both bounds are at most $2w_\tau+\max(w_\tau,2w_{\tau'})$. A game on which $\tau$ and $\tau'$ disagree gives $2w_\tau$ in the outcome favouring $\tau$, and in the other outcome $\max(w_\tau,2w_{\tau'})$, since every other order has new weight at most $2w_{\tau'}$.
+\end{proof}
+
+
+\begin{theorem}[knockout first round]\label{thm:knockout}
+For every $p$ and $m\ge1$, $N\ge m$: $\PW(2m,N)\ge p\cdot\PW(m,N-m)$. More precisely, for every winner strategy $s'$ for $m$ players with $N-m$ games, the strategy ``first round: player $k$ plays player $m+k$ for every $k<m$; then play $s'$ on the $m$ winners'' has winner success exactly $p\cdot\mathrm{success}_W(s')$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{NoisyTournament.LB.knockout_isOptimal}, \nolinkurl{NoisyTournament.LB.knockout} in \nolinkurl{MM33LB/Knockout.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+Relabel so that the first-listed player of each first-round pair won. The joint law of the true order and the results is invariant under permuting the pairs, and so are the events ``every first-listed player won'' and ``the overall best is a first-round winner''. Hence, given the first-round results and that the best player won its game, the relative order of the $m$ winners is uniform over the $m!$ orders, and the later games among winners depend only on that relative order. The best player wins its first game with probability $p$, and then $s'$ names it with probability $\mathrm{success}_W(s')$; if it lost, it is not among the winners and the guess is wrong. Taking $s'$ optimal gives the inequality.
+\end{proof}
+
+
+\begin{definition}[margin]\label{def:margin}
+For a state (the results so far) and an order $\sigma$ let $S_\sigma$ be the number of games consistent with $\sigma$ minus the number inconsistent with it. The \emph{margin} of a game $\{i,j\}$ is $\big|\max_{\sigma:\,i\text{ above }j}S_\sigma-\max_{\sigma:\,j\text{ above }i}S_\sigma\big|$. It is $0$ iff two most likely orders disagree on $\{i,j\}$; otherwise it is twice the upset gap between the leading order and the best order that ranks $i,j$ the other way. (It is not the head-to-head record $|d_{ij}|$.)
+\end{definition}
+
+\begin{theorem}[three-player ranking: chase the runner-up]\label{thm:k3}
+Let $K=3$ and $\frac12<p<1$. For every horizon $N$, every strategy that plays a game of minimum margin at every node (with any tie-breaking) and guesses a most likely order at every leaf is optimal: its success is $\PR(3,N)$. Such a strategy exists for every $N$, and its tree does not depend on $p$. More generally, at every state, for every number of games left and every leaf payoff that is a nondecreasing function of $S^*=\max_\sigma S_\sigma$ (for example the probability of a correct guess, or being correct whenever the true order has at most $e$ upsets, for any $e$), a minimum-margin game followed by the minimum-margin strategy is at least as good as every strategy.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.k3_minMargin_optimal}, \nolinkurl{MM33K3.k3_minMargin_exists}, \nolinkurl{MM33K3.k3_isOptimalR}, \nolinkurl{MM33K3.k3_minMargin_optimal_state} in \nolinkurl{MM33LD/Thm6.lean}, with \nolinkurl{MM33K3.relaxed_opt}, \nolinkurl{MM33K3.VT_eq_VR}, \nolinkurl{MM33K3.true_opt}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+Write $D_\sigma=(S^*-S_\sigma)/2$ for the upset excess of $\sigma$ over the leading orders. The six orders form a hexagon in which neighbours differ by one adjacent swap; a game splits it into two arcs of three, and its result adds $1$ to $D$ on the losing arc (then $D$ is renormalised to minimum $0$). By the remark in the definition, a game has minimum margin iff it separates two leaders, or a leader from a closest rival.
+
+\emph{Lemma A.} If $P$ has minimum margin at $d$ and $P'$ does not, then $P$ has minimum margin in both children $d\pm e_{P'}$. Indeed, if the minimum margin is $0$, $P$ separates two leaders and all leaders lie on one side of $P'$; whichever side wins, those two leaders remain leaders. If it is positive, there is a unique leader $v_0$ whose runners-up $W$ (excess $m$) all lie on $v_0$'s side of $P'$, so the far side has excess at least $m+1$; after either result $W$ is still contained in the runner-up set at excess $m$, and $P$ still separates $v_0$ from an element of $W$.
+
+\emph{Lemma B.} If $P\ne P'$ both have minimum margin, then either $P$ has minimum margin in both children of $P'$, or a symmetry of the problem fixing $d$ (a relabelling of the players, possibly composed with reversing every order) maps $P'$ to $P$, so that $V(P)=V(P')$. This is a finite case analysis on the shape of the excesses around a leader $v_0$, written $(0,x,x+L,x+y+L,y+L,y)$ along the hexagon: the cases $L>0,\ L=0,\ L<0$, each with $x<y$, $x=y$ or $x>y$, and the tie cases with two, three or six leaders. In each case one checks which games have minimum margin and either follows the runner-up set into both children or exhibits the symmetry.
+
+\emph{Induction on the number $r$ of games left.} For $r=1$ a game separating two leaders gives both children $S^*+1$, any other game gives $S^*+1$ and $S^*-1$, so the minimum-margin games are optimal for any nondecreasing payoff. For $r\ge2$ let $P$ have minimum margin and $P''\ne P$ be optimal. Unless $V(P)=V(P'')$ by symmetry, $P$ has minimum margin in both children of $P''$ (Lemma A or B) and is optimal there by induction. Playing $P''$ then $P$ reaches the same four grandchildren, with the same weights, as playing $P$ then $P''$, so $V(P'')\le V(P)$. The tree of a minimum-margin strategy depends only on the results, never on $p$.
+\end{proof}
+
+
+\begin{theorem}[three players: exact values]\label{thm:k3exact}
+Let $K=3$. For a state, let $x\ge y\ge z\ge0$ be the sorted absolute values of $S_\sigma$ over one order $\sigma$ from each pair of mutually reversed orders (all three have the parity of the number of games played). For every leaf payoff $\psi$ that is a nondecreasing function of $S^*=x$, the optimal value $F_r$ with $r$ games left satisfies
+\[
+F_0(x,y,z)=\psi(x),\qquad F_{r+1}(x,y,z)=F_r\big(\mathrm{sort}\,|(x+1,\,y-1,\,z-1)|\big)+F_r\big(\mathrm{sort}\,|(x-1,\,y+1,\,z+1)|\big),
+\]
+where $|\cdot|$ takes absolute values and sort orders decreasingly. Consequently, for every $N$ and every $\frac12<p<1$,
+\[
+\PR(3,N)=\frac16\sum_{j=0}^Nc_N(j)\,p^{N-j}(1-p)^j ,
+\]
+where $c_N(j)$ is the number of the $2^N$ leaves of this process, started at $(0,0,0)$, whose leading order has exactly $j$ upsets: integers that do not depend on $p$, so one polynomial gives the optimum for every $p$. At $p=2/3$ the optimum is an explicit integer divided by $6\cdot3^N$, evaluated in the kernel for $N\le40$ (Table~\ref{tab:k3R} and Appendix~\ref{app:tables}); for example $\PR(3,9)=29792/59049\approx50.45\%$ and $\PR(3,20)=7305656320/10460353203$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.VR_Dsum} in \nolinkurl{MM33LD/DProcess.lean}; \nolinkurl{MM33K3.optR3_poly}, \nolinkurl{MM33K3.optR3_eq_Dsum}, \nolinkurl{MM33K3.optR3_two_thirds}; \nolinkurl{MM33K3.k3_table}, \nolinkurl{MM33K3.numer_table} and \nolinkurl{MM33K3.k3R_0}, \dots, \nolinkurl{MM33K3.k3R_20} in \nolinkurl{MM33LD/Table.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} (\nolinkurl{numer_table}: \nolinkurl{propext} only); kernel-checked.}\par
+
+\begin{proof}
+Relax the game: besides the three games allow the fourth split that puts the three orders $\{v_0,v_2,v_4\}$ of the hexagon on one side; then a move puts one order of each reversed pair on each side, and each result moves every $S_\sigma$ by $\pm1$. Lemma~A of Theorem~\ref{thm:k3} holds verbatim, and Lemma~B holds by five cases in the sorted coordinates ($x>y>z$; $x>y=z>0$; $x=y>z$; $x=y=z>0$; $y=z=0$), with symmetries the permutations and sign changes of the three coordinates; so every minimum-margin split is optimal in the relaxed game. A runner-up separated from the leader by the fourth split is also separated by a real game, so a real minimum-margin game is optimal in the relaxed game, and the relaxed optimum equals the true optimum. The displayed recursion is the relaxed split that puts the two largest coordinates on opposite sides and the third with the second: it separates the leader from a runner-up (or two co-leaders), so it has minimum margin and is optimal. A leaf with final $x=N-2j$ has weight $p^{N-j}q^j$, and the uniform prior contributes $\frac16$. For $N\le40$ the integers at $p=2/3$ are evaluated by the kernel.
+\end{proof}
+
+
+\begin{theorem}[three players: the zero-loss threshold]\label{thm:k3zero}
+Let $c_N(j)$ be the coefficients of Theorem~\ref{thm:k3exact}. For all $N$ and $j\le N$: $c_N(j)\le6\binom Nj$, with equality if and only if $3j+3\le N$. In words: the optimal three-player schedule ranks correctly every result sequence in which the true order has at most $\lfloor(N-3)/3\rfloor$ upsets, and this threshold is exact.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.k3_zero_loss_iff}, \nolinkurl{MM33K3.cK_le}, \nolinkurl{MM33K3.mid_bound} in \nolinkurl{MM33LD/Threshold.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+For each of the six orders exactly $\binom Nj$ of the $2^N$ leaves have $j$ upsets for it, so $6\binom Nj$ counts the pairs (order, result sequence) with exactly $j$ upsets, and $c_N(j)$ counts those decoded correctly; hence $c_N(j)\le6\binom Nj$. Equality means every such pair is decoded correctly. In the coordinates of the current leader let $a\le C$ be the two adjacent margins and $R$ the outer one; a minimum-margin schedule plays the pair with margin $a$, and the runner-up has $S=Q:=C+R-a$. The potential $\Phi=3(C+R)-a-4+2[C=a]+2[R=0]$ starts at $0$ and rises by at most $1$ per game (checking the five move types), so $3Q\le t+4$ after $t$ games and the runner-up has at least $(t-2)/3$ upsets. If $3j+3\le N$, a true order with $j$ upsets has fewer than $(N-2)/3$ and is the unique leader. For the converse the formal proof counts the leaves of the recursion of Theorem~\ref{thm:k3exact} (a walk-counting identity) and shows $c_N(j)<6\binom Nj$ whenever $3j+3>N$; for $j=\lfloor N/3\rfloor$ this is witnessed by a path on which the runner-up has exactly $\lfloor N/3\rfloor$ upsets.
+\end{proof}
+
+
+\begin{theorem}[three players: every extra game helps]\label{thm:k3mono}
+Let $K=3$ and $\frac12<p<1$. For every $N$: $\PR(3,N)<\PR(3,N+1)$ and $\PW(3,N)<\PW(3,N+1)$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.optR3_strictMono}, \nolinkurl{MM33K3.k3_optimum_strictMono} in \nolinkurl{MM33LD/Mono.lean}; \nolinkurl{MM33K3.w3_strictMono} in \nolinkurl{MM33LD/W7.lean}, with \nolinkurl{SW_step}, \nolinkurl{exists_SW_path}, \nolinkurl{good_leaf}, \nolinkurl{NoisyTournament.successW_append}, \nolinkurl{Strategy.appendGame}, \nolinkurl{Strategy.withGuess} in \nolinkurl{WBasic.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+Take an optimal strategy with $N$ games and append one game at every leaf, keeping the old guess when that game does not help. At a leaf with results $\ell$ and weights $w_\sigma=\Pr[\ell\mid\sigma]$, playing one more game and then guessing optimally gives at least the old leaf value, because for any guess $g$ the two outcomes split $\sum_{\sigma\text{ correct for }g}w_\sigma$ into two parts. So the value never drops, and it suffices to find, on every optimal strategy, a leaf reached with positive probability at which some extra game strictly helps. Ranking: at a leaf where two orders tie for the lead, the game separating them multiplies the leaf value by $2p>1$; the formal proof follows a path of results along which the minimum-margin strategy (optimal by Theorem~\ref{thm:k3}) ends in such a tie. Winner: by the last-game rule (Theorem~\ref{thm:last}) an extra game strictly helps exactly when $p\pi_b>q\pi_a$ for the two likeliest champions $a,b$, and the formal proof exhibits, for every strategy, a path of results ending at such a leaf. (The arguments follow the hand proofs written for this problem; for $K=2$ the statement fails, since $\PR(2,2m)=\PR(2,2m-1)$.)
+\end{proof}
+
+
+\begin{theorem}[three players: all optimal last games]\label{thm:w3one}
+Let $K=3$ and $\frac12<p<1$. At any position with one game left, let $W_y$ be the (unnormalised) probability that $y$ is the best player, $W_{\max}=\max_yW_y$, and $M_2$ the largest value of $W_y+W_z$ over pairs $y\ne z$. A game $\{i,j\}$ is an optimal last game if and only if $pM_2\le W_{\max}$ (and then every game is optimal) or $W_i+W_j=M_2$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.w3_oneGame} in \nolinkurl{MM33LD/W2.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}[Proof outline]
+By Theorem~\ref{thm:last}, the best value with one game left is $\max(W_a,\,p(W_a+W_b))$, where $a$ and $b$ are the two likeliest champions, so $M_2=W_a+W_b$. If $pM_2\le W_{\max}$, every game is worth at least $W_a$ (keep guessing $a$) and at most $\max(W_a,pM_2)=W_a$. Otherwise the optimum is $pM_2$; a game $\{i,j\}$ is worth at most $p(W_i+W_j)$ when the two outcomes lead to different guesses and at most $W_{\max}<pM_2$ otherwise, so it is optimal only if $W_i+W_j=M_2$, and then it attains $pM_2$ as in Theorem~\ref{thm:last}. The formal proof checks that for three players the bound $p(W_i+W_j)$ is attained exactly when $W_i+W_j=M_2$.
+\end{proof}
+
+
+\begin{theorem}[three players: for $p\ge2/3$ the end of the tournament does not depend on $p$]\label{thm:w3guess}
+Let $K=3$ and $\frac23\le p<1$. After any results, for each player $x$ let $u_x\le u'_x$ be the numbers of upsets of the two orders that put $x$ on top.
+(i) $x$ is strictly more likely than $y$ to be the best player if and only if $(u_x,u'_x)$ is lexicographically smaller than $(u_y,u'_y)$. Consequently, guessing a player with the lexicographically smallest pair is never worse than any other guess, and some optimal winner strategy uses this guess at every leaf.
+(ii) With one game left, the set of optimal last games is the same for every $p\in[\frac23,1)$, at every position of every strategy; it is determined by the upset counts alone.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} (i) \nolinkurl{MM33K3.w3_postW_lt_iff}, \nolinkurl{MM33K3.w3_lexGuess_better}, \nolinkurl{MM33K3.w3_lexGuess_optimal}, \nolinkurl{MM33K3.sum2_lt_iff} in \nolinkurl{MM33LD/W3.lean}; (ii) \nolinkurl{MM33K3.w3_lastGame_indep}, \nolinkurl{MM33K3.w3_optGame_key} in \nolinkurl{MM33LD/W2.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+Let $\rho=p/q\ge2$. With $N$ games, $\Pr[x\text{ best}\mid\text{results}]$ is proportional to $W_x=p^{N-u_x}q^{u_x}+p^{N-u'_x}q^{u'_x}=p^N\big(\rho^{-u_x}+\rho^{-u'_x}\big)$. For integers $a_1\le a_2$, $b_1\le b_2$ and $\rho\ge2$: if $a_1<b_1$ then $\rho^{-a_1}+\rho^{-a_2}>\rho^{-a_1}\ge2\rho^{-b_1}\ge\rho^{-b_1}+\rho^{-b_2}$; if $a_1=b_1$ the comparison reduces to $a_2$ against $b_2$. So any two sums of two powers of $\rho$ compare lexicographically in their exponents, whatever $\rho\ge2$. (i) follows directly, and a guess with the largest posterior probability maximises each leaf. (ii) By Theorem~\ref{thm:w3one}, $\{i,j\}$ is an optimal last game iff $pM_2\le W_{\max}$, that is $\rho W_b\le W_a$ for the two likeliest champions $a,b$, or $\{i,j\}$ is a pair of two likeliest champions. Both the ranking of the $W_y$ and the comparison of $\rho W_b=p^N(\rho^{1-u_b}+\rho^{1-u'_b})$ with $W_a$ are comparisons of sums of two powers of $\rho$, hence decided by the upset counts alone. The bound $p\ge2/3$ enters only through $\rho\ge2$.
+\end{proof}
+
+
+\begin{theorem}[three players: a family of switch points]\label{thm:w3thm4}
+Let $K=3$, $\frac12<p<1$, $x=p/q$ and $k\ge1$. After A has beaten B in each of the first $k$ games, with one game left: if $p(p^k+q^k)\le2q\,p^k$, equivalently $x^k-2x^{k-1}+1\le0$, that is $(x-1)(x^{k-1}-x^{k-2}-\dots-x-1)\le0$, every game is optimal; otherwise only A--C is optimal. For $k=3$ the switch point is the golden ratio: every game is optimal iff $p\le(\sqrt5-1)/2$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33K3.w3_thm4}, \nolinkurl{MM33K3.w3_thm4_k3} in \nolinkurl{MM33LD/W4.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+An order with A above B has no upsets and weight $p^k$; an order with B above A has $k$ upsets and weight $q^k$. Hence $W_A=2p^k$ (ABC, ACB), $W_C=p^k+q^k$ (CAB, CBA) and $W_B=2q^k$ (BAC, BCA), with $W_A>W_C>W_B$. By Theorem~\ref{thm:w3one} every game is optimal iff $p(W_A+W_C)\le W_A$, i.e.\ $p(p^k+q^k)\le2qp^k$; dividing by $q^{k+1}$ gives $x^k+1\le2x^{k-1}$. Otherwise the optimal games are the pairs of two likeliest champions, and the only such pair is $\{$A,C$\}$. For $k=3$, $x^3-2x^2+1=(x-1)(x^2-x-1)$, which for $x>1$ is at most $0$ iff $x\le\frac{1+\sqrt5}2$, i.e.\ $p\le\frac{\sqrt5-1}2$.
+\end{proof}
+
+
+\begin{theorem}[liar lower bound]\label{thm:liarlower}
+For every $K\ge2$ and every $e\ge0$: $\ Ke+S(K)\le N_K(e)$, with $N_K(e)$ and $S(K)$ as defined in Section~\ref{sec:problem}.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.Bridge.liar_lower} in \nolinkurl{MM33LC/Bridge.lean}, with \nolinkurl{shared_sortable_iff}, \nolinkurl{shared_sortingNumber_eq}, for \nolinkurl{NoisyTournament.liarNumber}, \nolinkurl{NoisyTournament.sortingNumber}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+Suppose a strategy is correct against at most $e$ upsets with $N=Ke+S(K)-1$ games (a shorter strategy can be padded). Let $n_1=N-e=(K-1)e+S(K)-1$ and consider its first $n_1$ games answered without upsets. We claim that some order $s$ has a noiseless prefix in which some consecutive pair of $s$ is played at most $e$ times.
+\emph{Case 1: some noiseless prefix does not determine a total order.} Let $s$ be a linear extension of its results; the prefix is the noiseless prefix for $s$. Some consecutive pair of $s$ is incomparable in the result poset (otherwise the consecutive relations would form a chain implying every pair), so it was never played.
+\emph{Case 2: every noiseless prefix determines the order.} Then the first $n_1$ games form a noiseless sorting algorithm. Deleting comparisons implied by earlier results leaves a sorting tree, so some true order $s$ has at least $S(K)$ non-redundant comparisons in its prefix; these involve distinct pairs, and at most $K-1$ of them are consecutive in $s$. So at least $S(K)-(K-1)$ prefix games are on non-consecutive pairs, at most $n_1-(S(K)-K+1)=(K-1)(e+1)-1$ are on the $K-1$ consecutive pairs, and some consecutive pair is played at most $e$ times.
+Swap that pair in $s$ to get $s'$; $s$ and $s'$ disagree only on this pair. Answer the remaining $e$ games as $s'$ would. The full transcript has at most $e$ upsets for $s$ (all in the last $e$ games) and at most $e$ upsets for $s'$ (only the at most $e$ prefix games on the swapped pair). The strategy sees the same transcript under two admissible true orders, so it errs on one of them.
+\end{proof}
+
+
+
+\begin{theorem}[sorting numbers for $K\le8$]\label{thm:liarS}
+$S(2),S(3),\dots,S(8)=1,3,5,7,10,13,16$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.shared_sorting_depths}, \nolinkurl{MM33LC.shared_S3}, \dots{} in \nolinkurl{MM33LC/SharedSmallSort.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}, and for $K=6,7,8$ also \nolinkurl{MM33LC.v6._native.native_decide.ax_1_1} (and the same for \texttt{v7}, \texttt{v8}); kernel-checked for $K\le5$ (kernel \texttt{decide}), verified with compiled evaluation (\texttt{native\_decide}) for $K=6,7,8$; the corollary inherits the same split.}\par
+
+\begin{proof}
+Lower bound: a noiseless sorting tree of depth $N$ has at most $2^N$ leaves and must reach a different leaf for each of the $K!$ orders, so $S(K)\ge\lceil\log_2K!\rceil$, which is $1,3,5,7,10,13,16$ for $K=2,\dots,8$. Upper bound: an explicit sorting tree of that depth for each $K$ (as given by merge insertion~\cite{fordjohnson}), checked by a verified checker. These values are classical~\cite{fordjohnson,knuth}; they are re-verified here in the model of Section~\ref{sec:problem}.
+\end{proof}
+
+\begin{corollary}\label{cor:liarS}
+For every $e\ge0$: $N_2(e)\ge2e+1$, $N_3(e)\ge3e+3$, $N_4(e)\ge4e+5$, $N_5(e)\ge5e+7$, $N_6(e)\ge6e+10$, $N_7(e)\ge7e+13$, $N_8(e)\ge8e+16$.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{thm:liarlower} and~\ref{thm:liarS}.
+\end{proof}
+\noindent The bound is attained for $K=3,\dots,8$: kernel-checked for $K=3,4$ (Theorems~\ref{thm:liarK3},~\ref{thm:liarK4}) and verified with compiled evaluation for $K=5,\dots,8$ (Theorem~\ref{thm:liarK567}).
+
+
+\begin{theorem}[three players against $e$ lies]\label{thm:liarK3}
+For every $e\ge0$: $N_3(e)=3e+3$. This has two independent Lean proofs: the potential argument below with the general lower bound, and a derivation from Theorem~\ref{thm:k3}.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.liar_three} in \nolinkurl{MM33LC/Three.lean}; second proof: \nolinkurl{MM33K3.k3_liar_upper}, \nolinkurl{MM33K3.k3_liar_lower}, \nolinkurl{MM33K3.k3_liarSortable_iff}, \nolinkurl{MM33K3.k3_liarNumber} in \nolinkurl{MM33LD/Liar.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+The lower bound $N_3(e)\ge3e+3$ is Corollary~\ref{cor:liarS}. For the upper bound we describe a strategy and show that with $N=3e+3$ games it names the true order whenever that order has at most $e$ upsets.
+
+\emph{The policy.} Keep a \emph{leader} $L$, an order with the fewest upsets. In the coordinates of $L$ let $a\le C$ be the net margins of its two adjacent pairs (top--middle and middle--bottom), oriented in favour of $L$, and $R$ the net margin of its outer pair (top--bottom). Play the adjacent pair with margin $a$. If $L$'s favourite wins, the margin becomes $a+1$ (and the two adjacent margins are re-sorted). If it loses and $a\ge1$, the margin becomes $a-1$ and $L$ stays the leader. If it loses and $a=0$, the order $L'$ obtained from $L$ by swapping that pair becomes the leader; its adjacent pairs are the swapped pair (margin $1$) and $L$'s old outer pair (margin $R$), and its outer pair is $L$'s other adjacent pair (margin $C$). Start from $(a,C,R)=(0,0,0)$. By induction $0\le a\le C$ and $R\ge0$ at all times, so the triple evolves as
+\[
+\text{win: }(a,C,R)\mapsto\mathrm{sort}(a+1,C),\,R;\qquad \text{loss, }a\ge1:\ (a-1,C,R);\qquad \text{loss, }a=0:\ \mathrm{sort}(1,R),\,C .
+\]
+\emph{Upset excesses.} With $S$ the sum of the net margins oriented by an order, the leader has $S^*=a+C+R$, and every other order differs from $L$ on at least one adjacent pair, so its $S$ is at most $S^*-2a$ (swapping the $a$-pair gives exactly $S^*-2a$; any other order loses at least $2a$ as well since $C\ge a$ and $R\ge0$). As an order with sum $S$ has $(t-S)/2$ upsets after $t$ games, every order other than $L$ has at least $(t-Q)/2$ upsets, where $Q:=S^*-2a=C+R-a$.
+
+\emph{Potential.} Let $\Phi=3(C+R)-a-4+2[C=a]+2[R=0]$, so $\Phi=0$ at the start. Each game raises $\Phi$ by at most $1$: a win with $a<C$ changes it by $-1+2[C=a+1]$; a win with $a=C$ by $3-2=1$; a loss with $a\ge1$ by $1-2[C=a]$; a loss with $a=0$ by $-1+2[R=1]$ if $R\ge1$, and by $3-2=1$ if $R=0$ (the new triple is then $(0,1,C)$). Hence $\Phi\le t$ after $t$ games, and $3Q=3(C+R)-3a\le\Phi+4-2a\le t+4$.
+
+\emph{Conclusion.} After $N=3e+3$ games every order other than $L$ has at least $(N-Q)/2\ge(N-2)/3=e+\frac13$ upsets, so an order with at most $e$ upsets can only be $L$. Guessing $L$ is therefore correct on every path on which the true order has at most $e$ upsets.
+\end{proof}
+
+
+\begin{theorem}[four players against $e$ lies]\label{thm:liarK4}
+For every $e\ge0$: $N_4(e)=4e+5$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.liar_four} in \nolinkurl{MM33LC/Four.lean}, with \nolinkurl{MaskStrategy.upper}, \nolinkurl{MaskCert.sound}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked (the certificate by kernel \texttt{decide}).}\par
+
+\begin{proof}[Proof outline]
+The lower bound $N_4(e)\ge4e+5$ is Corollary~\ref{cor:liarS}. The upper bound uses a horizon-free policy and a finite certificate; we describe both, for general $K$ where possible.
+
+\emph{The policy.} Keep an order $\pi$ that agrees with the sign of every nonzero net record, and record which pairs have nonzero records (the \emph{sign mask}). If all $K-1$ consecutive records of $\pi$ are positive, play a consecutive pair of smallest margin (ties broken by a fixed priority that depends only on the mask). Otherwise the signs have several linear extensions, and the policy plays a pair that splits them along an optimal noiseless sorting tree; such a pair has record $0$. After a result that contradicts $\pi$, $\pi$ moves to the first linear extension of the signs including the new result.
+
+\emph{Bookkeeping.} After $t$ games let $\ell$ be the number of upsets for $\pi$ (it has the fewest) and $m$ the smallest consecutive margin. Every other order reverses some consecutive pair of $\pi$, so it has at least $\ell+m$ upsets, and the order obtained by swapping a pair of margin $m$ has exactly that many. With $B=t-K\ell$, the quantity to bound is $t-K(\ell+m)=B-Km$: if $B-Km\le S(K)-1$ at every time and on every path, then at $t=Ke+S(K)$ every order other than $\pi$ has more than $e$ upsets, and guessing $\pi$ is correct whenever the true order has at most $e$.
+
+\emph{Blocks.} Within a maximal run of states with $m>0$ (a positive block) the order and the mask stay fixed. Summing the $\pm1$ steps on the consecutive margins shows that a block that ends when an edge of priority rank $j$ reaches $0$ changes $B$ by at most $j-(K-1)$, and that inside a block $B-Km$ is at least $2$ below its value at the block's entry. A zero phase between positive blocks consists of optimal noiseless sorting games, each adding one sign and raising $B$ by $1$; its length $c=|P'|-|P|+1$ depends only on the masks $P$ before and $P'$ after. These steps form a finite graph on positive-entry masks with edge weights $j-(K-1)+c$, and the graph has no positive cycles (a cycle keeps the mask size, which forces $c=1$ and weight at most $0$).
+
+\emph{Certificate.} An integer potential $G(P)$ on the reachable positive-entry masks with $G(P)\ge|P|$ for the masks reached from the start and $G(P')\ge G(P)+j-(K-1)+c$ on every transition gives $B\le G(P)$ at every block entry, by induction. With $\max G=S(K)$ this yields $B-Km\le S(K)-2$ inside positive blocks and $B-Km=B\le S(K)-1$ in zero phases, as required. For $K=4$ there are seven positive-entry masks, which expand to 32 transition rows; the certificate with $\max G=S(4)=5$ is checked row by row by the kernel, using a checker proved sound once for all $K$ and all entry margins.
+\end{proof}
+
+
+\begin{theorem}[five to eight players against $e$ lies]\label{thm:liarK567}
+For every $e\ge0$: $N_5(e)=5e+7$, $N_6(e)=6e+10$, $N_7(e)=7e+13$ and $N_8(e)=8e+16$.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{MM33LC.liar_exact_five_through_eight} in \nolinkurl{MM33LC.lean}; \nolinkurl{MM33LC.liar_five_upper}, \nolinkurl{MM33LC.liar_six_upper}, \nolinkurl{MM33LC.liar_seven_upper} in \nolinkurl{MM33LC/More.lean}; \nolinkurl{MM33LC.liar_eight_upper} in \nolinkurl{MM33LC/EightFast.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \nolinkurl{<check>._native.native_decide.ax_1_1} (e.g.\ \nolinkurl{MM33LC.cert_eight._native.native_decide.ax_1_1}); verified with compiled evaluation (\texttt{native\_decide}).}\par
+
+\begin{proof}[Proof outline]
+The lower bounds are Corollary~\ref{cor:liarS}. The upper bounds use the same sign-mask policy and the same potential argument as Theorem~\ref{thm:liarK4}, with a certificate on the reachable masks for each $K\in\{5,6,7,8\}$ whose maximum is $S(K)=7,10,13,16$. The abstraction and the checkers that read the certificates are proved sound in the kernel; the evaluation of the certificates uses compiled code. For $K=8$ the checker visits all $1{,}937{,}327$ positive masks and $14{,}006{,}790$ zero-phase rows, with no pruning.
+\end{proof}
+
+
+\begin{theorem}[no schedule beats the exponent $\C_{1/K}$]\label{thm:explower}
+Let $K\ge2$, $N\ge0$, $\frac12\le p<1$, $q=1-p$, and $\C_a(p)=-\log\big(p^{a}q^{1-a}+p^{1-a}q^{a}\big)$. For every strategy $t$ of horizon $N$, for ranking and for the winner,
+\[
+1-\mathrm{success}(t)\ \ge\ \frac1{K!}\,\exp\Big(-N\,\C_{1/K}(p)-\log\frac pq\,\big(1+K\sqrt{N+1}\big)\Big).
+\]
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{LE.shared_ranking_error_lower}, \nolinkurl{LE.shared_winner_error_lower} in \nolinkurl{LE/Shared.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+\emph{Notation.} Let $r=\log(p/q)\ge0$, $a=1/K\le\frac12$, $c=p^{1-a}q^a+p^aq^{1-a}=e^{-\C_{1/K}(p)}\le1$, $F=\log c$, $v=p^{1-a}q^a/c$ and $\mu=2v-1$. Then $\frac12\le v\le p$, so $0\le\mu\le1$, and $F+ra\mu=-\mathrm{KL}\big(\mathrm{Bern}(v)\,\|\,\mathrm{Bern}(p)\big)\le0$.
+
+\emph{Reduction to two orders at a time.} Let $s$ be the order $0>1>\dots>K-1$. For $i=1,\dots,K-1$ let $s^{(i)}$ be $s$ with player $i$ moved to the top, and $D_i=\{\{j,i\}:j<i\}$; every pair lies in exactly one $D_i$, and $s^{(i)}$ disagrees with $s$ exactly on the pairs of $D_i$. Write $1-\mathrm{success}(t)=\frac1{K!}\sum_\omega L(\omega)$ with $L(\omega)=\sum_\sigma\Pr[\omega\mid\sigma]\,[\text{guess at }\omega\text{ wrong for }\sigma]$. Since $s$ and $s^{(i)}$ are different orders with different best players, every leaf guess is wrong for one of them, so $L(\omega)\ge\min\big(\Pr[\omega\mid s],\Pr[\omega\mid s^{(i)}]\big)$ for every $i$ (ranking and winner alike).
+
+\emph{Counters and likelihood identities.} On a path, $u_i$ is the number of games on $D_i$, $X_i$ the net number of them won by the player that $s$ ranks higher, and $W$ the same net count over all games. Split the horizon as $m=\lceil N/K\rceil$, $n=N-m$, so $n\le(K-1)m$ and $m-aN\le1$; a path is a prefix $x$ of $n$ games followed by a suffix $y$ of $m$ games. Comparing the factor of each game separately (valid for adaptive trees, since each factor depends only on that game's pair and result):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item[(I1)] $\Pr[x\mid s]=Q(x)\,c^{\,n}e^{raW(x)}$, where under $Q$ the player that $s$ ranks higher wins every game with probability $v$;
+\item[(I2)] $\Pr[\omega\mid s^{(i)}]=\Pr[\omega\mid s]\,e^{-rX_i(\omega)}$;
+\item[(I3)] $\Pr[y\mid s]=R_i(y)\,c^{\,u_i(y)}e^{r(1-a)X_i(y)}$ and $\Pr[y\mid s^{(i)}]=R_i(y)\,c^{\,u_i(y)}e^{-raX_i(y)}$, where under $R_i$ the player that $s$ ranks higher wins with probability $1-v$ on the games of $D_i$ and with probability $p$ on all other games.
+\end{itemize}
+\emph{Moments.} Under $Q$ every game moves $W$ by $\pm1$ with mean $\mu$, and each $X_j-\mu u_j$ is a sum of increments with conditional mean $0$ and conditional variance at most $1$; hence $\mathbb E_QW=n\mu$ and $\mathbb E_Q(X_j-\mu u_j)^2\le n$, so $\mathbb E_Q|X_j-\mu u_j|\le\sqrt{n+1}$. Likewise under $R_i$ on the suffix, $D:=X_i+\mu u_i$ has $\mathbb E_{R_i}D=0$ and $\mathbb E_{R_i}|D|\le\sqrt{m+1}$. These are finite sums over the tree; no tail inequality is used.
+
+\emph{Suffix.} Fix a prefix $x$ and a class $i$ with $u:=u_i(x)\le m$, and let $X=X_i(x)$. For a suffix $y$ write $u'=u_i(y)$, $T=X_i(y)$, $D=T+\mu u'$. By (I2) and (I3),
+\[
+\min\big(\Pr[xy\mid s],\Pr[xy\mid s^{(i)}]\big)=\Pr[x\mid s]\,R_i(y)\,e^{g(y)},\qquad g(y)=u'F+r(1-a)T-r\,(X+T)^+ .
+\]
+Since $X+T=(X-\mu u)+D+\mu(u-u')$ and $u\le m$, $(X+T)^+\le|X-\mu u|+|D|+\mu(m-u')$; together with $F+ra\mu\le0$ and $u'\le m$ this gives $g(y)\ge mF-r(1-a)\mu m-r|X-\mu u|+r(1-a)D-r|D|$. By Jensen's inequality, $\sum_yR_i(y)e^{g(y)}\ge e^{\mathbb E_{R_i}g}$, so
+\[
+\sum_y\min\big(\Pr[xy\mid s],\Pr[xy\mid s^{(i)}]\big)\ \ge\ \Pr[x\mid s]\exp\big(mF-r(1-a)\mu m-r|X-\mu u|-r\sqrt{m+1}\big).
+\]
+\emph{Prefix.} For each prefix $x$ choose $i=i(x)$ with $u_i(x)\le m$, possible because $\sum_iu_i(x)=n\le(K-1)m$. Summing the suffix bound over $x$, using (I1) and $|X_{i(x)}-\mu u_{i(x)}|\le\sum_j|X_j-\mu u_j|$,
+\[
+\sum_\omega L(\omega)\ \ge\ \sum_xQ(x)\,e^{f(x)},\quad f(x)=NF+raW(x)-r(1-a)\mu m-r\sum_j|X_j(x)-\mu u_j(x)|-r\sqrt{m+1}.
+\]
+Jensen's inequality again and the moment bounds give
+\[
+\sum_\omega L(\omega)\ \ge\ \exp\Big(-N\C_{1/K}(p)-r\mu(m-aN)-r\big[(K-1)\sqrt{n+1}+\sqrt{m+1}\big]\Big),
+\]
+using $ra\mu n-r(1-a)\mu m=-r\mu(m-aN)$. Finally $\mu(m-aN)\le1$ and $(K-1)\sqrt{n+1}+\sqrt{m+1}\le K\sqrt{N+1}$; divide by $K!$.
+\end{proof}
+
+
+\begin{theorem}[a winner strategy that reaches the exponent]\label{thm:expupperW}
+Let $K\ge2$, $L=K(K-1)/2$, $\frac12\le p<1$, $q=1-p$, $r=\log(p/q)$. The forest strategy described below (its choices depend only on the current state, not on $N$, $p$ or the true order) satisfies, for every horizon $N\ge0$,
+\[
+1-\mathrm{success}_W\ \le\ (N+1)\,4^{L}\,e^{\,r(K-2)/K}\,e^{-N\,\C_{1/K}(p)} .
+\]
+The same bound holds conditionally on each true order.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{LE.Forest.winner_error_upper}, \nolinkurl{LE.Forest.winner_conditional_upper}, \nolinkurl{LE.Forest.winner} in \nolinkurl{LE/ForestProof.lean}; \nolinkurl{LE.conditionalError_le_of_forest_records} in \nolinkurl{LE/ForestTilt.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\noindent\emph{The forest strategy.} Keep a forest on the players: each non-root player has one parent, the edge carrying a positive margin. While there are two or more roots, two roots play; the loser is attached under the winner with margin $1$. Once the forest is a single tree, play an edge of smallest margin: if the parent wins, the margin rises by $1$; if the child wins, it falls by $1$, and the edge is cut when it reaches $0$. At the end, guess a root. The margin of an edge is always the net head-to-head record of its two players, and pairs without an edge have net record $0$.
+\begin{proof}
+Fix the true order $s$ and write records in its orientation (positive when the better player in $s$ leads). Let $a=1/K$, $c=p^{1-a}q^a+p^aq^{1-a}=e^{-\C_{1/K}(p)}$, and $\mathrm{ch}(z)=\min(az,(1-a)z)$; since $a\le\frac12$, $\mathrm{ch}$ is concave and positively homogeneous, so $\mathrm{ch}(x)+\mathrm{ch}(z)\le\mathrm{ch}(x+z)$.
+
+\emph{Step 1: what an error path looks like.} Let $M$ be the largest margin of an edge played (as a smallest-margin edge) during the tournament ($M=0$ if none), attained at time $u$. (a) An edge's margin rises only when it is played with margin at most $M$, so every margin, hence every final record $y_e$, is at most $M+1$. (b) Suppose the guessed root is not the true best player $b$. Then $b$ has a parent, which is worse than $b$, so the edge into $b$ has a non-positive record; the forest has at most $K-1$ edges and pairs without an edge have record $0$, so at most $K-2$ pairs have $y_e>0$. (c) If $M>0$, the forest at time $u$ was a single tree whose $K-1$ edges all had margin at least $M$, so their records $x_e$ at time $u$ satisfy $|x_e|\ge M$; by (b) at most $K-2$ pairs end positive, so one of these $K-1$ pairs, $e^*$, has $y_{e^*}\le0$.
+
+\emph{Step 2: a deterministic inequality.} With $x_e$ the records at time $u$ and $y_e$ the final records, $\sum_e\big[\mathrm{ch}(x_e)+\mathrm{ch}(y_e-x_e)\big]\le a(K-2)$. Indeed each term is at most $\mathrm{ch}(y_e)$, which is at most $a(M+1)$ for the at most $K-2$ pairs with $y_e>0$ and at most $0$ otherwise; and for $e^*$ (when $M>0$), $y_{e^*}\le0$ and $|x_{e^*}|\ge M$ give $\mathrm{ch}(x_{e^*})+\mathrm{ch}(y_{e^*}-x_{e^*})\le-(1-2a)M$. The total is at most $(K-2)a(M+1)-(1-2a)M=a(K-2)+M(aK-1)=a(K-2)$.
+
+\emph{Step 3: an exact exponential moment.} A \emph{two-block schedule} $w$ is a split time $u\in\{0,\dots,N\}$ and, for each pair and each block (games before $u$, games from $u$ on), a weight in $\{a,1-a\}$; there are $(N+1)4^L$ of them. Let $\mathrm{Score}_w$ be the sum over games of the weight of the game's pair in its block, times $+1$ if the better player in $s$ won and $-1$ otherwise. A game with weight $\theta$ contributes the factor $\mathbb E[e^{-r\theta(\pm1)}]=pe^{-r\theta}+qe^{r\theta}=p^{1-\theta}q^\theta+p^\theta q^{1-\theta}=c$, for $\theta=a$ and $\theta=1-a$ alike; multiplying the conditional expectations along the (adaptive) tree, $\mathbb E_s\big[e^{-r\,\mathrm{Score}_w}\big]=c^N$ exactly, so $\Pr_s[\mathrm{Score}_w\le B]\le e^{rB}c^N$.
+
+\emph{Step 4: covering.} On an error path take $u$ from Step 1 and, for each pair and block, the weight that makes $\theta z=\mathrm{ch}(z)$ for that block's record change $z$ ($a$ if $z\ge0$, $1-a$ if $z<0$). Then $\mathrm{Score}_w=\sum_e[\mathrm{ch}(x_e)+\mathrm{ch}(y_e-x_e)]\le a(K-2)$ by Step 2. So every error path lies in one of the $(N+1)4^L$ events $\{\mathrm{Score}_w\le(K-2)/K\}$, and the union bound with Step 3 gives the stated bound for each true order; average over $s$.
+\end{proof}
+
+
+\begin{theorem}[the winner error exponent]\label{thm:explimitW}
+For every $K\ge2$ and $\frac12\le p<1$, the optimal winner success $\PW(K,N)$ (an optimal strategy of horizon $N$ exists) satisfies
+\[
+\lim_{N\to\infty}-\frac1N\log\big(1-\PW(K,N)\big)=\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big),
+\]
+and the same limit holds for the error of the forest strategy of Theorem~\ref{thm:expupperW}.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{LE.optimalWinnerSuccess_exponent}, \nolinkurl{LE.forest_winner_exponent}, \nolinkurl{LE.exists_optimal_winner} in \nolinkurl{LE/Limit.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+There are finitely many strategies of horizon $N$, so an optimal one exists. By Theorem~\ref{thm:explower} every strategy, in particular an optimal one and the forest strategy, has error at least $\frac1{K!}e^{-N\C_{1/K}(p)-r(1+K\sqrt{N+1})}$; by Theorem~\ref{thm:expupperW} the forest strategy, and hence an optimal one, has error at most $(N+1)4^{K(K-1)/2}e^{r(K-2)/K}e^{-N\C_{1/K}(p)}$. Taking $-\frac1N\log$, both prefactors contribute $O\big((\log N+\sqrt N)/N\big)\to0$.
+\end{proof}
+
+
+\begin{theorem}[a ranking strategy that reaches the exponent]\label{thm:expupperR}
+Let $K\ge2$, $L=K(K-1)/2$, $\frac12\le p<1$, $q=1-p$, $r=\log(p/q)$. The minimum-adjacent-margin rule described below (its choices depend only on the current state) satisfies, for every horizon $N\ge0$,
+\[
+1-\mathrm{success}_R\ \le\ \big[1+L(N+1)^2\big]^{L}\,e^{\,r(L-1)/K}\,e^{-N\,\C_{1/K}(p)} .
+\]
+The same bound holds conditionally on each true order.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{LE.Ranking.ranking_error_upper}, \nolinkurl{LE.Ranking.ranking_conditional_upper}, \nolinkurl{LE.Ranking.ranking}, \nolinkurl{LE.Ranking.next_consistent} in \nolinkurl{LE/RankingProof.lean}; \nolinkurl{LE.Ranking.disjoint_excursions} in \nolinkurl{LE/Excursion.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\noindent\emph{The rule.} Keep a current order, initially arbitrary. Play the neighbouring pair of the current order whose net head-to-head record, counted in favour of the current order, is smallest (ties broken by a fixed rule that depends only on the state). If the lower-placed player wins a game played at record $0$, swap the two players in the current order. At the end, guess the current order. The current order always agrees with the sign of every nonzero net record.
+\begin{proof}
+Fix the true order $s$, write records $r_t(e)$ of pairs $e$ after $t$ games in its orientation, and let $a=1/K$, $c=p^{1-a}q^a+p^aq^{1-a}=e^{-\C_{1/K}(p)}$.
+
+\emph{Step 1: exact moments.} As in Step 3 of the proof of Theorem~\ref{thm:expupperW}: if each game receives a weight $\theta\in\{a,1-a\}$ that depends only on its time and its pair (a schedule fixed in advance), and $\mathrm{Score}$ is the sum of the weights times $\pm1$ according to whether the better player in $s$ won, then $\mathbb E_s[e^{-r\,\mathrm{Score}}]=c^N$, so $\Pr_s[\mathrm{Score}\le B]\le e^{rB}c^N$.
+
+\emph{Step 2: a deterministic excursion lemma.} On a path on which the guess is wrong, some neighbouring pair of the final order has $r_N\le0$. On every such path there are at most $L$ time intervals $[\mathrm{lo}_v,\mathrm{hi}_v)$, each attached to a pair $w_v$, with the intervals of any one pair disjoint, such that
+\[
+\sum_e r_N(e)+(K-2)\sum_v\big(r_{\mathrm{hi}_v}(w_v)-r_{\mathrm{lo}_v}(w_v)\big)\ \le\ L-1 .
+\]
+The intervals come from the pairs with final record at least $2$: such a pair has a last time at which it was played, as a smallest neighbouring record, at value $r_N-1$, staying positive afterwards; from that time the smallest neighbouring record stays positive, and the set of neighbouring pairs stays fixed, until it next reaches $0$. These excursions carry the credit that offsets the large final records.
+
+\emph{Step 3: covering.} Give weight $1-a$ to the games on $w_v$ inside $[\mathrm{lo}_v,\mathrm{hi}_v)$ and weight $a$ to every other game. Since every game on a pair $e$ moves $r(e)$ by $\pm1$,
+\[
+\mathrm{Score}=a\sum_er_N(e)+(1-2a)\sum_v\Delta_v=a\Big[\sum_er_N(e)+(K-2)\sum_v\Delta_v\Big]\le\frac{L-1}K,
+\]
+with $\Delta_v=r_{\mathrm{hi}_v}(w_v)-r_{\mathrm{lo}_v}(w_v)$. Such a schedule is given by $L$ slots, each blank or a triple (pair, $\mathrm{lo}$, $\mathrm{hi}$), so there are at most $[1+L(N+1)^2]^L$ of them (this count includes invalid endpoint pairs and is slightly larger than necessary). Every error path lies in one of the events $\{\mathrm{Score}\le(L-1)/K\}$, and the union bound with Step 1 gives the claim for each true order; average over $s$.
+\end{proof}
+
+
+\begin{theorem}[the ranking error exponent]\label{thm:explimitR}
+For every $K\ge2$ and $\frac12\le p<1$, the optimal ranking success $\PR(K,N)$ (an optimal strategy of horizon $N$ exists) satisfies
+\[
+\lim_{N\to\infty}-\frac1N\log\big(1-\PR(K,N)\big)=\C_{1/K}(p),
+\]
+and the same limit holds for the error of the minimum-adjacent-margin rule of Theorem~\ref{thm:expupperR}.
+\end{theorem}
+\par\noindent{\small\sloppy\textsf{Lean:} \nolinkurl{LE.optimalRankingSuccess_exponent}, \nolinkurl{LE.minmargin_ranking_exponent}, \nolinkurl{LE.exists_optimal_ranking} in \nolinkurl{LE/RankingLimit.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked.}\par
+
+\begin{proof}
+As for Theorem~\ref{thm:explimitW}, with Theorem~\ref{thm:expupperR} in place of Theorem~\ref{thm:expupperW}: the lower bound of Theorem~\ref{thm:explower} and the upper bound of Theorem~\ref{thm:expupperR} differ from $e^{-N\C_{1/K}(p)}$ by factors whose logarithm is $O(\sqrt N+L\log N)$.
+\end{proof}

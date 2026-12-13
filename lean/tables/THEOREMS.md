@@ -1,0 +1,78 @@
+# THEOREMS (agent P1: four or more players, Math Magic #33 phase 2)
+
+Built on LA's phase-1 project (model `NoisyTournaments/Defs.lean`, unchanged; LA's section follows below). Pin: Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Reproduce P1: `./reproduce.sh` (LA's: `./reproduce_LA.sh`). Axioms of every P1 theorem: `axioms.txt` (LA's: `axioms_LA.txt`).
+
+Axioms. **kernel** = `[propext, Classical.choice, Quot.sound]`. **native** = kernel + `<thm>._native.native_decide.ax_1_1` (one compiled evaluation of a verified checker; the table builder is untrusted, soundness is the kernel-checked `*_sound` theorem).
+
+`OptimalAtR p t` := `∀ t', successR p t' ≤ successR p t` (bridge: `optimalAtR_iff : OptimalAtR p t ↔ IsOptimalR p K N (successR p t)`).
+
+## General machinery (kernel)
+
+| id | English statement (as formalized) | Lean name | file |
+|---|---|---|---|
+| genp | Any ranking strategy `t` of horizon N, any naturals a, b with a+b ≠ 0 in a char-0 field: `successR (a/(a+b)) t = gStratVal a b t 0 / (K!·(a+b)^N)`, `gStratVal` = integer recursion (leaf `a^agree·b^disagree`, gain `a·b` when a win reduces \|d_ij\|, else 1). | `P1.success_eq_gStratVal` | P1/GenP.lean |
+| lex | Lexicographic two-ratio DP `lexDP A B` (values in ℕ ×ₗ ℕ: maximise the value at p_A = a_A/(a_A+b_A), then at p_B): every strategy's pair is ≤ `lexDP`; some strategy attains it; invariant under relabelling players. | `P1.stratLex_le`, `P1.exists_stratLex_eq`, `P1.lexDP_relabel` | P1/Lex.lean |
+| lexbest | If `lexDP A B N 0 = (X, Y)` then: the optimum at p_A is X/(K!(a_A+b_A)^N); some strategy optimal at p_A has success Y/(K!(a_B+b_B)^N) at p_B; every strategy optimal at p_A has success ≤ Y/(K!(a_B+b_B)^N) at p_B. | `P1.lex_best` | P1/Lex.lean |
+| pdep | If moreover Y/(K!(a_B+b_B)^N) < vB with `IsOptimalR p_B K N vB`, then ¬∃ t, OptimalAtR p_A t ∧ OptimalAtR p_B t. | `P1.lex_pdep` | P1/Lex.lean |
+| lexcheck | Soundness of the lexicographic table checker (`lverify`, parallel, children looked up after a run-time-checked relabelling; leaf evaluator proved equal to `lexLeaf`). | `ImplP1.lcheckTables_sound`, `ImplP1.lverify_sound`, `ImplP1.lleaf_spec` | P1/LexChecker.lean, NoisyKernelP1.lean |
+| paths | For an antisymmetric net state d and a ranking strategy t of depth n: `netStratVal p t d = Σ_ω p^(M−u(ω)) (1−p)^u(ω)`, M = posPart d + n, u = cancellations along ω + disagreements of the leaf guess with the final state. | `P1.netStratVal_eq_sum_upath` | P1/Count.lean |
+| dom | If `cumv t d e ≤ cumv t' d e` for all e < M (cumv = number of paths with ≤ e upsets), then netStratVal p t d ≤ netStratVal p t' d for every p ∈ [1/2,1]; strict for every p ∈ (1/2,1) if some inequality is strict. | `P1.netStratVal_le_of_cumv`, `P1.netStratVal_lt_of_cumv` | P1/Count.lean |
+| cmax | `cmaxDP r d e` (max over strategies of `cumv`) bounds every strategy; `sdDP E r d` (a single strategy attains `cmaxDP r d e` for all e < E) gives such a strategy; both invariant under relabelling; `not_optimal_of_cterm`: a first game whose best profile is strictly dominated by another game's (with simultaneously dominated children) is never optimal at any p ∈ (1/2,1). | `P1.cumv_le_cmaxDP`, `P1.exists_cumv_eq_of_sdDP`, `P1.cmaxDP_relabel`, `P1.sdDP_relabel`, `P1.not_optimal_of_cterm` | P1/Count.lean |
+
+## P1(a), P1(b): p-dependence (native)
+
+| id | English statement (as formalized) | Lean name | file | axioms |
+|---|---|---|---|---|
+| P1a | K = 4, N = 20: no horizon-20 ranking strategy for 4 players is optimal at both p = 2/3 and p = 9/10. | `P1.Results.K4_N20_no_common_optimal` | P1/PDepK4.lean | native (P1 lex check + LA's `hDP_R4_8_20`) |
+| P1a-values | K = 4, N = 20: the optimum at 9/10 is 2380731887815058366784/(24·10^20); the best success at 2/3 among strategies optimal at 9/10 is exactly 32683524096/(24·3^20) (attained, and an upper bound), < 32684048384/(24·3^20) = optimum at 2/3. | `P1.Results.K4_N20_best_23_among_910_optimal` | P1/PDepK4.lean | native |
+| P1a-rev | K = 4, N = 20: the best success at 9/10 among strategies optimal at 2/3 is exactly 2380729772982689197056/(24·10^20) < the optimum at 9/10. | `P1.Results.K4_N20_best_910_among_23_optimal` | P1/PDepK4.lean | native |
+| lexK4 | `lexDP (9,1) (2,1) 20 0 = (2380731887815058366784, 32683524096)`, `lexDP (2,1) (9,1) 20 0 = (32684048384, 2380729772982689197056)` (K = 4). | `P1.Results.lexDP_K4_N20_910_23`, `..._23_910` | P1/PDepK4.lean | native |
+| P1b | K = 5, N = 16: no horizon-16 ranking strategy for 5 players is optimal at both p = 2/3 and p = 9/10. | `P1.Results.K5_N16_no_common_optimal` | P1/PDepK5.lean | native (P1 lex check + LA's `hDP_R5_15_16`) |
+| P1b-values | K = 5, N = 16: optimum at 9/10 = 1046466454217614848/(120·10^16); best success at 2/3 among 9/10-optimal strategies = 666386432/(120·3^16) (exact) < 666484736/(120·3^16) = optimum at 2/3. | `P1.Results.K5_N16_best_23_among_910_optimal` | P1/PDepK5.lean | native |
+| P1b-rev | K = 5, N = 16: best success at 9/10 among 2/3-optimal strategies = 1046394152256275712/(120·10^16) < optimum at 9/10. | `P1.Results.K5_N16_best_910_among_23_optimal` | P1/PDepK5.lean | native |
+| lexK5 | `lexDP (9,1) (2,1) 16 0 = (1046466454217614848, 666386432)`, `lexDP (2,1) (9,1) 16 0 = (666484736, 1046394152256275712)` (K = 5). | `P1.Results.lexDP_K5_N16_910_23`, `..._23_910` | P1/LexK5A.lean, P1/LexK5B.lean | native |
+
+Resources (this FaaS node, 174 cores): K = 4 lex runs 5 s each (21 levels, 162,874 canonical leaf states); K = 5 lex runs ~2 min each, 9.3 GB RSS (2,901,569 canonical leaf states).
+
+---
+
+# THEOREMS (agent LA: foundations + tables)
+
+Pin: Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Build: `lake build` (the executable kernel `NoisyKernel.lean`, core Lean + Std only, is compiled to native code via `precompileModules`). Reproduce everything: `./reproduce.sh`.
+
+Model: `NoisyTournaments/Defs.lean`. Players `Fin K`; true order `σ : Equiv.Perm (Fin K)` (player ↦ rank, 0 best), uniform; better player wins w.p. `p`; strategies = decision trees of depth exactly `N` (`Strategy K α N`); `success correct p t = (1/K!) Σ_σ Σ_ω P(ω|σ) [correct]`; `IsOptimal(R/W) p K N v` := every strategy ≤ v and some strategy = v.
+
+Axioms. **std** = `[propext, Classical.choice, Quot.sound]` (kernel-checked proof). **native** = std + one auxiliary axiom `<theorem>._native.native_decide.ax_1_1` (Lean 4.36's record of a `native_decide` step = compiled evaluation). Full `#print axioms` output: `axioms.txt` (generated by `scripts/gen_axioms.py` → `scripts/Axioms.lean`).
+
+Trust base of the native results: each table theorem is `verifyRoots(Par)_sound` (kernel-checked) applied to one `native_decide` fact `verifyRoots(Par) K base baseVal canonFn T vals = true`, where `T` is built by an untrusted (unverified) builder. Soundness never depends on the builder; it depends on Lean's compiler/runtime evaluating the checker (`NoisyKernel.lean`, ~350 lines of core Lean + `Std.HashMap`, compiled to native code) faithfully. `Task.spawn` is used for parallelism; it is definitionally pure (`checkTablesPar_eq`).
+
+## Structure theorems (kernel proofs, std axioms)
+
+| id | English statement (as formalized) | Lean name | file |
+|---|---|---|---|
+| dp | General p in any field, any objective (guess type α with predicate `correct`), K ≥ 2, horizon exactly N: the optimum over all adaptive strategies is (1/K!)·dp N 0, dp the win-count Bellman recursion (leaf: best guess of Σ_σ [correct]·likelihood; node: max over games {i,j} of the sum over both outcomes). | `isOptimal_dp`, `isOptimalR_dp`, `isOptimalW_dp` | Bellman.lean |
+| dp | General p ∈ [0,1] (ordered field), K ≥ 2: optimum = (1/K!)·netDP N 0, DP over net-result states d_ij = #(i beat j) − #(j beat i), gain p(1−p) when a win reduces \|d_ij\|, else 1. | `isOptimal_netDP` | NetDP.lean |
+| dp | p = 2/3, K ≥ 2: optimum = hDP N 0 / (K!·3^N), integer DP over net-result states (leaf max_g Σ_{σ correct} 2^{agree σ d}, agree = Σ_{a above b} max(d_ab,0); gains 2/1). | `isOptimal_hDP` | NetDP.lean |
+| dp | hDP is invariant under relabelling the players (R and W). | `hDP_relabel_R`, `hDP_relabel_W` | Invariance.lean |
+| vb | Volume bound, general p ∈ [1/2,1], every horizon-N strategy: success_R ≤ (1/K!)·topSum(p, K!, N, 2^N) and success_W ≤ ((K−1)!/K!)·topSum(p, K, N, 2^N), topSum(p,c,N,m) = sum of the m largest entries of {p^{N−j}(1−p)^j with multiplicity c·C(N,j)} (greedy formula). | `vb_R`, `vb_W` | VolumeBound.lean |
+| last | Last-game lemma (W, integer form, p = 2/3, K ≥ 2): for an antisymmetric net state with one game left, hDP W 1 d = max_{y≠y'} (2 Z_y + max(Z_y, 2 Z_y')), Z_y = Σ_{σ: y on top} 2^{agree σ d} (leader vs runner-up is optimal). | `hDP_W_one` | LastGame.lean |
+| atmost | K ≥ 2, any p, any objective: padding a leaf with a dummy game keeps success, so every strategy of depth M ≤ N has a depth-N strategy with the same success; hence `IsOptimal … N v` implies v is also the optimum over all strategies of depth at most N. | `isOptimal_atMost`, `exists_depth_eq`, `success_pad` | AtMost.lean |
+| lastR | Last-game lemma (R, integer form, p = 2/3, K ≥ 2): for an antisymmetric net state with one game left, hDP R 1 d = max_{τ≠τ'} (2 w_τ + max(w_τ, 2 w_τ')), w_τ = 2^{agree τ d} (separate the two most likely orders). | `hDP_R_one` | RLastGame.lean |
+| streval | Exact value of any fixed strategy, p = 2/3: success t = hStratVal t 0 / (K!·3^N) (integer recursion over the tree); general-p net form `stratVal_eq_netStratVal`. | `success_eq_hStratVal` | StratEval.lean |
+| checker | Soundness of the table checker: if `verifyRoots` (or the parallel `verifyRootsPar`) accepts tables T and a list of (N, v), then hDP N 0 = v for each pair. Entries are re-verified against the DP recursion; children are looked up after a relabelling that is checked at run time to be a permutation; base evaluators are proved equal to the spec (`leafR_eq`, `leafW_eq`, `leafRFast_spec`, `phiFast_spec`). | `Impl.verifyRoots_sound`, `Impl.verifyRootsPar_sound`, `Impl.checkTables_sound` | Checker.lean, Fast.lean |
+| strategy | An explicit strategy read off the tables (`extractR`/`extractW`) has success equal to (its integer value)/(K!·3^N) whenever the checker `checkStratsR/W` accepts. | `Impl.successR_extract`, `Impl.successW_extract` | Extract.lean |
+
+## Tables (native)
+
+Per entry: `NoisyTournament.Tables.opt{R|W}_K_N : IsOptimal{R|W} (2/3 : ℚ) K N (a/b)` (exact optimum over all adaptive horizon-N strategies), derived from the table check `hDP_{R|W}K_lo_hi` + `isOptimal_hDP`. All of Friedman's 118 entries equal his published values; summary theorems `NoisyTournament.Tables.friedmanR_exact : ∀ e ∈ friedmanR, IsOptimalR (2/3 : ℚ) e.1 e.2.1 e.2.2` and `friedmanW_exact` (Friedman.lean; `friedmanR`/`friedmanW` = his published tables, 40 + 78 entries).
+
+| objective | K | verified N | table check | file |
+|---|---|---|---|---|
+| R | 2,3,4,5,6 | 0..7 (all 40 Friedman entries) | `hDP_RK_0_7` | Tables/RK.lean |
+| W | 2,3,4,5,6,7 | 0 (base r = 0) and 1..12 (base r = 1 via last-game lemma) | `hDP_WK_0_0`, `hDP_WK_1_12` | Tables/WKz.lean, Tables/WK.lean |
+
+Explicit optimal strategies (native): `NoisyTournament.Strategies.strat{R|W}_K_N : success{R|W} (2/3 : ℚ) (extract{R|W} K _ tables{R|W}K N) = a/b` for every Friedman entry (R K=2..6 N=0..7; W K=2..7 N=0..12), files Strategies/{R|W}K.lean. The tree is a concrete `Strategy` term in actual player labels; its value is computed exactly by `hStratValA` (proved equal to `success` by `hStratValA_eq` + `success_eq_hStratVal`).
+
+## Extension beyond Friedman's range (native)
+
+Per entry `NoisyTournament.Tables.Ext.opt{R|W}_K_N : IsOptimal{R|W} (2/3 : ℚ) K N (a/b)`, table checks `Tables.Ext.hDP_{R|W}K_lo_hi`, files Tables/Ext/*.lean. Exactly the ranges in `ext_ranges.txt` (this bundle: R K=2 N≤79, K=3 N≤100, K=4 N≤40, K=5 N≤18, K=6 N≤14, K=7 N≤13; W K=2 N≤60, K=3 N≤62, K=4 N≤40, K=5 N≤19, K=6 N≤15, K=7 N≤13, K=8 N≤12). Extension tables with base r = 1 use the last-game lemmas (`hDP_W_one`, `hDP_R_one`). Values agree with M1 (R) and M3 (W).

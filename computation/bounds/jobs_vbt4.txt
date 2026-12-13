@@ -1,0 +1,3 @@
+R 10 25 vbt
+R 8 20 vbt 0 0 strat/R_8_20.json
+R 9 22 vbt 0 0 strat/R_9_22.json

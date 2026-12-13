@@ -1,0 +1,13 @@
+{"obj": "R", "K": 2, "N": 0, "num": 1, "den": 2, "value": "1/2", "dec": "0.5000000000", "friedman": "1/2", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 1, "num": 4, "den": 6, "value": "2/3", "dec": "0.6666666667", "friedman": "2/3", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 2, "num": 12, "den": 18, "value": "2/3", "dec": "0.6666666667", "friedman": "2/3", "cmp": "equal", "states": 0, "canon_calls": 0, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 3, "num": 40, "den": 54, "value": "20/27", "dec": "0.7407407407", "friedman": "20/27", "cmp": "equal", "states": 1, "canon_calls": 1, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 4, "num": 120, "den": 162, "value": "20/27", "dec": "0.7407407407", "friedman": "20/27", "cmp": "equal", "states": 3, "canon_calls": 4, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 5, "num": 384, "den": 486, "value": "64/81", "dec": "0.7901234568", "friedman": "64/81", "cmp": "equal", "states": 7, "canon_calls": 9, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 6, "num": 1152, "den": 1458, "value": "64/81", "dec": "0.7901234568", "friedman": "64/81", "cmp": "equal", "states": 13, "canon_calls": 18, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 7, "num": 3616, "den": 4374, "value": "1808/2187", "dec": "0.8267032465", "friedman": "1808/2187", "cmp": "equal", "states": 22, "canon_calls": 31, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 8, "num": 10848, "den": 13122, "value": "1808/2187", "dec": "0.8267032465", "friedman": null, "cmp": "n/a", "states": 34, "canon_calls": 50, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 9, "num": 33664, "den": 39366, "value": "16832/19683", "dec": "0.8551541940", "friedman": null, "cmp": "n/a", "states": 50, "canon_calls": 75, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 10, "num": 100992, "den": 118098, "value": "16832/19683", "dec": "0.8551541940", "friedman": null, "cmp": "n/a", "states": 70, "canon_calls": 108, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 11, "num": 311040, "den": 354294, "value": "640/729", "dec": "0.8779149520", "friedman": null, "cmp": "n/a", "states": 95, "canon_calls": 149, "secs": 0.0}
+{"obj": "R", "K": 2, "N": 12, "num": 933120, "den": 1062882, "value": "640/729", "dec": "0.8779149520", "friedman": null, "cmp": "n/a", "states": 125, "canon_calls": 200, "secs": 0.0}

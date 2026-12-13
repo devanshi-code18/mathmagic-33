@@ -1,0 +1,6 @@
+K=3 N=61 exit=0 K=3 N=61 solved in 0.7s (rss 5 MB) 	Maximum resident set size (kbytes): 2888
+K=3 N=62 exit=0 K=3 N=62 solved in 0.7s (rss 5 MB) 	Maximum resident set size (kbytes): 4256
+K=4 N=60 exit=0 K=4 N=60 solved in 172.8s (rss 3293 MB) 	Maximum resident set size (kbytes): 3365828
+K=4 N=61 exit=0 K=4 N=61 solved in 165.9s (rss 3199 MB) 	Maximum resident set size (kbytes): 3251664
+K=5 N=33 exit=0 K=5 N=33 solved in 1300.1s (rss 17897 MB) 	Maximum resident set size (kbytes): 18327752
+K=5 N=34 exit=0 K=5 N=34 solved in 1427.0s (rss 23879 MB) 	Maximum resident set size (kbytes): 24441964

@@ -1,0 +1,25 @@
+{"N": 15, "depth": 1, "r": 14, "states": 1, "avg_key_bytes": 646.0, "secs": 2.0}
+{"N": 15, "depth": 2, "r": 13, "states": 5, "avg_key_bytes": 815.2, "secs": 4.5}
+{"N": 15, "depth": 3, "r": 12, "states": 15, "avg_key_bytes": 1146.2, "secs": 6.9}
+{"N": 15, "depth": 4, "r": 11, "states": 66, "avg_key_bytes": 1373.7, "secs": 9.9}
+{"N": 15, "depth": 5, "r": 10, "states": 287, "avg_key_bytes": 1623.2, "secs": 12.8}
+{"N": 15, "depth": 6, "r": 9, "states": 1419, "avg_key_bytes": 1841.1, "secs": 17.9}
+{"N": 15, "depth": 7, "r": 8, "states": 6844, "avg_key_bytes": 2036.5, "secs": 31.5}
+{"N": 15, "depth": 8, "r": 7, "states": 32499, "avg_key_bytes": 2110.9, "secs": 74.0}
+{"N": 15, "depth": 9, "r": 6, "states": 145334, "avg_key_bytes": 1848.6, "secs": 278.3}
+{"N": 15, "depth": 10, "r": 5, "states": 610456, "avg_key_bytes": 1297.4, "secs": 782.1}
+{"N": 15, "depth": 11, "r": 4, "states": 2386430, "avg_key_bytes": 761.9, "secs": 1544.2}
+{"N": 15, "depth": 12, "r": 3, "states": 8068041, "avg_key_bytes": 390.9, "secs": 2650.9}
+{"N": 16, "depth": 1, "r": 15, "states": 1, "avg_key_bytes": 646.0, "secs": 2.0}
+{"N": 16, "depth": 2, "r": 14, "states": 5, "avg_key_bytes": 815.2, "secs": 4.5}
+{"N": 16, "depth": 3, "r": 13, "states": 15, "avg_key_bytes": 1146.7, "secs": 6.8}
+{"N": 16, "depth": 4, "r": 12, "states": 66, "avg_key_bytes": 1379.2, "secs": 9.3}
+{"N": 16, "depth": 5, "r": 11, "states": 287, "avg_key_bytes": 1622.8, "secs": 12.3}
+{"N": 16, "depth": 6, "r": 10, "states": 1419, "avg_key_bytes": 1841.1, "secs": 17.7}
+{"N": 16, "depth": 7, "r": 9, "states": 6844, "avg_key_bytes": 2036.5, "secs": 32.5}
+{"N": 16, "depth": 8, "r": 8, "states": 32499, "avg_key_bytes": 2199.6, "secs": 76.9}
+{"N": 16, "depth": 9, "r": 7, "states": 145338, "avg_key_bytes": 2133.2, "secs": 290.5}
+{"N": 16, "depth": 10, "r": 6, "states": 610635, "avg_key_bytes": 1757.9, "secs": 937.5}
+{"N": 16, "depth": 11, "r": 5, "states": 2395590, "avg_key_bytes": 1173.6, "secs": 2342.7}
+/usr/local/fbcode/platform010/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-8zi4dvcj', '/mp-4ezdyuzs', '/mp-_jk2o_w_', '/mp-b7o0y5j5', '/mp-2uevucmn', '/mp-m9h86y9x'}
+  warnings.warn(

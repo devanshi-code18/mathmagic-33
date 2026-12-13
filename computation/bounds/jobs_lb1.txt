@@ -1,0 +1,9 @@
+W 9 14 14 24 1 3 strat/W_9_14_m3.json
+W 10 14 14 24 1 3 strat/W_10_14_m3.json
+W 9 16 16 24 1 3 strat/W_9_16_m3.json
+W 10 16 16 24 1 3 strat/W_10_16_m3.json
+W 9 13 13 24 1 3 strat/W_9_13_m3.json
+W 10 13 13 24 1 3 strat/W_10_13_m3.json
+W 9 15 15 24 1 3 strat/W_9_15_m3.json
+W 10 15 15 24 1 3 strat/W_10_15_m3.json
+W 8 15 15 24 1 3 strat/W_8_15_m3.json

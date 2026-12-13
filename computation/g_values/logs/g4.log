@@ -1,0 +1,3 @@
+K=4 e=24 t=4 : TRUE  nodes=3 table=3 time=0.0s
+dump_pos: 3 entries
+RESULT g(4) = 4   floor(log2 K!) = 4  canon=5 leaves=6 full=0

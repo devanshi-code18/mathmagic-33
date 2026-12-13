@@ -1,0 +1,3 @@
+K=3 e=6 t=2 : TRUE  nodes=1 table=1 time=0.0s
+dump_pos: 1 entries
+RESULT g(3) = 2   floor(log2 K!) = 2  canon=1 leaves=0 full=0

@@ -1,0 +1,16 @@
+K 5 N 1 candidates 1 dominant yes states 2 multi 0 | 0 2 |
+K 5 N 2 candidates 1 dominant yes states 4 multi 0 | 0 0 4 |
+K 5 N 3 candidates 1 dominant yes states 9 multi 0 | 0 0 0 8 |
+K 5 N 4 candidates 1 dominant yes states 23 multi 0 | 0 0 0 0 16 |
+K 5 N 5 candidates 1 dominant yes states 62 multi 0 | 0 0 0 0 0 32 |
+K 5 N 6 candidates 1 dominant yes states 148 multi 0 | 0 0 0 0 0 0 64 |
+K 5 N 7 candidates 1 dominant yes states 391 multi 0 | 0 0 0 0 0 0 8 120 |
+K 5 N 8 candidates 1 dominant yes states 992 multi 0 | 0 0 0 0 0 0 0 136 120 |
+K 5 N 9 candidates 1 dominant yes states 2411 multi 0 | 0 0 0 0 0 0 0 0 392 120 |
+K 5 N 10 candidates 1 dominant yes states 5654 multi 0 | 0 0 0 0 0 0 0 0 80 824 120 |
+K 5 N 11 candidates 1 dominant yes states 12648 multi 0 | 0 0 0 0 0 0 0 0 0 736 1192 120 |
+K 5 N 12 candidates 1 dominant yes states 27256 multi 0 | 0 0 0 0 0 0 0 0 0 56 2480 1440 120 |
+K 5 N 13 candidates 1 dominant yes states 56455 multi 0 | 0 0 0 0 0 0 0 0 0 0 1032 5480 1560 120 |
+K 5 N 14 candidates 1 dominant yes states 112272 multi 1 | 0 0 0 0 0 0 0 0 0 0 56 5440 9088 1680 120 |
+K 5 N 15 candidates 1 dominant yes states 214998 multi 10 | 0 0 0 0 0 0 0 0 0 0 0 1368 17392 12088 1800 120 |
+K 5 N 16 candidates 9 dominant NO states 399009 multi 215 | 0 0 0 0 0 0 0 0 0 0 0 56 10000 39176 14264 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10005 39170 14265 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10010 39164 14266 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10015 39158 14267 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10020 39152 14268 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10025 39146 14269 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10030 39140 14270 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10035 39134 14271 1920 120 | 0 0 0 0 0 0 0 0 0 0 0 56 10040 39128 14272 1920 120 |

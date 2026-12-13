@@ -1,0 +1,1222 @@
+The light blue results below are new (beyond the 2020 table). "Chase the runner-up" means: before each game, find the two most likely orders given the results so far, and play the game that separates them; then guess the most likely order. Values marked &dagger; are verified optimal by a computer proof in the Lean proof assistant (compiled evaluation); the unmarked values are verified in Lean by the kernel.<p>
+<CENTER><FONT SIZE=+2>Ranking All the Players in the Tournament</FONT></CENTER>
+<TABLE border=1 align=center cellpadding=4>
+<TR align=center bgcolor=FFFFDD><th rowspan=2 colspan=2><th colspan=6>Players
+<TR align=center bgcolor=FFFFDD><th>2<th>3<th>4<th>5<th>6<th>7
+<TR align=center><th rowspan=101 bgcolor=FFFFDD>G<br>a<br>m<br>e<br>s<th bgcolor=FFFFDD width=20>0
+<td><font color=red>1/2 = 50%
+<td><font color=red>1/6 = 16.7%
+<td><font color=red>1/24 = 4.17%&dagger;
+<td><font color=red>1/120 = .833%&dagger;
+<td><font color=red>1/720 = .139%&dagger;
+<td bgcolor=DDFFFF><font color=red>1/5040 = .0198%&dagger;
+<TR align=center><th bgcolor=FFFFDD>1
+<td><font color=red>2/3 = 66.7%
+<td><font color=red>2/9 = 22.2%
+<td><font color=red>1/18 = 5.56%&dagger;
+<td><font color=red>1/90 = 1.11%&dagger;
+<td><font color=red>1/540 = .185%&dagger;
+<td bgcolor=DDFFFF><font color=red>1/3780 = .0265%&dagger;
+<TR align=center><th bgcolor=FFFFDD>2
+<td><font color=red>2/3 = 66.7%
+<td><font color=red>8/27 = 29.6%
+<td><font color=red>2/27 = 7.41%&dagger;
+<td><font color=red>2/135 = 1.48%&dagger;
+<td><font color=red>1/405 = .247%&dagger;
+<td bgcolor=DDFFFF><font color=red>1/2835 = .0353%&dagger;
+<TR align=center><th bgcolor=FFFFDD>3
+<td><font color=red>20/27 = 74.1%
+<td><font color=red>28/81 = 34.6%
+<td><font color=red>8/81 = 9.88%&dagger;
+<td><font color=red>8/405 = 1.98%&dagger;
+<td><font color=red>4/1215 = .329%&dagger;
+<td bgcolor=DDFFFF><font color=red>4/8505 = .047%&dagger;
+<TR align=center><th bgcolor=FFFFDD>4
+<td><font color=red>20/27 = 74.1%
+<td><font color=red>88/243 = 36.2%
+<td><font color=red>32/243 = 13.2%&dagger;
+<td><font color=red>32/1215 = 2.63%&dagger;
+<td><font color=red>16/3645 = .439%&dagger;
+<td bgcolor=DDFFFF><font color=red>16/25515 = .0627%&dagger;
+<TR align=center><th bgcolor=FFFFDD>5
+<td><font color=red>64/81 = 79%
+<td><font color=red>296/729 = 40.6%
+<td><font color=red>112/729 = 15.4%&dagger;
+<td><font color=red>128/3645 = 3.51%&dagger;
+<td><font color=red>64/10935 = .585%&dagger;
+<td bgcolor=DDFFFF><font color=red>64/76545 = .0836%&dagger;
+<TR align=center><th bgcolor=FFFFDD>6
+<td><font color=red>64/81 = 79%
+<td><font color=red>944/2187 = 43.2%
+<td><font color=red>352/2187 = 16.1%&dagger;
+<td><font color=red>512/10935 = 4.68%&dagger;
+<td><font color=red>256/32805 = .78%&dagger;
+<td bgcolor=DDFFFF><font color=red>256/229635 = .111%&dagger;
+<TR align=center><th bgcolor=FFFFDD>7
+<td><font color=red>1808/2187 = 82.7%
+<td><font color=red>2992/6561 = 45.6%
+<td><font color=red>1216/6561 = 18.5%&dagger;
+<td><font color=red>1984/32805 = 6.05%&dagger;
+<td><font color=red>1024/98415 = 1.04%&dagger;
+<td bgcolor=DDFFFF><font color=red>1024/688905 = .149%&dagger;
+<TR align=center><th bgcolor=FFFFDD>8
+<td bgcolor=DDFFFF><font color=red>1808/2187 = 82.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>9568/19683 = 48.6%
+<td bgcolor=DDFFFF><font color=red>3968/19683 = 20.2%&dagger;
+<td bgcolor=DDFFFF><font color=red>6016/98415 = 6.11%&dagger;
+<td bgcolor=DDFFFF><font color=red>4096/295245 = 1.39%&dagger;
+<td bgcolor=DDFFFF><font color=red>4096/2066715 = .198%&dagger;
+<TR align=center><th bgcolor=FFFFDD>9
+<td bgcolor=DDFFFF><font color=red>16832/19683 = 85.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>29792/59049 = 50.5%
+<td bgcolor=DDFFFF><font color=red>12800/59049 = 21.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>20224/295245 = 6.85%&dagger;
+<td bgcolor=DDFFFF><font color=red>16384/885735 = 1.85%&dagger;
+<td bgcolor=DDFFFF><font color=red>16384/6200145 = .264%&dagger;
+<TR align=center><th bgcolor=FFFFDD>10
+<td bgcolor=DDFFFF><font color=red>16832/19683 = 85.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>94016/177147 = 53.1%
+<td bgcolor=DDFFFF><font color=red>41344/177147 = 23.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>23552/295245 = 7.98%&dagger;
+<td bgcolor=DDFFFF><font color=red>55808/2657205 = 2.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>65536/18600435 = .352%&dagger;
+<TR align=center><th bgcolor=FFFFDD>11
+<td bgcolor=DDFFFF><font color=red>640/729 = 87.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>291904/531441 = 54.9%
+<td bgcolor=DDFFFF><font color=red>44800/177147 = 25.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>5120/59049 = 8.67%&dagger;
+<td bgcolor=DDFFFF><font color=red>177152/7971615 = 2.22%&dagger;
+<td bgcolor=DDFFFF><font color=red>262144/55801305 = .47%&dagger;
+<TR align=center><th bgcolor=FFFFDD>12
+<td bgcolor=DDFFFF><font color=red>640/729 = 87.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>909184/1594323 = 57%
+<td bgcolor=DDFFFF><font color=red>424448/1594323 = 26.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>83456/885735 = 9.42%&dagger;
+<td bgcolor=DDFFFF><font color=red>616448/23914845 = 2.58%&dagger;
+<td bgcolor=DDFFFF><font color=red>.623%&dagger;
+<TR align=center><th bgcolor=FFFFDD>13
+<td bgcolor=DDFFFF><font color=red>476416/531441 = 89.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>2817920/4782969 = 58.9%
+<td bgcolor=DDFFFF><font color=red>1361920/4782969 = 28.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>2456576/23914845 = 10.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>26624/885735 = 3.01%&dagger;
+<td bgcolor=DDFFFF><font color=red>.674%&dagger;
+<TR align=center><th bgcolor=FFFFDD>14
+<td bgcolor=DDFFFF><font color=red>476416/531441 = 89.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>8702720/14348907 = 60.7%
+<td bgcolor=DDFFFF><font color=red>4297216/14348907 = 29.9%&dagger;
+<td bgcolor=DDFFFF><font color=red>8018944/71744535 = 11.2%&dagger;
+<td bgcolor=DDFFFF><font color=red>1396736/43046721 = 3.24%&dagger;
+<td>
+<TR align=center><th bgcolor=FFFFDD>15
+<td bgcolor=DDFFFF><font color=red>4360960/4782969 = 91.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>26887936/43046721 = 62.5%
+<td bgcolor=DDFFFF><font color=red>13573120/43046721 = 31.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>8603648/71744535 = 12%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>16
+<td bgcolor=DDFFFF><font color=red>4360960/4782969 = 91.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>64%
+<td bgcolor=DDFFFF><font color=red>14256128/43046721 = 33.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>12.9%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>17
+<td bgcolor=DDFFFF><font color=red>13265920/14348907 = 92.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>65.6%
+<td bgcolor=DDFFFF><font color=red>34.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>13.8%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>18
+<td bgcolor=DDFFFF><font color=red>13265920/14348907 = 92.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>67%
+<td bgcolor=DDFFFF><font color=red>36.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>14.7%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>19
+<td bgcolor=DDFFFF><font color=red>93.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>68.5%
+<td bgcolor=DDFFFF><font color=red>37.6%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>20
+<td bgcolor=DDFFFF><font color=red>93.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>69.8%
+<td bgcolor=DDFFFF><font color=red>39.1%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>21
+<td bgcolor=DDFFFF><font color=red>94.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>71.2%
+<td bgcolor=DDFFFF><font color=red>40.5%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>22
+<td bgcolor=DDFFFF><font color=red>94.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>72.4%
+<td bgcolor=DDFFFF><font color=red>41.9%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>23
+<td bgcolor=DDFFFF><font color=red>95.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>73.6%
+<td bgcolor=DDFFFF><font color=red>43.3%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>24
+<td bgcolor=DDFFFF><font color=red>95.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>74.7%
+<td bgcolor=DDFFFF><font color=red>44.7%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>25
+<td bgcolor=DDFFFF><font color=red>95.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>75.8%
+<td bgcolor=DDFFFF><font color=red>46%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>26
+<td bgcolor=DDFFFF><font color=red>95.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>76.8%
+<td bgcolor=DDFFFF><font color=red>47.3%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>27
+<td bgcolor=DDFFFF><font color=red>96.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>77.8%
+<td bgcolor=DDFFFF><font color=red>48.6%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>28
+<td bgcolor=DDFFFF><font color=red>96.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>78.8%
+<td bgcolor=DDFFFF><font color=red>49.9%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>29
+<td bgcolor=DDFFFF><font color=red>96.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>79.7%
+<td bgcolor=DDFFFF><font color=red>51.2%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>30
+<td bgcolor=DDFFFF><font color=red>96.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>80.6%
+<td bgcolor=DDFFFF><font color=red>52.4%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>31
+<td bgcolor=DDFFFF><font color=red>97.3%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>81.4%
+<td bgcolor=DDFFFF><font color=red>53.6%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>32
+<td bgcolor=DDFFFF><font color=red>97.3%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>82.2%
+<td bgcolor=DDFFFF><font color=red>54.8%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>33
+<td bgcolor=DDFFFF><font color=red>97.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>83%
+<td bgcolor=DDFFFF><font color=red>56%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>34
+<td bgcolor=DDFFFF><font color=red>97.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>83.7%
+<td bgcolor=DDFFFF><font color=red>57.1%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>35
+<td bgcolor=DDFFFF><font color=red>98%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>84.4%
+<td bgcolor=DDFFFF><font color=red>58.2%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>36
+<td bgcolor=DDFFFF><font color=red>98%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>85.1%
+<td bgcolor=DDFFFF><font color=red>59.3%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>37
+<td bgcolor=DDFFFF><font color=red>98.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>85.7%
+<td bgcolor=DDFFFF><font color=red>60.4%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>38
+<td bgcolor=DDFFFF><font color=red>98.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>86.3%
+<td bgcolor=DDFFFF><font color=red>61.4%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>39
+<td bgcolor=DDFFFF><font color=red>98.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>86.9%
+<td bgcolor=DDFFFF><font color=red>62.4%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>40
+<td bgcolor=DDFFFF><font color=red>98.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>87.5%
+<td bgcolor=DDFFFF><font color=red>63.5%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>41
+<td bgcolor=DDFFFF><font color=red>98.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>88%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>42
+<td bgcolor=DDFFFF><font color=red>98.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>88.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>43
+<td bgcolor=DDFFFF><font color=red>98.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>89%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>44
+<td bgcolor=DDFFFF><font color=red>98.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>89.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>45
+<td bgcolor=DDFFFF><font color=red>99%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>90%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>46
+<td bgcolor=DDFFFF><font color=red>99%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>90.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>47
+<td bgcolor=DDFFFF><font color=red>99.1%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>90.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>48
+<td bgcolor=DDFFFF><font color=red>99.1%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>91.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>49
+<td bgcolor=DDFFFF><font color=red>99.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>91.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>50
+<td bgcolor=DDFFFF><font color=red>99.2%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>91.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>51
+<td bgcolor=DDFFFF><font color=red>99.3%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>92.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>52
+<td bgcolor=DDFFFF><font color=red>99.3%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>92.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>53
+<td bgcolor=DDFFFF><font color=red>99.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>93%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>54
+<td bgcolor=DDFFFF><font color=red>99.4%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>93.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>55
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>93.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>56
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>93.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>57
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>94.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>58
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>94.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>59
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>94.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>60
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>94.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>61
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>95.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>62
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>95.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>63
+<td bgcolor=DDFFFF><font color=red>99.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>95.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>64
+<td bgcolor=DDFFFF><font color=red>99.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>95.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>65
+<td bgcolor=DDFFFF><font color=red>99.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>95.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>66
+<td bgcolor=DDFFFF><font color=red>99.7%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>67
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>68
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>69
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>70
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>71
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>96.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>72
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>73
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>74
+<td bgcolor=DDFFFF><font color=red>99.8%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>75
+<td bgcolor=DDFFFF><font color=red>99.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>76
+<td bgcolor=DDFFFF><font color=red>99.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>77
+<td bgcolor=DDFFFF><font color=red>99.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>78
+<td bgcolor=DDFFFF><font color=red>99.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>79
+<td bgcolor=DDFFFF><font color=red>99.9%
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>80
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>97.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>81
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>82
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>83
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>84
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>85
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>86
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>87
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>88
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>89
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>90
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>91
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>92
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>93
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>94
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>95
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>98.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>96
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>99%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>97
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>99%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>98
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>99.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>99
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>99.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>100
+<td>
+<td bgcolor=DDFFFF>chase the runner-up<br><font color=red>99.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+</TABLE><p>
+<CENTER><FONT SIZE=+2>Guessing Only Winner of Tournament</FONT></CENTER>
+<TABLE border=1 align=center cellpadding=4>
+<TR align=center bgcolor=FFFFDD><th rowspan=2 colspan=2><th colspan=7>Players
+<TR align=center bgcolor=FFFFDD><th>2<th>3<th>4<th>5<th>6<th>7<th>8
+<TR align=center><th rowspan=63 bgcolor=FFFFDD>G<br>a<br>m<br>e<br>s<th bgcolor=FFFFDD width=20>0
+<td><font color=red>1/2 = 50%
+<td><font color=red>1/3 = 33.3%&dagger;
+<td><font color=red>1/4 = 25%&dagger;
+<td><font color=red>1/5 = 20%&dagger;
+<td><font color=red>1/6 = 16.7%&dagger;
+<td><font color=red>1/7 = 14.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>1/8 = 12.5%&dagger;
+<TR align=center><th bgcolor=FFFFDD>1
+<td><font color=red>2/3 = 66.7%
+<td><font color=red>4/9 = 44.4%&dagger;
+<td><font color=red>1/3 = 33.3%&dagger;
+<td><font color=red>4/15 = 26.7%&dagger;
+<td><font color=red>2/9 = 22.2%&dagger;
+<td><font color=red>4/21 = 19%&dagger;
+<td bgcolor=DDFFFF><font color=red>1/6 = 16.7%&dagger;
+<TR align=center><th bgcolor=FFFFDD>2
+<td><font color=red>2/3 = 66.7%
+<td><font color=red>14/27 = 51.9%&dagger;
+<td><font color=red>7/18 = 38.9%&dagger;
+<td><font color=red>14/45 = 31.1%&dagger;
+<td><font color=red>7/27 = 25.9%&dagger;
+<td><font color=red>2/9 = 22.2%&dagger;
+<td bgcolor=DDFFFF><font color=red>7/36 = 19.4%&dagger;
+<TR align=center><th bgcolor=FFFFDD>3
+<td><font color=red>20/27 = 74.1%
+<td><font color=red>44/81 = 54.3%&dagger;
+<td><font color=red>4/9 = 44.4%&dagger;
+<td><font color=red>16/45 = 35.6%&dagger;
+<td><font color=red>8/27 = 29.6%&dagger;
+<td><font color=red>16/63 = 25.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>2/9 = 22.2%&dagger;
+<TR align=center><th bgcolor=FFFFDD>4
+<td><font color=red>20/27 = 74.1%
+<td><font color=red>140/243 = 57.6%&dagger;
+<td><font color=red>38/81 = 46.9%&dagger;
+<td><font color=red>52/135 = 38.5%&dagger;
+<td><font color=red>26/81 = 32.1%&dagger;
+<td><font color=red>52/189 = 27.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>13/54 = 24.1%&dagger;
+<TR align=center><th bgcolor=FFFFDD>5
+<td><font color=red>64/81 = 79%
+<td><font color=red>148/243 = 60.9%&dagger;
+<td><font color=red>40/81 = 49.4%&dagger;
+<td><font color=red>1496/3645 = 41%&dagger;
+<td><font color=red>28/81 = 34.6%&dagger;
+<td><font color=red>8/27 = 29.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>7/27 = 25.9%&dagger;
+<TR align=center><th bgcolor=FFFFDD>6
+<td><font color=red>64/81 = 79%
+<td><font color=red>1376/2187 = 62.9%&dagger;
+<td><font color=red>1124/2187 = 51.4%&dagger;
+<td><font color=red>944/2187 = 43.2%&dagger;
+<td><font color=red>268/729 = 36.8%&dagger;
+<td><font color=red>20/63 = 31.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>5/18 = 27.8%&dagger;
+<TR align=center><th bgcolor=FFFFDD>7
+<td><font color=red>1808/2187 = 82.7%
+<td><font color=red>4304/6561 = 65.6%&dagger;
+<td><font color=red>392/729 = 53.8%&dagger;
+<td><font color=red>986/2187 = 45.1%&dagger;
+<td><font color=red>7624/19683 = 38.7%&dagger;
+<td><font color=red>572/1701 = 33.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>8/27 = 29.6%&dagger;
+<TR align=center><th bgcolor=FFFFDD>8
+<td><font color=red>1808/2187 = 82.7%
+<td><font color=red>13256/19683 = 67.3%&dagger;
+<td><font color=red>10936/19683 = 55.6%&dagger;
+<td><font color=red>3085/6561 = 47%&dagger;
+<td><font color=red>296/729 = 40.6%&dagger;
+<td><font color=red>243823/688905 = 35.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>76/243 = 31.3%&dagger;
+<TR align=center><th bgcolor=FFFFDD>9
+<td><font color=red>16832/19683 = 85.5%
+<td><font color=red>13664/19683 = 69.4%&dagger;
+<td><font color=red>3776/6561 = 57.6%&dagger;
+<td><font color=red>143816/295245 = 48.7%&dagger;
+<td><font color=red>124736/295245 = 42.2%&dagger;
+<td><font color=red>5680/15309 = 37.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>80/243 = 32.9%&dagger;
+<TR align=center><th bgcolor=FFFFDD>10
+<td><font color=red>16832/19683 = 85.5%
+<td><font color=red>41936/59049 = 71%&dagger;
+<td><font color=red>104984/177147 = 59.3%&dagger;
+<td><font color=red>447236/885735 = 50.5%&dagger;
+<td><font color=red>1164556/2657205 = 43.8%&dagger;
+<td><font color=red>1436096/3720087 = 38.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>2124434/6200145 = 34.3%&dagger;
+<TR align=center><th bgcolor=FFFFDD>11
+<td><font color=red>640/729 = 87.8%
+<td><font color=red>128848/177147 = 72.7%&dagger;
+<td><font color=red>4000/6561 = 61%&dagger;
+<td><font color=red>276712/531441 = 52.1%&dagger;
+<td><font color=red>3616384/7971615 = 45.4%&dagger;
+<td><font color=red>4470392/11160261 = 40.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>784/2187 = 35.8%&dagger;
+<TR align=center><th bgcolor=FFFFDD>12
+<td><font color=red>640/729 = 87.8%
+<td><font color=red>1182112/1594323 = 74.1%&dagger;
+<td><font color=red>332528/531441 = 62.6%&dagger;
+<td><font color=red>4276042/7971615 = 53.6%&dagger;
+<td><font color=red>11194744/23914845 = 46.8%&dagger;
+<td><font color=red>13874431/33480783 = 41.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>6897584/18600435 = 37.1%&dagger;
+<TR align=center><th bgcolor=FFFFDD>13
+<td bgcolor=DDFFFF><font color=red>476416/531441 = 89.6%
+<td bgcolor=DDFFFF><font color=red>1205696/1594323 = 75.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>3066448/4782969 = 64.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>13179008/23914845 = 55.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>11542432/23914845 = 48.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>42.8%&dagger;
+<td>
+<TR align=center><th bgcolor=FFFFDD>14
+<td bgcolor=DDFFFF><font color=red>476416/531441 = 89.6%
+<td bgcolor=DDFFFF><font color=red>11032832/14348907 = 76.9%&dagger;
+<td bgcolor=DDFFFF><font color=red>3135328/4782969 = 65.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>1502816/2657205 = 56.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>21353020/43046721 = 49.6%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>15
+<td bgcolor=DDFFFF><font color=red>4360960/4782969 = 91.2%
+<td bgcolor=DDFFFF><font color=red>415360/531441 = 78.2%&dagger;
+<td bgcolor=DDFFFF><font color=red>28827872/43046721 = 67%&dagger;
+<td bgcolor=DDFFFF><font color=red>13851584/23914845 = 57.9%&dagger;
+<td bgcolor=DDFFFF><font color=red>12187664/23914845 = 51%&dagger;
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>16
+<td bgcolor=DDFFFF><font color=red>4360960/4782969 = 91.2%
+<td bgcolor=DDFFFF><font color=red>34139840/43046721 = 79.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>68.2%&dagger;
+<td bgcolor=DDFFFF><font color=red>59.3%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>17
+<td bgcolor=DDFFFF><font color=red>13265920/14348907 = 92.5%
+<td bgcolor=DDFFFF><font color=red>80.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>69.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>60.6%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>18
+<td bgcolor=DDFFFF><font color=red>13265920/14348907 = 92.5%
+<td bgcolor=DDFFFF><font color=red>81.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>70.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>61.8%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>19
+<td bgcolor=DDFFFF><font color=red>93.5%
+<td bgcolor=DDFFFF><font color=red>82.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>71.9%&dagger;
+<td bgcolor=DDFFFF><font color=red>63%&dagger;
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>20
+<td bgcolor=DDFFFF><font color=red>93.5%
+<td bgcolor=DDFFFF><font color=red>83.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>73%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>21
+<td bgcolor=DDFFFF><font color=red>94.4%
+<td bgcolor=DDFFFF><font color=red>84.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>74.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>22
+<td bgcolor=DDFFFF><font color=red>94.4%
+<td bgcolor=DDFFFF><font color=red>85%&dagger;
+<td bgcolor=DDFFFF><font color=red>75%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>23
+<td bgcolor=DDFFFF><font color=red>95.2%
+<td bgcolor=DDFFFF><font color=red>85.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>76.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>24
+<td bgcolor=DDFFFF><font color=red>95.2%
+<td bgcolor=DDFFFF><font color=red>86.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>76.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>25
+<td bgcolor=DDFFFF><font color=red>95.8%
+<td bgcolor=DDFFFF><font color=red>87.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>77.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>26
+<td bgcolor=DDFFFF><font color=red>95.8%
+<td bgcolor=DDFFFF><font color=red>87.8%&dagger;
+<td bgcolor=DDFFFF><font color=red>78.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>27
+<td bgcolor=DDFFFF><font color=red>96.4%
+<td bgcolor=DDFFFF><font color=red>88.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>79.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>28
+<td bgcolor=DDFFFF><font color=red>96.4%
+<td bgcolor=DDFFFF><font color=red>89%&dagger;
+<td bgcolor=DDFFFF><font color=red>80.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>29
+<td bgcolor=DDFFFF><font color=red>96.9%
+<td bgcolor=DDFFFF><font color=red>89.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>81.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>30
+<td bgcolor=DDFFFF><font color=red>96.9%
+<td bgcolor=DDFFFF><font color=red>90.1%&dagger;
+<td bgcolor=DDFFFF><font color=red>81.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>31
+<td bgcolor=DDFFFF><font color=red>97.3%
+<td bgcolor=DDFFFF><font color=red>90.6%&dagger;
+<td bgcolor=DDFFFF><font color=red>82.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>32
+<td bgcolor=DDFFFF><font color=red>97.3%
+<td bgcolor=DDFFFF><font color=red>91%&dagger;
+<td bgcolor=DDFFFF><font color=red>83.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>33
+<td bgcolor=DDFFFF><font color=red>97.7%
+<td bgcolor=DDFFFF><font color=red>91.5%&dagger;
+<td bgcolor=DDFFFF><font color=red>83.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>34
+<td bgcolor=DDFFFF><font color=red>97.7%
+<td bgcolor=DDFFFF><font color=red>91.9%&dagger;
+<td bgcolor=DDFFFF><font color=red>84.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>35
+<td bgcolor=DDFFFF><font color=red>98%
+<td bgcolor=DDFFFF><font color=red>92.3%&dagger;
+<td bgcolor=DDFFFF><font color=red>85%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>36
+<td bgcolor=DDFFFF><font color=red>98%
+<td bgcolor=DDFFFF><font color=red>92.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>85.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>37
+<td bgcolor=DDFFFF><font color=red>98.2%
+<td bgcolor=DDFFFF><font color=red>93%&dagger;
+<td bgcolor=DDFFFF><font color=red>86.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>38
+<td bgcolor=DDFFFF><font color=red>98.2%
+<td bgcolor=DDFFFF><font color=red>93.4%&dagger;
+<td bgcolor=DDFFFF><font color=red>86.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>39
+<td bgcolor=DDFFFF><font color=red>98.5%
+<td bgcolor=DDFFFF><font color=red>93.7%&dagger;
+<td bgcolor=DDFFFF><font color=red>87.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>40
+<td bgcolor=DDFFFF><font color=red>98.5%
+<td bgcolor=DDFFFF><font color=red>94%&dagger;
+<td bgcolor=DDFFFF><font color=red>87.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>41
+<td bgcolor=DDFFFF><font color=red>98.6%
+<td bgcolor=DDFFFF><font color=red>94.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>42
+<td bgcolor=DDFFFF><font color=red>98.6%
+<td bgcolor=DDFFFF><font color=red>94.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>43
+<td bgcolor=DDFFFF><font color=red>98.8%
+<td bgcolor=DDFFFF><font color=red>94.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>44
+<td bgcolor=DDFFFF><font color=red>98.8%
+<td bgcolor=DDFFFF><font color=red>95.1%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>45
+<td bgcolor=DDFFFF><font color=red>99%
+<td bgcolor=DDFFFF><font color=red>95.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>46
+<td bgcolor=DDFFFF><font color=red>99%
+<td bgcolor=DDFFFF><font color=red>95.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>47
+<td bgcolor=DDFFFF><font color=red>99.1%
+<td bgcolor=DDFFFF><font color=red>95.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>48
+<td bgcolor=DDFFFF><font color=red>99.1%
+<td bgcolor=DDFFFF><font color=red>96%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>49
+<td bgcolor=DDFFFF><font color=red>99.2%
+<td bgcolor=DDFFFF><font color=red>96.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>50
+<td bgcolor=DDFFFF><font color=red>99.2%
+<td bgcolor=DDFFFF><font color=red>96.4%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>51
+<td bgcolor=DDFFFF><font color=red>99.3%
+<td bgcolor=DDFFFF><font color=red>96.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>52
+<td bgcolor=DDFFFF><font color=red>99.3%
+<td bgcolor=DDFFFF><font color=red>96.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>53
+<td bgcolor=DDFFFF><font color=red>99.4%
+<td bgcolor=DDFFFF><font color=red>96.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>54
+<td bgcolor=DDFFFF><font color=red>99.4%
+<td bgcolor=DDFFFF><font color=red>97%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>55
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF><font color=red>97.2%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>56
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF><font color=red>97.3%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>57
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF><font color=red>97.5%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>58
+<td bgcolor=DDFFFF><font color=red>99.5%
+<td bgcolor=DDFFFF><font color=red>97.6%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>59
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF><font color=red>97.7%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>60
+<td bgcolor=DDFFFF><font color=red>99.6%
+<td bgcolor=DDFFFF><font color=red>97.8%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>61
+<td>
+<td bgcolor=DDFFFF><font color=red>97.9%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+<TR align=center><th bgcolor=FFFFDD>62
+<td>
+<td bgcolor=DDFFFF><font color=red>98%&dagger;
+<td>
+<td>
+<td>
+<td>
+<td>
+</TABLE><p>

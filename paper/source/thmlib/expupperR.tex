@@ -1,0 +1,25 @@
+\begin{theorem}[a ranking strategy that reaches the exponent]\label{thm:expupperR}
+Let $K\ge2$, $L=K(K-1)/2$, $\frac12\le p<1$, $q=1-p$, $r=\log(p/q)$. The minimum-adjacent-margin rule described below (its choices depend only on the current state) satisfies, for every horizon $N\ge0$,
+\[
+1-\mathrm{success}_R\ \le\ \big[1+L(N+1)^2\big]^{L}\,e^{\,r(L-1)/K}\,e^{-N\,\C_{1/K}(p)} .
+\]
+The same bound holds conditionally on each true order.
+\end{theorem}
+\noindent\emph{The rule.} Keep a current order, initially arbitrary. Play the neighbouring pair of the current order whose net head-to-head record, counted in favour of the current order, is smallest (ties broken by a fixed rule that depends only on the state). If the lower-placed player wins a game played at record $0$, swap the two players in the current order. At the end, guess the current order. The current order always agrees with the sign of every nonzero net record.
+\begin{proof}
+Fix the true order $s$, write records $r_t(e)$ of pairs $e$ after $t$ games in its orientation, and let $a=1/K$, $c=p^{1-a}q^a+p^aq^{1-a}=e^{-\C_{1/K}(p)}$.
+
+\emph{Step 1: exact moments.} As in Step 3 of the proof of Theorem~\ref{thm:expupperW}: if each game receives a weight $\theta\in\{a,1-a\}$ that depends only on its time and its pair (a schedule fixed in advance), and $\mathrm{Score}$ is the sum of the weights times $\pm1$ according to whether the better player in $s$ won, then $\mathbb E_s[e^{-r\,\mathrm{Score}}]=c^N$, so $\Pr_s[\mathrm{Score}\le B]\le e^{rB}c^N$.
+
+\emph{Step 2: a deterministic excursion lemma.} On a path on which the guess is wrong, some neighbouring pair of the final order has $r_N\le0$. On every such path there are at most $L$ time intervals $[\mathrm{lo}_v,\mathrm{hi}_v)$, each attached to a pair $w_v$, with the intervals of any one pair disjoint, such that
+\[
+\sum_e r_N(e)+(K-2)\sum_v\big(r_{\mathrm{hi}_v}(w_v)-r_{\mathrm{lo}_v}(w_v)\big)\ \le\ L-1 .
+\]
+The intervals come from the pairs with final record at least $2$: such a pair has a last time at which it was played, as a smallest neighbouring record, at value $r_N-1$, staying positive afterwards; from that time the smallest neighbouring record stays positive, and the set of neighbouring pairs stays fixed, until it next reaches $0$. These excursions carry the credit that offsets the large final records.
+
+\emph{Step 3: covering.} Give weight $1-a$ to the games on $w_v$ inside $[\mathrm{lo}_v,\mathrm{hi}_v)$ and weight $a$ to every other game. Since every game on a pair $e$ moves $r(e)$ by $\pm1$,
+\[
+\mathrm{Score}=a\sum_er_N(e)+(1-2a)\sum_v\Delta_v=a\Big[\sum_er_N(e)+(K-2)\sum_v\Delta_v\Big]\le\frac{L-1}K,
+\]
+with $\Delta_v=r_{\mathrm{hi}_v}(w_v)-r_{\mathrm{lo}_v}(w_v)$. Such a schedule is given by $L$ slots, each blank or a triple (pair, $\mathrm{lo}$, $\mathrm{hi}$), so there are at most $[1+L(N+1)^2]^L$ of them (this count includes invalid endpoint pairs and is slightly larger than necessary). Every error path lies in one of the events $\{\mathrm{Score}\le(L-1)/K\}$, and the union bound with Step 1 gives the claim for each true order; average over $s$.
+\end{proof}

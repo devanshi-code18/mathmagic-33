@@ -1,0 +1,16 @@
+\begin{theorem}[three players against $e$ lies]\label{thm:liarK3}
+For every $e\ge0$: $N_3(e)=3e+3$. This has two independent Lean proofs: the potential argument below with the general lower bound, and a derivation from Theorem~\ref{thm:k3}.
+\end{theorem}
+\begin{proof}
+The lower bound $N_3(e)\ge3e+3$ is Corollary~\ref{cor:liarS}. For the upper bound we describe a strategy and show that with $N=3e+3$ games it names the true order whenever that order has at most $e$ upsets.
+
+\emph{The policy.} Keep a \emph{leader} $L$, an order with the fewest upsets. In the coordinates of $L$ let $a\le C$ be the net margins of its two adjacent pairs (top--middle and middle--bottom), oriented in favour of $L$, and $R$ the net margin of its outer pair (top--bottom). Play the adjacent pair with margin $a$. If $L$'s favourite wins, the margin becomes $a+1$ (and the two adjacent margins are re-sorted). If it loses and $a\ge1$, the margin becomes $a-1$ and $L$ stays the leader. If it loses and $a=0$, the order $L'$ obtained from $L$ by swapping that pair becomes the leader; its adjacent pairs are the swapped pair (margin $1$) and $L$'s old outer pair (margin $R$), and its outer pair is $L$'s other adjacent pair (margin $C$). Start from $(a,C,R)=(0,0,0)$. By induction $0\le a\le C$ and $R\ge0$ at all times, so the triple evolves as
+\[
+\text{win: }(a,C,R)\mapsto\mathrm{sort}(a+1,C),\,R;\qquad \text{loss, }a\ge1:\ (a-1,C,R);\qquad \text{loss, }a=0:\ \mathrm{sort}(1,R),\,C .
+\]
+\emph{Upset excesses.} With $S$ the sum of the net margins oriented by an order, the leader has $S^*=a+C+R$, and every other order differs from $L$ on at least one adjacent pair, so its $S$ is at most $S^*-2a$ (swapping the $a$-pair gives exactly $S^*-2a$; any other order loses at least $2a$ as well since $C\ge a$ and $R\ge0$). As an order with sum $S$ has $(t-S)/2$ upsets after $t$ games, every order other than $L$ has at least $(t-Q)/2$ upsets, where $Q:=S^*-2a=C+R-a$.
+
+\emph{Potential.} Let $\Phi=3(C+R)-a-4+2[C=a]+2[R=0]$, so $\Phi=0$ at the start. Each game raises $\Phi$ by at most $1$: a win with $a<C$ changes it by $-1+2[C=a+1]$; a win with $a=C$ by $3-2=1$; a loss with $a\ge1$ by $1-2[C=a]$; a loss with $a=0$ by $-1+2[R=1]$ if $R\ge1$, and by $3-2=1$ if $R=0$ (the new triple is then $(0,1,C)$). Hence $\Phi\le t$ after $t$ games, and $3Q=3(C+R)-3a\le\Phi+4-2a\le t+4$.
+
+\emph{Conclusion.} After $N=3e+3$ games every order other than $L$ has at least $(N-Q)/2\ge(N-2)/3=e+\frac13$ upsets, so an order with at most $e$ upsets can only be $L$. Guessing $L$ is therefore correct on every path on which the true order has at most $e$ upsets.
+\end{proof}

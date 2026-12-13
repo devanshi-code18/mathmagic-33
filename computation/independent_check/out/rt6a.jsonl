@@ -1,0 +1,3 @@
+{"obj": "R", "K": 6, "N": 10, "value": "55808/2657205", "dec": "0.0210025196", "friedman": null, "cmp": "n/a", "states": 5467, "canon_calls": 0, "level_sizes": [1, 1, 5, 15, 64, 253, 1053, 4075], "secs": 4.17, "engine": "rtrunc", "r0": 3}
+{"obj": "R", "K": 6, "N": 11, "value": "177152/7971615", "dec": "0.0222228494", "friedman": null, "cmp": "n/a", "states": 20473, "canon_calls": 0, "level_sizes": [1, 1, 5, 15, 64, 253, 1054, 4106, 14974], "secs": 11.2, "engine": "rtrunc", "r0": 3}
+{"obj": "R", "K": 6, "N": 12, "value": "616448/23914845", "dec": "0.0257767926", "friedman": null, "cmp": "n/a", "states": 71085, "canon_calls": 0, "level_sizes": [1, 1, 5, 15, 64, 253, 1054, 4110, 15194, 50388], "secs": 27.63, "engine": "rtrunc", "r0": 3}

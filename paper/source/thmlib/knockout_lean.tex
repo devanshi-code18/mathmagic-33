@@ -1,0 +1,6 @@
+\begin{theorem}[knockout first round]\label{thm:knockout}
+For every $p$ and $m\ge1$, $N\ge m$: $\PW(2m,N)\ge p\cdot\PW(m,N-m)$. More precisely, for every winner strategy $s'$ for $m$ players with $N-m$ games, the strategy ``first round: player $k$ plays player $m+k$ for every $k<m$; then play $s'$ on the $m$ winners'' has winner success exactly $p\cdot\mathrm{success}_W(s')$.
+\end{theorem}
+\begin{proof}
+Relabel so that the first-listed player of each first-round pair won. The joint law of the true order and the results is invariant under permuting the pairs, and so are the events ``every first-listed player won'' and ``the overall best is a first-round winner''. Hence, given the first-round results and that the best player won its game, the relative order of the $m$ winners is uniform over the $m!$ orders, and the later games among winners depend only on that relative order. The best player wins its first game with probability $p$, and then $s'$ names it with probability $\mathrm{success}_W(s')$; if it lost, it is not among the winners and the guess is wrong. Taking $s'$ optimal gives the inequality.
+\end{proof}

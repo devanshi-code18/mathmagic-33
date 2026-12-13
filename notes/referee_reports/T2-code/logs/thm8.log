@@ -1,0 +1,3 @@
+thm8: states M<=30 (r=0: 6336, r=1: 5734); differences across x in [(2, 1), (201, 100), (3, 1), (7, 2), (10, 1), (1000, 1)]: guess 0, last game 0
+   below 2: x=199/100: guess sets differing from x>=2: 22, last-game sets differing: 42
+   below 2: x=1999/1000: guess sets differing from x>=2: 19, last-game sets differing: 36

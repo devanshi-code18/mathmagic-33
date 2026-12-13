@@ -1,0 +1,2 @@
+{"obj": "R", "K": 6, "N": 13, "value": "26624/885735", "dec": "0.0300586519", "friedman": null, "cmp": "n/a", "states": 227617, "canon_calls": 0, "level_sizes": [1, 1, 5, 15, 64, 253, 1054, 4111, 15222, 51989, 154902], "secs": 97.98, "engine": "rtrunc", "r0": 3}
+{"obj": "R", "K": 6, "N": 14, "value": "1396736/43046721", "dec": "0.0324469778", "friedman": null, "cmp": "n/a", "states": 669381, "canon_calls": 0, "level_sizes": [1, 1, 5, 15, 64, 253, 1054, 4111, 15226, 52167, 165506, 430978], "secs": 254.41, "engine": "rtrunc", "r0": 3}

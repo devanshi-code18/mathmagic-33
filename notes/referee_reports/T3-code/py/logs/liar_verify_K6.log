@@ -1,0 +1,4 @@
+K=6: reachable positive-entry masks=890, inequalities=13852, least max G=10, initial masks=70 (max |P|=10), H(empty)=10
+  T3 cert: K=6 S=10 B_max=10 labels=890
+  same reachable set: True  |mine-T3|= 0  |T3-mine|= 0
+  T3 labels satisfy my inequalities: True  violations= 0  my least labels <= T3 labels: True  max T3 label= 10

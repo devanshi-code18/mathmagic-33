@@ -1,0 +1,75 @@
+ROOT N 2 opt 484 mmonly 484 EQUAL
+r 2 states 6772081 minmargin_fail 0
+ROOT N 3 opt 10648 mmonly 10648 EQUAL
+r 3 states 3977382 minmargin_fail 0
+ROOT N 4 opt 234256 mmonly 234256 EQUAL
+r 4 states 2270622 minmargin_fail 15150
+  mmfail r 4 k 6 N_min 10 d -2 0 0 0 -1 -1 0 -1 -1 0 opt 16 mm 512
+  mmfail r 4 k 6 N_min 10 d -1 -1 -1 0 -1 0 1 -1 0 0 opt 48 mm 8
+  mmfail r 4 k 7 N_min 11 d -3 0 0 0 -1 -1 0 -1 -1 0 opt 16 mm 512
+ROOT N 5 opt 5153632 mmonly 5153632 EQUAL
+r 5 states 1256120 minmargin_fail 5075
+  mmfail r 5 k 5 N_min 10 d -2 0 0 0 -1 0 0 -1 1 0 opt 128 mm 72
+  mmfail r 5 k 5 N_min 10 d -1 -1 -1 1 -1 0 0 0 0 0 opt 8 mm 160
+  mmfail r 5 k 5 N_min 10 d -1 -1 0 0 0 -1 0 1 0 -1 opt 32 mm 256
+ROOT N 6 opt 113379904 mmonly 113379904 EQUAL
+r 6 states 671147 minmargin_fail 9582
+  mmfail r 6 k 5 N_min 11 d -2 0 0 0 -1 0 0 -2 0 0 opt 16 mm 840
+  mmfail r 6 k 6 N_min 12 d -3 0 0 0 -1 0 0 -2 0 0 opt 16 mm 840
+  mmfail r 6 k 7 N_min 13 d -4 0 0 0 -1 0 0 -2 0 0 opt 16 mm 840
+ROOT N 7 opt 2480185400 mmonly 2480185400 EQUAL
+r 7 states 344923 minmargin_fail 11456
+  mmfail r 7 k 6 N_min 13 d -2 -1 0 0 1 -1 0 0 1 0 opt 160 mm 8
+  mmfail r 7 k 6 N_min 13 d -2 0 0 0 -1 -1 0 -1 -1 0 opt 16 mm 512
+  mmfail r 7 k 6 N_min 13 d -1 -1 -1 0 -1 0 1 -1 0 0 opt 32 mm 8
+ROOT N 8 opt 52225618280 mmonly 52225618280 EQUAL
+r 8 states 169782 minmargin_fail 8328
+  mmfail r 8 k 5 N_min 13 d -2 0 0 0 -1 0 0 -1 -1 0 opt 96 mm 512
+  mmfail r 8 k 5 N_min 13 d -1 -1 -1 1 -1 0 0 0 0 0 opt 8 mm 160
+  mmfail r 8 k 6 N_min 14 d -3 0 0 0 -1 0 0 -1 -1 0 opt 96 mm 512
+ROOT N 9 opt 1123240536440 mmonly 1123240536440 EQUAL
+r 9 states 79595 minmargin_fail 4578
+  mmfail r 9 k 5 N_min 14 d -2 -1 0 1 0 -1 0 0 0 0 opt 8 mm 144
+  mmfail r 9 k 5 N_min 14 d -2 0 0 0 -1 0 0 -1 0 1 opt 16 mm 328
+  mmfail r 9 k 5 N_min 14 d -2 0 0 0 -1 0 0 -1 1 0 opt 128 mm 72
+ROOT N 10 opt 24256850973960 mmonly 24239702263480 LOSS
+r 10 states 35364 minmargin_fail 2623
+  mmfail r 10 k 4 N_min 14 d -1 -1 0 1 0 -1 0 0 0 0 opt 8 mm 144
+  mmfail r 10 k 4 N_min 14 d -1 -1 0 1 0 0 0 0 0 -1 opt 4 mm 16
+  mmfail r 10 k 5 N_min 15 d -3 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+ROOT N 11 opt 516956451774840 mmonly 516956451774840 EQUAL
+r 11 states 14776 minmargin_fail 1227
+  mmfail r 11 k 4 N_min 15 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 11 k 5 N_min 16 d -3 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 11 k 5 N_min 16 d -2 -1 0 1 0 -1 0 0 0 0 opt 8 mm 144
+ROOT N 12 opt 11049625833748920 mmonly 11049625833748920 EQUAL
+r 12 states 5783 minmargin_fail 487
+  mmfail r 12 k 4 N_min 16 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 12 k 4 N_min 16 d -1 -1 0 1 0 0 0 0 0 -1 opt 8 mm 16
+  mmfail r 12 k 5 N_min 17 d -3 0 0 0 -1 0 0 -1 0 0 opt 32 mm 840
+ROOT N 13 opt 236220425817179320 mmonly 236178925937817720 LOSS
+r 13 states 2099 minmargin_fail 144
+  mmfail r 13 k 4 N_min 17 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 13 k 5 N_min 18 d -3 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 13 k 5 N_min 18 d -3 0 0 1 -1 0 0 0 0 0 opt 24 mm 676
+ROOT N 14 opt 5044375698712474520 mmonly 5043234452030030520 LOSS
+r 14 states 711 minmargin_fail 45
+  mmfail r 14 k 4 N_min 18 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 14 k 5 N_min 19 d -3 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 14 k 5 N_min 19 d -3 0 0 1 -1 0 0 0 0 0 opt 24 mm 676
+ROOT N 15 opt 107554431206302120920 mmonly 107544616484833102520 LOSS
+r 15 states 222 minmargin_fail 15
+  mmfail r 15 k 4 N_min 19 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+  mmfail r 15 k 5 N_min 20 d -3 0 0 0 -1 0 0 -1 0 0 opt 32 mm 840
+  mmfail r 15 k 5 N_min 20 d -3 0 0 1 -1 0 0 0 0 0 opt 24 mm 676
+ROOT N 16 opt 2295294649037706576920 mmonly 2294993359913541360920 LOSS
+r 16 states 68 minmargin_fail 1
+  mmfail r 16 k 4 N_min 20 d -2 0 0 0 -1 0 0 -1 0 0 opt 16 mm 840
+ROOT N 17 opt 48918515264800639960920 mmonly 48910752048367982895320 LOSS
+r 17 states 19 minmargin_fail 0
+ROOT N 18 opt 1042020377394298689267320 mmonly 1041878972365357147891320 LOSS
+r 18 states 6 minmargin_fail 0
+ROOT N 19 opt 22199293220123716880221720 mmonly 22196564268774163422533720 LOSS
+r 19 states 2 minmargin_fail 0
+ROOT N 20 opt 472458692261727300757968120 mmonly 472377398455352469190616120 LOSS
+r 20 states 1 minmargin_fail 0

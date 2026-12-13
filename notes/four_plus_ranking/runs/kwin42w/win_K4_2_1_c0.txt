@@ -1,0 +1,277 @@
+ROOT N 2 opt 16 mmonly 16 EQUAL
+r 2 states 8274597 minmargin_fail 0
+r 2 L 0 groups 35 fail 1 witness [d -8 -7 5 -6 6 6 opt 63] [d -9 -8 -7 -8 3 -5 opt 63] [d -18 -3 -2 -11 -1 -4 opt 63] [d -18 -3 -2 -11 -1 4 opt 8] [d -18 -3 -2 -11 -1 4 opt 8] [d -18 -3 -2 -11 0 -5 opt 63]
+r 2 L 1 groups 474 fail 0
+r 2 minimal_window_L 1 (relevant window r-1 = 1)
+ROOT N 3 opt 64 mmonly 64 EQUAL
+r 3 states 7126622 minmargin_fail 0
+r 3 L 0 groups 35 fail 1 witness [d -13 -11 1 -3 0 -9 opt 63] [d -9 -8 8 -7 0 7 opt 63] [d -9 -4 4 -6 -5 7 opt 63] [d -9 -4 4 -6 -5 7 opt 63] [d -9 -4 4 -6 -4 -8 opt 63] [d -9 -4 4 -6 -4 -8 opt 63]
+r 3 L 1 groups 474 fail 1 witness [d -16 -7 -1 1 3 -2 opt 8] [d -9 -4 5 -8 -7 -6 opt 63] [d -25 -3 2 0 -4 4 opt 26] [d -25 -3 2 0 -5 3 opt 63] [d -25 -3 2 0 -5 3 opt 63] [d -25 -3 2 2 -6 0 opt 24]
+r 3 L 2 groups 3154 fail 0
+r 3 minimal_window_L 2 (relevant window r-1 = 2)
+ROOT N 4 opt 256 mmonly 256 EQUAL
+r 4 states 6114666 minmargin_fail 0
+r 4 L 0 groups 35 fail 11 witness [d -16 -5 -1 0 -11 0 opt 40] [d -27 -3 -2 0 -6 0 opt 40] [d -14 -7 -6 -6 0 0 opt 40] [d -16 -3 -3 -15 0 0 opt 40] [d -14 -8 1 0 0 -8 opt 40] [d -14 -7 -7 0 5 0 opt 40]
+r 4 L 1 groups 474 fail 1 witness [d -10 -2 8 -2 -3 8 opt 63] [d -8 -7 -6 7 -8 -2 opt 63] [d -17 -8 2 -5 2 0 opt 63] [d -17 -5 0 2 4 -3 opt 24] [d -17 -5 0 2 4 -3 opt 10] [d -17 -5 0 2 3 -4 opt 1]
+r 4 L 2 groups 3154 fail 1 witness [d -12 -8 -5 -6 5 -1 opt 63] [d -12 -8 -5 -6 5 -1 opt 63] [d -7 -7 7 -3 -7 -3 opt 61] [d -7 -7 7 -3 -6 -4 opt 60] [d -7 -7 7 -3 -6 -4 opt 15] [d -7 -7 7 -4 6 3 opt 63]
+r 4 L 3 groups 13583 fail 0
+r 4 minimal_window_L 3 (relevant window r-1 = 3)
+ROOT N 5 opt 896 mmonly 896 EQUAL
+r 5 states 5225513 minmargin_fail 0
+r 5 L 0 groups 35 fail 5 witness [d -25 -5 3 0 0 -3 opt 60] [d -16 -5 1 0 0 -1 opt 24] [d -16 -5 7 0 -7 0 opt 60] [d -7 -2 1 0 -1 0 opt 24] [d -7 -2 1 0 0 -1 opt 16] [d -14 -7 8 0 -8 0 opt 60]
+r 5 L 1 groups 474 fail 26 witness [d -16 -1 7 1 -7 -1 opt 37] [d -22 -1 4 1 -4 -1 opt 37] [d -21 -1 5 1 -5 -1 opt 37] [d -12 -1 8 1 -8 -1 opt 37] [d -17 -1 5 1 -5 -1 opt 37] [d -16 -1 5 1 -5 -1 opt 37]
+r 5 L 2 groups 3154 fail 1 witness [d -19 -3 -2 -2 -6 3 opt 63] [d -9 -8 4 -3 -9 4 opt 1] [d -17 -2 0 -3 0 -7 opt 24] [d -17 -2 0 -3 -1 -6 opt 63] [d -17 -2 0 -2 -5 3 opt 63] [d -17 -2 0 -2 -5 3 opt 63]
+r 5 L 3 groups 13583 fail 1 witness [d -14 -7 -1 -8 -3 -4 opt 32] [d -11 -10 4 -10 1 0 opt 32] [d -7 1 1 -6 -5 4 opt 42] [d -7 1 1 -6 -5 -4 opt 1] [d -9 -7 -1 -1 -7 5 opt 63] [d -9 -7 -1 -1 -7 5 opt 63]
+r 5 L 4 groups 44104 fail 0
+r 5 minimal_window_L 4 (relevant window r-1 = 4)
+ROOT N 6 opt 2816 mmonly 2816 EQUAL
+r 6 states 4446931 minmargin_fail 10555
+  mmfail r 6 k 7 N_min 13 d -3 -1 3 0 0 0 opt 2 mm 8
+  mmfail r 6 k 7 N_min 13 d -2 -2 2 0 -1 0 opt 20 mm 8
+  mmfail r 6 k 7 N_min 13 d -2 -1 1 0 -1 -2 opt 18 mm 8
+r 6 L 0 groups 35 fail 17 witness [d -12 -8 -4 0 0 0 opt 56] [d -15 -9 -4 0 0 0 opt 56] [d -16 -14 -5 0 0 0 opt 56] [d -16 -14 -5 0 0 0 opt 56] [d -16 -14 -5 0 0 0 opt 56] [d -16 -14 -5 0 0 0 opt 56]
+r 6 L 1 groups 474 fail 33 witness [d -10 -5 1 0 -8 0 opt 40] [d -9 0 0 -7 0 2 opt 8] [d -14 0 5 0 -9 -8 opt 40] [d -14 0 5 0 -8 -9 opt 40] [d -14 0 5 0 -7 -10 opt 32] [d -14 0 5 0 -11 -6 opt 40]
+r 6 L 2 groups 3154 fail 33 witness [d -9 -2 2 2 -2 -6 opt 33] [d -11 -2 2 2 -2 -3 opt 1] [d -23 -2 2 2 -2 -5 opt 33] [d -23 -2 2 2 -2 -5 opt 33] [d -7 -2 2 2 -2 -5 opt 33] [d -6 -2 2 2 -2 -5 opt 33]
+r 6 L 3 groups 13583 fail 1 witness [d -13 -2 6 -7 2 -4 opt 63] [d -8 -8 3 -6 -7 4 opt 25] [d -14 -7 -4 -6 0 -5 opt 48] [d -14 -7 -4 -6 -1 -4 opt 63] [d -14 -7 -4 -6 -1 -4 opt 63] [d -14 -7 -4 -6 4 1 opt 9]
+r 6 L 4 groups 44015 fail 1 witness [d -14 -3 1 -1 -10 5 opt 1] [d -9 -6 0 -8 -7 6 opt 63] [d -20 0 1 -5 -1 -7 opt 30] [d -14 0 8 -5 -1 7 opt 3] [d -14 0 8 -5 -1 7 opt 48] [d -14 0 8 -5 -2 6 opt 3]
+r 6 L 5 groups 114175 fail 0
+r 6 minimal_window_L 5 (relevant window r-1 = 5)
+ROOT N 7 opt 9728 mmonly 9728 EQUAL
+r 7 states 3767607 minmargin_fail 9438
+  mmfail r 7 k 7 N_min 14 d -2 -2 2 -1 0 0 opt 20 mm 8
+  mmfail r 7 k 8 N_min 15 d -3 -2 2 -1 0 0 opt 4 mm 8
+  mmfail r 7 k 8 N_min 15 d -3 -2 2 1 0 0 opt 36 mm 8
+r 7 L 0 groups 35 fail 15 witness [d -19 -12 2 0 -2 0 opt 24] [d -12 -6 4 0 -4 0 opt 60] [d -22 -5 1 0 -1 0 opt 56] [d -22 -5 1 0 0 -1 opt 56] [d -8 -3 1 0 -1 0 opt 56] [d -12 -3 6 0 -6 0 opt 60]
+r 7 L 1 groups 474 fail 48 witness [d -18 -5 0 -1 0 2 opt 32] [d -9 -6 0 -1 0 8 opt 33] [d -17 -4 0 -1 0 5 opt 33] [d -15 -10 -1 0 0 7 opt 33] [d -12 -10 -1 0 0 9 opt 33] [d -13 -9 0 1 2 0 opt 32]
+r 7 L 2 groups 3154 fail 76 witness [d -10 -1 7 1 -7 -1 opt 37] [d -8 -1 3 1 -3 -1 opt 1] [d -11 -1 6 1 -6 -1 opt 37] [d -12 -1 3 1 -3 -1 opt 1] [d -11 -1 3 1 -3 -1 opt 1] [d -18 -1 7 1 -7 -1 opt 37]
+r 7 L 3 groups 13582 fail 29 witness [d -13 -3 3 3 -3 -6 opt 33] [d -15 -3 3 3 -3 -5 opt 33] [d -12 -3 3 3 -3 -10 opt 33] [d -11 -3 3 3 -3 -9 opt 33] [d -11 -3 3 3 -3 -9 opt 33] [d -15 -3 3 3 -3 -4 opt 32]
+r 7 L 4 groups 43887 fail 1 witness [d -9 -5 7 -5 -1 7 opt 63] [d -12 -5 0 2 -9 7 opt 63] [d -13 0 3 -7 -7 -5 opt 63] [d -13 -7 1 -1 -6 7 opt 63] [d -13 -7 1 -1 -6 7 opt 63] [d -13 0 3 -7 -7 -5 opt 63]
+r 7 L 5 groups 112770 fail 1 witness [d -8 -2 1 -6 -4 -6 opt 9] [d -12 -1 1 -10 1 -10 opt 63] [d -11 -8 6 -6 1 3 opt 33] [d -11 -8 6 -6 2 -2 opt 39] [d -11 -8 6 -6 2 -2 opt 53] [d -10 -7 -1 0 -8 9 opt 63]
+r 7 L 6 groups 237999 fail 0
+r 7 minimal_window_L 6 (relevant window r-1 = 6)
+ROOT N 8 opt 31744 mmonly 31744 EQUAL
+r 8 states 3177162 minmargin_fail 29791
+  mmfail r 8 k 4 N_min 12 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 8 k 5 N_min 13 d -4 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 8 k 6 N_min 14 d -5 0 0 -1 0 0 opt 8 mm 52
+r 8 L 0 groups 35 fail 22 witness [d -26 -5 -2 0 0 0 opt 56] [d -12 -6 -3 0 0 0 opt 56] [d -16 -9 -9 0 0 0 opt 56] [d -16 -9 -9 0 0 0 opt 56] [d -4 -4 -3 0 0 0 opt 56] [d -4 -4 -3 0 0 0 opt 56]
+r 8 L 1 groups 474 fail 113 witness [d -29 -3 -1 0 1 0 opt 40] [d -12 -8 -1 0 0 1 opt 40] [d -17 -12 -1 0 0 1 opt 40] [d -20 -11 -1 0 0 1 opt 40] [d -20 -11 -1 0 1 0 opt 40] [d -2 -2 -1 0 0 1 opt 8]
+r 8 L 2 groups 3154 fail 136 witness [d -12 -6 -5 -11 0 0 opt 40] [d -19 -5 0 0 -6 0 opt 40] [d -12 -9 -8 0 5 0 opt 40] [d -20 -4 -3 -5 0 0 opt 8] [d -20 -4 -4 0 4 0 opt 40] [d -20 -4 -4 0 0 -4 opt 40]
+r 8 L 3 groups 13580 fail 70 witness [d -11 -8 -3 -2 2 5 opt 40] [d -22 -3 1 2 -2 -4 opt 32] [d -7 -3 -3 2 3 2 opt 40] [d -11 -10 -2 3 4 2 opt 40] [d -9 -3 -1 2 -2 -6 opt 40] [d -11 -3 0 2 -2 -3 opt 40]
+r 8 L 4 groups 43707 fail 29 witness [d -7 -4 4 4 -4 -7 opt 33] [d -13 -4 4 4 -4 -5 opt 1] [d -7 -4 4 4 -4 -5 opt 32] [d -8 -4 4 4 -4 -5 opt 32] [d -7 -4 4 4 -4 -5 opt 1] [d -9 -4 4 4 -4 -9 opt 33]
+r 8 L 5 groups 111084 fail 1 witness [d -13 -3 0 -6 -2 -7 opt 63] [d -14 0 1 -6 -4 -8 opt 24] [d -8 -5 6 -7 1 -1 opt 7] [d -11 -6 10 -7 0 0 opt 32] [d -8 -5 6 -7 0 2 opt 48] [d -8 -5 6 -7 0 2 opt 3]
+r 8 L 6 groups 230578 fail 1 witness [d -12 -1 -1 -7 -1 -12 opt 8] [d -10 -2 -1 -2 -8 9 opt 63] [d -10 0 0 -8 -7 9 opt 24] [d -11 -4 0 1 -9 8 opt 48] [d -11 -3 0 -7 0 -7 opt 15] [d -10 -2 9 -8 1 3 opt 63]
+r 8 L 7 groups 403512 fail 0
+r 8 minimal_window_L 7 (relevant window r-1 = 7)
+ROOT N 9 opt 102400 mmonly 102400 EQUAL
+r 9 states 2666014 minmargin_fail 34581
+  mmfail r 9 k 6 N_min 15 d -2 -2 0 -1 1 0 opt 8 mm 4
+  mmfail r 9 k 7 N_min 16 d -4 0 1 -1 -1 0 opt 8 mm 52
+  mmfail r 9 k 7 N_min 16 d -3 -2 0 -1 1 0 opt 8 mm 4
+r 9 L 0 groups 35 fail 25 witness [d -23 -5 -1 0 0 0 opt 56] [d -9 -6 -3 0 0 0 opt 56] [d -17 -12 -1 0 0 0 opt 56] [d -10 -8 -8 0 0 0 opt 56] [d -17 -12 -1 0 0 0 opt 56] [d -17 -12 -1 0 0 0 opt 56]
+r 9 L 1 groups 474 fail 127 witness [d -6 -6 -1 0 0 0 opt 56] [d -7 -6 -1 0 0 0 opt 56] [d -18 -13 -1 0 0 0 opt 56] [d -18 -13 -1 0 0 0 opt 56] [d -3 -2 -1 0 0 0 opt 16] [d -15 -11 -1 0 0 0 opt 56]
+r 9 L 2 groups 3154 fail 216 witness [d -12 -5 -2 0 0 5 opt 32] [d -10 -3 0 -2 0 6 opt 32] [d -10 -6 0 -2 0 7 opt 32] [d -18 -9 0 2 3 0 opt 32] [d -12 -10 -2 0 8 0 opt 32] [d -20 -5 0 2 3 0 opt 32]
+r 9 L 3 groups 13576 fail 191 witness [d -14 -1 5 1 -5 -1 opt 37] [d -9 -1 5 1 -5 -1 opt 37] [d -13 -1 6 1 -6 -1 opt 37] [d -13 -1 7 1 -7 -1 opt 37] [d -22 -1 4 1 -4 -1 opt 1] [d -15 -1 5 1 -5 -1 opt 37]
+r 9 L 4 groups 43460 fail 75 witness [d -8 -8 -4 -3 3 0 opt 40] [d -17 -4 -3 0 3 -3 opt 40] [d -18 -5 -4 3 0 3 opt 40] [d -16 -5 -4 3 0 3 opt 40] [d -11 -9 -4 -3 3 0 opt 40] [d -9 -4 -4 -3 3 0 opt 40]
+r 9 L 5 groups 109069 fail 24 witness [d -6 -5 5 5 -5 -6 opt 33] [d -7 -5 5 5 -5 -6 opt 1] [d -7 -5 5 5 -5 -6 opt 32] [d -6 -5 5 5 -5 -6 opt 33]
+r 9 L 6 groups 222321 fail 1 witness [d -13 1 8 -9 -1 1 opt 63] [d -10 -2 9 -7 -1 0 opt 63] [d -10 -3 0 -4 -7 7 opt 8] [d -15 -3 7 -7 0 0 opt 1] [d -10 -3 0 -3 -8 7 opt 63] [d -10 -3 0 -3 -8 7 opt 63]
+r 9 L 7 groups 381608 fail 1 witness [d -10 -4 0 -9 -2 -8 opt 32] [d -11 -4 -1 -8 0 -9 opt 10] [d -10 -2 10 -9 -1 -1 opt 7] [d -10 -2 10 -9 -1 -1 opt 52] [d -10 -2 10 -9 -1 1 opt 63] [d -10 -2 10 -9 -1 1 opt 63]
+r 9 L 8 groups 581023 fail 0
+r 9 minimal_window_L 8 (relevant window r-1 = 8)
+ROOT N 10 opt 330752 mmonly 330752 EQUAL
+r 10 states 2225395 minmargin_fail 48447
+  mmfail r 10 k 4 N_min 14 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 10 k 5 N_min 15 d -4 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 10 k 5 N_min 15 d -3 0 0 -1 0 1 opt 8 mm 20
+r 10 L 0 groups 35 fail 29 witness [d -18 -5 0 0 0 0 opt 32] [d -15 -10 0 0 0 0 opt 32] [d -20 -6 0 0 0 0 opt 32] [d -20 -6 0 0 0 0 opt 32] [d -21 -6 0 0 0 0 opt 32] [d -21 -6 0 0 0 0 opt 32]
+r 10 L 1 groups 474 fail 166 witness [d -8 -6 -1 0 1 0 opt 40] [d -26 -3 -1 0 0 1 opt 40] [d -9 -7 -1 0 1 0 opt 40] [d -12 -9 -1 0 1 0 opt 40] [d -13 -12 -1 0 1 0 opt 40] [d -13 -12 -1 0 0 1 opt 40]
+r 10 L 2 groups 3154 fail 373 witness [d -23 -4 -2 0 0 2 opt 40] [d -10 -6 -2 0 2 0 opt 40] [d -22 -2 -2 0 0 -2 opt 40] [d -9 -3 -2 0 2 0 opt 8] [d -18 -4 -2 0 2 0 opt 40] [d -13 -6 -2 0 2 0 opt 40]
+r 10 L 3 groups 13568 fail 320 witness [d -13 -6 2 0 -9 0 opt 40] [d -15 -4 0 -8 0 5 opt 40] [d -11 -7 -6 0 0 5 opt 40] [d -13 -2 0 -5 0 10 opt 40] [d -11 -5 0 -5 0 5 opt 40] [d -8 0 0 -4 0 4 opt 40]
+r 10 L 4 groups 43132 fail 180 witness [d -13 -3 8 -1 -6 0 opt 3] [d -18 -3 6 -1 -4 0 opt 3] [d -13 -3 7 -1 -5 0 opt 3] [d -14 -3 8 -1 -6 0 opt 3] [d -16 -3 5 -1 -3 0 opt 1] [d -15 -3 6 -1 -4 0 opt 3]
+r 10 L 5 groups 106660 fail 62 witness [d -12 -6 -5 -4 4 0 opt 40] [d -13 -5 -3 0 4 -4 opt 40] [d -5 -4 -2 0 -4 4 opt 8] [d -5 -5 -2 -4 0 -4 opt 32] [d -7 -6 -5 4 0 4 opt 40] [d -8 -5 -5 -4 4 0 opt 40]
+r 10 L 6 groups 213068 fail 23 witness [d -8 -6 -3 1 6 -6 opt 40] [d -10 -6 0 6 -6 -4 opt 41] [d -7 -6 1 6 -6 -6 opt 41] [d -7 -6 1 6 -6 -6 opt 41] [d -6 -6 1 -6 -6 -6 opt 41] [d -6 -6 -2 -6 -3 -6 opt 41]
+r 10 L 7 groups 358861 fail 1 witness [d -8 -5 0 -8 0 -8 opt 48] [d -11 -2 -1 -10 0 -8 opt 3] [d -9 -2 -1 -9 0 -8 opt 48] [d -9 -2 1 -8 -3 -8 opt 40] [d -9 -2 1 -9 -1 -9 opt 47] [d -9 -2 1 -9 -1 -9 opt 61]
+r 10 L 8 groups 539539 fail 1 witness [d -12 0 0 -9 0 -9 opt 62] [d -9 -4 0 -9 0 -9 opt 61] [d -10 -2 0 -9 0 -9 opt 15] [d -10 -2 0 -9 0 -9 opt 60] [d -10 -2 0 0 -9 9 opt 27] [d -13 -1 9 -9 0 0 opt 53]
+r 10 L 9 groups 754859 fail 0
+r 10 minimal_window_L 9 (relevant window r-1 = 9)
+ROOT N 11 opt 1075200 mmonly 1075200 EQUAL
+r 11 states 1847290 minmargin_fail 51113
+  mmfail r 11 k 4 N_min 15 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 11 k 4 N_min 15 d -2 -1 1 0 0 0 opt 4 mm 8
+  mmfail r 11 k 5 N_min 16 d -4 0 0 -1 0 0 opt 8 mm 52
+r 11 L 0 groups 35 fail 27 witness [d -16 -8 -2 0 0 0 opt 8] [d -6 -4 -3 0 0 0 opt 56] [d -4 -2 -1 0 0 0 opt 32] [d -4 -2 -1 0 0 0 opt 16] [d -10 -6 -1 0 0 0 opt 56] [d -16 -8 -2 0 0 0 opt 16]
+r 11 L 1 groups 474 fail 202 witness [d -18 -11 -1 0 0 0 opt 56] [d -14 -8 -1 0 0 0 opt 56] [d -19 -7 -1 0 0 0 opt 56] [d -18 -5 -1 0 0 0 opt 56] [d -17 -2 -1 0 0 0 opt 16] [d -10 -8 -1 0 0 0 opt 56]
+r 11 L 2 groups 3154 fail 431 witness [d -24 -6 0 0 -1 0 opt 40] [d -14 -10 0 0 0 -1 opt 40] [d -15 -14 0 0 0 -1 opt 40] [d -23 -4 0 0 0 -1 opt 40] [d -18 -12 0 0 -1 0 opt 40] [d -16 -6 0 0 0 -1 opt 40]
+r 11 L 3 groups 13552 fail 497 witness [d -15 -3 -2 0 0 -9 opt 32] [d -10 -9 0 3 6 0 opt 32] [d -18 -2 0 -3 0 4 opt 32] [d -19 -3 -2 0 0 -5 opt 32] [d -18 -3 -1 0 0 -9 opt 32] [d -12 -9 0 -3 0 6 opt 32]
+r 11 L 4 groups 42707 fail 369 witness [d -13 -1 6 1 -6 -1 opt 37] [d -16 -1 5 1 -5 -1 opt 1] [d -12 -1 6 1 -6 -1 opt 37] [d -11 -1 5 1 -5 -1 opt 1] [d -10 -1 5 1 -5 -1 opt 1] [d -16 -1 6 1 -6 -1 opt 37]
+r 11 L 5 groups 103818 fail 131 witness [d -12 -7 7 -1 -4 0 opt 3] [d -11 -7 6 -1 -3 0 opt 1] [d -12 -5 8 -1 -5 0 opt 3] [d -12 -9 6 1 0 -3 opt 3] [d -11 -5 7 -1 -4 0 opt 3] [d -13 -6 6 -1 -3 0 opt 1]
+r 11 L 6 groups 202874 fail 44 witness [d -8 -6 -3 5 -5 0 opt 40] [d -8 -7 -6 5 0 5 opt 40] [d -7 -6 -3 0 5 -5 opt 40] [d -6 -3 -3 -5 0 -5 opt 40] [d -6 -6 -3 0 -5 5 opt 40] [d -10 -6 -3 0 5 -5 opt 40]
+r 11 L 7 groups 335441 fail 21 witness [d -7 -6 -2 -7 -1 -7 opt 9] [d -7 -5 -1 -7 -1 -7 opt 40] [d -7 -5 -2 -7 -2 -7 opt 41] [d -7 -3 -2 -7 -1 -7 opt 9] [d -7 -6 -3 -1 -7 7 opt 9] [d -7 -6 -3 -1 -7 7 opt 40]
+r 11 L 8 groups 498546 fail 1 witness [d -10 0 9 -9 0 2 opt 33] [d -10 -2 9 -9 0 0 opt 32] [d -9 -2 -1 0 -9 9 opt 56] [d -10 -2 10 -9 0 0 opt 63] [d -9 -2 -1 0 -9 9 opt 11] [d -9 -2 0 0 -9 9 opt 26]
+r 11 L 9 groups 692105 fail 1 witness [d -10 -1 0 0 -10 10 opt 59] [d -10 -1 0 0 -10 10 opt 59] [d -11 0 10 -10 0 0 opt 55] [d -11 0 10 -10 0 0 opt 55] [d -10 -1 0 -10 0 -10 opt 61] [d -10 -1 0 -10 0 -10 opt 47]
+r 11 L 10 groups 909140 fail 0
+r 11 minimal_window_L 10 (relevant window r-1 = 10)
+ROOT N 12 opt 3395584 mmonly 3395584 EQUAL
+r 12 states 1524386 minmargin_fail 52397
+  mmfail r 12 k 3 N_min 15 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 12 k 4 N_min 16 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 12 k 5 N_min 17 d -4 0 0 -1 0 0 opt 8 mm 52
+r 12 L 0 groups 35 fail 28 witness [d -7 -5 0 0 0 0 opt 32] [d -16 -5 0 0 0 0 opt 32] [d -21 -1 0 0 0 0 opt 16] [d -21 -1 0 0 0 0 opt 8] [d -22 -7 0 0 0 0 opt 32] [d -22 -7 0 0 0 0 opt 32]
+r 12 L 1 groups 474 fail 215 witness [d -7 -4 -3 0 0 0 opt 16] [d -15 -7 -3 0 0 0 opt 8] [d -14 -9 -3 0 0 0 opt 32] [d -16 -4 -4 0 0 0 opt 56] [d -12 -10 -5 0 0 0 opt 56] [d -7 -7 -7 0 0 0 opt 56]
+r 12 L 2 groups 3154 fail 615 witness [d -11 -8 -2 0 0 0 opt 56] [d -16 -6 -2 0 0 0 opt 56] [d -17 -5 -2 0 0 0 opt 56] [d -17 -5 -2 0 0 0 opt 56] [d -23 -4 -2 0 0 0 opt 56] [d -18 -10 -2 0 0 0 opt 56]
+r 12 L 3 groups 13529 fail 796 witness [d -15 -7 -3 0 0 3 opt 40] [d -9 -5 -3 0 0 3 opt 40] [d -17 -3 -3 0 0 -3 opt 40] [d -7 -6 -3 0 3 0 opt 40] [d -17 -4 -3 0 3 0 opt 8] [d -15 -6 -3 0 3 0 opt 40]
+r 12 L 4 groups 42156 fail 522 witness [d -15 -7 0 0 0 -7 opt 40] [d -14 -3 0 -5 0 6 opt 32] [d -14 -6 -1 0 -8 0 opt 40] [d -8 -6 -3 0 -5 0 opt 40] [d -11 -8 -2 0 0 -5 opt 40] [d -16 0 0 -5 0 9 opt 32]
+r 12 L 5 groups 100566 fail 268 witness [d -15 -3 6 -1 -4 0 opt 1] [d -11 -3 7 -1 -5 0 opt 2] [d -12 -3 7 -1 -5 0 opt 3] [d -10 -3 6 -1 -4 0 opt 3] [d -12 -3 8 -1 -6 0 opt 2] [d -11 -3 6 -1 -4 0 opt 1]
+r 12 L 6 groups 191877 fail 95 witness [d -10 -5 -4 4 -4 0 opt 40] [d -6 -6 -5 -4 4 0 opt 40] [d -9 -6 -5 4 0 4 opt 40] [d -11 -5 -3 0 4 -4 opt 8] [d -10 -7 -5 -4 4 0 opt 40] [d -11 -5 -5 0 4 -4 opt 40]
+r 12 L 7 groups 311686 fail 23 witness [d -7 -4 -2 -6 0 -6 opt 32] [d -8 -7 -2 6 -6 0 opt 32] [d -7 -6 -3 -6 0 -6 opt 40] [d -7 -3 -3 -6 0 -6 opt 40] [d -7 -6 -3 0 -6 6 opt 40] [d -7 -7 -3 -6 0 -6 opt 40]
+r 12 L 8 groups 458340 fail 5 witness [d -8 -3 -1 -8 -2 -8 opt 41] [d -8 -3 0 -8 -1 -8 opt 32] [d -8 -4 0 -8 -1 -8 opt 32] [d -8 -1 0 -8 -1 -8 opt 33] [d -8 -3 -2 -8 -1 -8 opt 9] [d -8 -1 -1 -8 -1 -8 opt 41]
+r 12 L 9 groups 631351 fail 0
+r 12 minimal_window_L 9 (relevant window r-1 = 11)
+ROOT N 13 opt 10895360 mmonly 10895360 EQUAL
+r 13 states 1250015 minmargin_fail 46038
+  mmfail r 13 k 4 N_min 17 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 13 k 4 N_min 17 d -2 -1 1 0 0 0 opt 4 mm 8
+  mmfail r 13 k 5 N_min 18 d -4 0 0 -1 0 0 opt 8 mm 52
+r 13 L 0 groups 35 fail 29 witness [d -10 -7 -6 0 0 0 opt 56] [d -12 -2 -1 0 0 0 opt 16] [d -6 -6 -2 0 0 0 opt 16] [d -13 -12 -2 0 0 0 opt 16] [d -17 -9 -3 0 0 0 opt 56] [d -17 -9 -3 0 0 0 opt 56]
+r 13 L 1 groups 474 fail 242 witness [d -14 -2 -1 0 0 0 opt 16] [d -13 -13 -1 0 0 0 opt 56] [d -12 -2 -1 0 0 0 opt 16] [d -11 -6 -1 0 0 0 opt 56] [d -11 -6 -1 0 0 0 opt 56] [d -11 -3 -1 0 0 0 opt 56]
+r 13 L 2 groups 3154 fail 678 witness [d -21 -6 1 0 -1 0 opt 8] [d -8 -8 1 0 -1 0 opt 8] [d -12 -4 1 0 -1 0 opt 8] [d -8 -4 1 0 -1 0 opt 8] [d -12 -8 1 0 0 -1 opt 8] [d -12 -8 1 0 -1 0 opt 8]
+r 13 L 3 groups 13488 fail 958 witness [d -12 -5 -1 0 0 2 opt 32] [d -16 -9 -1 0 0 2 opt 32] [d -17 -9 -1 0 0 2 opt 32] [d -9 -7 -1 0 2 0 opt 32] [d -7 -5 -1 0 2 0 opt 32] [d -21 -4 -1 0 2 0 opt 8]
+r 13 L 4 groups 41470 fail 742 witness [d -11 -4 -4 0 0 -5 opt 40] [d -14 -4 -3 0 0 -5 opt 40] [d -6 -5 0 -4 0 5 opt 32] [d -10 -6 -4 0 5 0 opt 40] [d -7 -4 -1 0 0 -7 opt 32] [d -11 -5 0 -4 0 7 opt 32]
+r 13 L 5 groups 96729 fail 356 witness [d -13 -1 6 1 -6 -1 opt 1] [d -14 -1 6 1 -6 -1 opt 1] [d -11 -1 6 1 -6 -1 opt 37] [d -12 -1 7 1 -7 -1 opt 36] [d -12 -1 6 1 -6 -1 opt 1]
+r 13 L 6 groups 180198 fail 131 witness [d -9 -3 0 3 -5 -4 opt 8] [d -8 -5 -3 3 -3 -6 opt 40] [d -7 -5 -5 -3 3 5 opt 40] [d -7 -5 -2 3 -3 -6 opt 40] [d -11 -5 0 3 -3 -6 opt 40] [d -10 -5 -1 3 -3 -6 opt 40]
+r 13 L 7 groups 287843 fail 42 witness [d -6 -3 -3 -5 0 -5 opt 40] [d -6 -4 -3 -5 0 -5 opt 32] [d -9 -6 -4 0 5 -5 opt 40] [d -8 -6 -3 0 5 -5 opt 8] [d -7 -6 -5 0 5 -5 opt 40] [d -10 -6 -3 5 -5 0 opt 32]
+r 13 L 8 groups 419061 fail 9 witness [d -8 -3 -3 -7 0 -7 opt 40] [d -8 -5 -2 -7 0 -7 opt 32] [d -8 -3 -2 -7 0 -7 opt 32] [d -8 -2 -2 -7 0 -7 opt 40] [d -8 -4 -2 -7 0 -7 opt 32] [d -8 -4 -3 -7 0 -7 opt 40]
+r 13 L 9 groups 571778 fail 0
+r 13 minimal_window_L 9 (relevant window r-1 = 12)
+ROOT N 14 opt 34377728 mmonly 34377728 EQUAL
+r 14 states 1018167 minmargin_fail 43562
+  mmfail r 14 k 3 N_min 17 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 14 k 4 N_min 18 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 14 k 5 N_min 19 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 15 opt 108584960 mmonly 108584960 EQUAL
+r 15 states 823377 minmargin_fail 38403
+  mmfail r 15 k 4 N_min 19 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 15 k 4 N_min 19 d -2 -1 1 0 0 0 opt 4 mm 8
+  mmfail r 15 k 5 N_min 20 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 16 opt 342147072 mmonly 342147072 EQUAL
+r 16 states 660740 minmargin_fail 35525
+  mmfail r 16 k 3 N_min 19 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 16 k 4 N_min 20 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 16 k 4 N_min 20 d -2 -1 0 0 -1 0 opt 16 mm 40
+ROOT N 17 opt 1071644672 mmonly 1071644672 EQUAL
+r 17 states 525858 minmargin_fail 29891
+  mmfail r 17 k 4 N_min 21 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 17 k 4 N_min 21 d -2 -1 1 0 0 0 opt 4 mm 8
+  mmfail r 17 k 5 N_min 22 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 18 opt 3360047104 mmonly 3359916032 LOSS
+r 18 states 414799 minmargin_fail 25659
+  mmfail r 18 k 3 N_min 21 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 18 k 4 N_min 22 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 18 k 4 N_min 22 d -2 -1 0 0 -1 0 opt 16 mm 40
+ROOT N 19 opt 10480615424 mmonly 10480549888 LOSS
+r 19 states 324052 minmargin_fail 21200
+  mmfail r 19 k 4 N_min 23 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 19 k 4 N_min 23 d -2 -1 1 0 0 0 opt 4 mm 8
+  mmfail r 19 k 5 N_min 24 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 20 opt 32684048384 mmonly 32679985152 LOSS
+r 20 states 250538 minmargin_fail 17468
+  mmfail r 20 k 3 N_min 23 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 20 k 4 N_min 24 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 20 k 4 N_min 24 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 21 opt 101627854848 mmonly 101625102336 LOSS
+r 21 states 191517 minmargin_fail 13921
+  mmfail r 21 k 3 N_min 24 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 21 k 4 N_min 25 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 21 k 4 N_min 25 d -2 -1 1 0 0 0 opt 4 mm 8
+ROOT N 22 opt 315568226304 mmonly 315491024896 LOSS
+r 22 states 144601 minmargin_fail 10968
+  mmfail r 22 k 3 N_min 25 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 22 k 4 N_min 26 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 22 k 4 N_min 26 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 23 opt 978159271936 mmonly 978088230912 LOSS
+r 23 states 107713 minmargin_fail 8524
+  mmfail r 23 k 3 N_min 26 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 23 k 4 N_min 27 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 23 k 4 N_min 27 d -2 -1 1 0 0 0 opt 4 mm 8
+ROOT N 24 opt 3027420315648 mmonly 3026283921408 LOSS
+r 24 states 79056 minmargin_fail 6490
+  mmfail r 24 k 3 N_min 27 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 24 k 4 N_min 28 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 24 k 4 N_min 28 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 25 opt 9355688148992 mmonly 9354371661824 LOSS
+r 25 states 57076 minmargin_fail 4888
+  mmfail r 25 k 3 N_min 28 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 25 k 4 N_min 29 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 25 k 5 N_min 30 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 26 opt 28878741176320 mmonly 28864737443840 LOSS
+r 26 states 40471 minmargin_fail 3574
+  mmfail r 26 k 3 N_min 29 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 26 k 4 N_min 30 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 26 k 4 N_min 30 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 27 opt 89003444928512 mmonly 88984106565632 LOSS
+r 27 states 28122 minmargin_fail 2629
+  mmfail r 27 k 3 N_min 30 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 27 k 4 N_min 31 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 27 k 5 N_min 32 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 28 opt 274081665515520 mmonly 273932204638208 LOSS
+r 28 states 19104 minmargin_fail 1822
+  mmfail r 28 k 3 N_min 31 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 28 k 4 N_min 32 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 28 k 4 N_min 32 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 29 opt 842746497597440 mmonly 842502299975680 LOSS
+r 29 states 12653 minmargin_fail 1239
+  mmfail r 29 k 3 N_min 32 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 29 k 4 N_min 33 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 29 k 5 N_min 34 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 30 opt 2589591583326208 mmonly 2588118264840192 LOSS
+r 30 states 8145 minmargin_fail 801
+  mmfail r 30 k 3 N_min 33 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 30 k 4 N_min 34 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 30 k 4 N_min 34 d -1 -1 0 -1 -1 0 opt 1 mm 32
+ROOT N 31 opt 7946501726666752 mmonly 7943679295619072 LOSS
+r 31 states 5071 minmargin_fail 494
+  mmfail r 31 k 3 N_min 34 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 31 k 4 N_min 35 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 31 k 5 N_min 36 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 32 opt 24370115935993856 mmonly 24356202339106816 LOSS
+r 32 states 3044 minmargin_fail 290
+  mmfail r 32 k 3 N_min 35 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 32 k 4 N_min 36 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 32 k 5 N_min 37 d -4 0 0 -1 0 0 opt 8 mm 52
+ROOT N 33 opt 74650932721221632 mmonly 74620465884168192 LOSS
+r 33 states 1750 minmargin_fail 169
+  mmfail r 33 k 3 N_min 36 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 33 k 4 N_min 37 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 33 k 5 N_min 38 d -3 -1 0 -1 0 0 opt 8 mm 52
+ROOT N 34 opt 228534212259479552 mmonly 228405021832642560 LOSS
+r 34 states 957 minmargin_fail 84
+  mmfail r 34 k 4 N_min 38 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 34 k 5 N_min 39 d -4 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 34 k 5 N_min 39 d -3 -1 0 -1 0 0 opt 8 mm 52
+ROOT N 35 opt 698941257891708928 mmonly 698628198597918720 LOSS
+r 35 states 494 minmargin_fail 43
+  mmfail r 35 k 3 N_min 38 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 35 k 4 N_min 39 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 35 k 5 N_min 40 d -3 -1 0 -1 0 0 opt 8 mm 52
+ROOT N 36 opt 2136355650383380480 mmonly 2135156462362558464 LOSS
+r 36 states 240 minmargin_fail 16
+  mmfail r 36 k 4 N_min 40 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 36 k 5 N_min 41 d -4 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 36 k 5 N_min 41 d -3 -1 0 -1 0 0 opt 8 mm 52
+ROOT N 37 opt 6524353476636442624 mmonly 6521235429465784320 LOSS
+r 37 states 107 minmargin_fail 6
+  mmfail r 37 k 3 N_min 40 d -2 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 37 k 4 N_min 41 d -3 0 0 -1 0 0 opt 8 mm 52
+  mmfail r 37 k 5 N_min 42 d -3 -1 0 -1 0 0 opt 8 mm 52
+ROOT N 38 opt 19914156974308065280 mmonly 19902895726958477312 LOSS
+r 38 states 45 minmargin_fail 1
+  mmfail r 38 k 4 N_min 42 d -3 0 0 -1 0 0 opt 8 mm 52
+ROOT N 39 opt 60737069917220634624 mmonly 60706454503424000000 LOSS
+r 39 states 17 minmargin_fail 1
+  mmfail r 39 k 3 N_min 42 d -2 0 0 -1 0 0 opt 8 mm 52
+ROOT N 40 opt 185153223986203590656 mmonly 185046674720723828736 LOSS
+r 40 states 6 minmargin_fail 0
+ROOT N 41 opt 564027434787168845824 mmonly 563729309762400026624 LOSS
+r 41 states 2 minmargin_fail 0
+ROOT N 42 opt 1717436561765217337344 mmonly 1716429560730412384256 LOSS
+r 42 states 1 minmargin_fail 0

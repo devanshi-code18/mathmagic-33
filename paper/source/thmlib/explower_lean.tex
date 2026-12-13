@@ -1,0 +1,37 @@
+\begin{theorem}[no schedule beats the exponent $\C_{1/K}$]\label{thm:explower}
+Let $K\ge2$, $N\ge0$, $\frac12\le p<1$, $q=1-p$, and $\C_a(p)=-\log\big(p^{a}q^{1-a}+p^{1-a}q^{a}\big)$. For every strategy $t$ of horizon $N$, for ranking and for the winner,
+\[
+1-\mathrm{success}(t)\ \ge\ \frac1{K!}\,\exp\Big(-N\,\C_{1/K}(p)-\log\frac pq\,\big(1+K\sqrt{N+1}\big)\Big).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Notation.} Let $r=\log(p/q)\ge0$, $a=1/K\le\frac12$, $c=p^{1-a}q^a+p^aq^{1-a}=e^{-\C_{1/K}(p)}\le1$, $F=\log c$, $v=p^{1-a}q^a/c$ and $\mu=2v-1$. Then $\frac12\le v\le p$, so $0\le\mu\le1$, and $F+ra\mu=-\mathrm{KL}\big(\mathrm{Bern}(v)\,\|\,\mathrm{Bern}(p)\big)\le0$.
+
+\emph{Reduction to two orders at a time.} Let $s$ be the order $0>1>\dots>K-1$. For $i=1,\dots,K-1$ let $s^{(i)}$ be $s$ with player $i$ moved to the top, and $D_i=\{\{j,i\}:j<i\}$; every pair lies in exactly one $D_i$, and $s^{(i)}$ disagrees with $s$ exactly on the pairs of $D_i$. Write $1-\mathrm{success}(t)=\frac1{K!}\sum_\omega L(\omega)$ with $L(\omega)=\sum_\sigma\Pr[\omega\mid\sigma]\,[\text{guess at }\omega\text{ wrong for }\sigma]$. Since $s$ and $s^{(i)}$ are different orders with different best players, every leaf guess is wrong for one of them, so $L(\omega)\ge\min\big(\Pr[\omega\mid s],\Pr[\omega\mid s^{(i)}]\big)$ for every $i$ (ranking and winner alike).
+
+\emph{Counters and likelihood identities.} On a path, $u_i$ is the number of games on $D_i$, $X_i$ the net number of them won by the player that $s$ ranks higher, and $W$ the same net count over all games. Split the horizon as $m=\lceil N/K\rceil$, $n=N-m$, so $n\le(K-1)m$ and $m-aN\le1$; a path is a prefix $x$ of $n$ games followed by a suffix $y$ of $m$ games. Comparing the factor of each game separately (valid for adaptive trees, since each factor depends only on that game's pair and result):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item[(I1)] $\Pr[x\mid s]=Q(x)\,c^{\,n}e^{raW(x)}$, where under $Q$ the player that $s$ ranks higher wins every game with probability $v$;
+\item[(I2)] $\Pr[\omega\mid s^{(i)}]=\Pr[\omega\mid s]\,e^{-rX_i(\omega)}$;
+\item[(I3)] $\Pr[y\mid s]=R_i(y)\,c^{\,u_i(y)}e^{r(1-a)X_i(y)}$ and $\Pr[y\mid s^{(i)}]=R_i(y)\,c^{\,u_i(y)}e^{-raX_i(y)}$, where under $R_i$ the player that $s$ ranks higher wins with probability $1-v$ on the games of $D_i$ and with probability $p$ on all other games.
+\end{itemize}
+\emph{Moments.} Under $Q$ every game moves $W$ by $\pm1$ with mean $\mu$, and each $X_j-\mu u_j$ is a sum of increments with conditional mean $0$ and conditional variance at most $1$; hence $\mathbb E_QW=n\mu$ and $\mathbb E_Q(X_j-\mu u_j)^2\le n$, so $\mathbb E_Q|X_j-\mu u_j|\le\sqrt{n+1}$. Likewise under $R_i$ on the suffix, $D:=X_i+\mu u_i$ has $\mathbb E_{R_i}D=0$ and $\mathbb E_{R_i}|D|\le\sqrt{m+1}$. These are finite sums over the tree; no tail inequality is used.
+
+\emph{Suffix.} Fix a prefix $x$ and a class $i$ with $u:=u_i(x)\le m$, and let $X=X_i(x)$. For a suffix $y$ write $u'=u_i(y)$, $T=X_i(y)$, $D=T+\mu u'$. By (I2) and (I3),
+\[
+\min\big(\Pr[xy\mid s],\Pr[xy\mid s^{(i)}]\big)=\Pr[x\mid s]\,R_i(y)\,e^{g(y)},\qquad g(y)=u'F+r(1-a)T-r\,(X+T)^+ .
+\]
+Since $X+T=(X-\mu u)+D+\mu(u-u')$ and $u\le m$, $(X+T)^+\le|X-\mu u|+|D|+\mu(m-u')$; together with $F+ra\mu\le0$ and $u'\le m$ this gives $g(y)\ge mF-r(1-a)\mu m-r|X-\mu u|+r(1-a)D-r|D|$. By Jensen's inequality, $\sum_yR_i(y)e^{g(y)}\ge e^{\mathbb E_{R_i}g}$, so
+\[
+\sum_y\min\big(\Pr[xy\mid s],\Pr[xy\mid s^{(i)}]\big)\ \ge\ \Pr[x\mid s]\exp\big(mF-r(1-a)\mu m-r|X-\mu u|-r\sqrt{m+1}\big).
+\]
+\emph{Prefix.} For each prefix $x$ choose $i=i(x)$ with $u_i(x)\le m$, possible because $\sum_iu_i(x)=n\le(K-1)m$. Summing the suffix bound over $x$, using (I1) and $|X_{i(x)}-\mu u_{i(x)}|\le\sum_j|X_j-\mu u_j|$,
+\[
+\sum_\omega L(\omega)\ \ge\ \sum_xQ(x)\,e^{f(x)},\quad f(x)=NF+raW(x)-r(1-a)\mu m-r\sum_j|X_j(x)-\mu u_j(x)|-r\sqrt{m+1}.
+\]
+Jensen's inequality again and the moment bounds give
+\[
+\sum_\omega L(\omega)\ \ge\ \exp\Big(-N\C_{1/K}(p)-r\mu(m-aN)-r\big[(K-1)\sqrt{n+1}+\sqrt{m+1}\big]\Big),
+\]
+using $ra\mu n-r(1-a)\mu m=-r\mu(m-aN)$. Finally $\mu(m-aN)\le1$ and $(K-1)\sqrt{n+1}+\sqrt{m+1}\le K\sqrt{N+1}$; divide by $K!$.
+\end{proof}

@@ -1,0 +1,3 @@
+K=3: {'result_paths': 8192, 'positive_peak': 32768, 'error_paths': 32768}
+K=4: {'result_paths': 8192, 'positive_peak': 147456, 'error_paths': 147456}
+K=5: {'result_paths': 8192, 'positive_peak': 786432, 'error_paths': 786432}

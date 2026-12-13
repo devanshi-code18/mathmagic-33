@@ -1,0 +1,1 @@
+certificates/K8_fast.json: K=8, S=16, states=1937327, inequalities=53554368, certified additive upper=16; visited=1937327, pruned=0

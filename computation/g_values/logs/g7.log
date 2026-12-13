@@ -1,0 +1,5 @@
+K=7 e=5040 t=12 : FALSE  nodes=20 table=20 time=0.0s
+K=7 e=5040 t=11 : TRUE  nodes=55 table=47 time=0.0s
+dump_pos: 35 entries
+dump_neg: 20 entries
+RESULT g(7) = 11   floor(log2 K!) = 12  canon=79 leaves=111 full=0

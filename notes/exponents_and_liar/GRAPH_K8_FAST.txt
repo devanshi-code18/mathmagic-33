@@ -1,0 +1,19 @@
+graph layer 11: 3 settled, 1604 discovered, max B=16
+graph layer 12: 76 settled, 4627 discovered, max B=16
+graph layer 13: 12359 settled, 220638 discovered, max B=16
+graph layer 14: 71331 settled, 734037 discovered, max B=16
+graph layer 15: 178036 settled, 1258056 discovered, max B=16
+graph layer 16: 281601 settled, 1586631 discovered, max B=16
+graph layer 17: 347485 settled, 1782119 discovered, max B=16
+graph layer 18: 351082 settled, 1880521 discovered, max B=16
+graph layer 19: 293499 settled, 1920349 discovered, max B=16
+graph layer 20: 203420 settled, 1933179 discovered, max B=16
+graph layer 21: 116275 settled, 1936454 discovered, max B=16
+graph layer 22: 54264 settled, 1937148 discovered, max B=16
+graph layer 23: 20349 settled, 1937288 discovered, max B=16
+graph layer 24: 5985 settled, 1937319 discovered, max B=16
+graph layer 25: 1330 settled, 1937326 discovered, max B=16
+graph layer 26: 210 settled, 1937327 discovered, max B=16
+graph layer 27: 21 settled, 1937327 discovered, max B=16
+graph layer 28: 1 settled, 1937327 discovered, max B=16
+K=8, S=16, states=1937327, B=16, witness=[(248423815, 16)]

@@ -1,0 +1,3 @@
+K=12 e=479001600 t=28 : TRUE  nodes=327136 table=324039 time=2.2s
+dump_pos: 13689 entries
+RESULT g(12) = 28   floor(log2 K!) = 28  canon=721166 leaves=746751 full=0

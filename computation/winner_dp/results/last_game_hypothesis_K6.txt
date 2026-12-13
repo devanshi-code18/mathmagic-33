@@ -1,0 +1,14 @@
+K=6 M=0 states=1 H1_violations=0  H2_violations=0 
+K=6 M=1 states=1 H1_violations=0  H2_violations=0 
+K=6 M=2 states=5 H1_violations=0  H2_violations=0 
+K=6 M=3 states=20 H1_violations=0  H2_violations=2 d=[0,0,0,-1,0,-1,0,0,0,0,0,0,0,1,0]
+K=6 M=4 states=95 H1_violations=0  H2_violations=9 d=[1,-2,0,0,0,0,0,0,1,0,0,0,0,0,0]
+K=6 M=5 states=422 H1_violations=0  H2_violations=47 d=[-1,0,2,0,2,0,0,0,0,0,0,0,0,0,0]
+K=6 M=6 states=1851 H1_violations=0  H2_violations=207 d=[3,-2,0,0,0,1,0,0,0,0,0,0,0,0,0]
+K=6 M=7 states=7439 H1_violations=0  H2_violations=911 d=[5,2,0,0,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=8 states=27762 H1_violations=0  H2_violations=3950 d=[7,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=9 states=95037 H1_violations=0  H2_violations=15574 d=[-2,6,1,0,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=10 states=301128 H1_violations=0  H2_violations=55781 d=[3,-7,0,0,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=11 states=887108 H1_violations=0  H2_violations=183472 d=[-8,2,1,0,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=12 states=2447712 H1_violations=0  H2_violations=558554 d=[6,5,1,0,0,0,0,0,0,0,0,0,0,0,0]
+K=6 M=13 states=6361733 H1_violations=0  H2_violations=1584052 d=[6,0,7,0,0,0,0,0,0,0,0,0,0,0,0]

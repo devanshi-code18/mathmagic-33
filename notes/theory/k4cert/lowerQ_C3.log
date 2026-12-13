@@ -1,0 +1,74 @@
+expanded 100000 of 188702 time 248
+expanded 200000 of 346984 time 516
+expanded 300000 of 499165 time 850
+expanded 400000 of 647351 time 1343
+expanded 500000 of 773337 time 1680
+expanded 600000 of 897408 time 2035
+expanded 700000 of 1018560 time 2370
+expanded 800000 of 1134512 time 2686
+expanded 900000 of 1250592 time 3016
+expanded 1000000 of 1336138 time 3409
+expanded 1100000 of 1346647 time 3931
+expanded 1200000 of 1355680 time 4520
+expanded 1300000 of 1362772 time 5202
+abstract states 1367380 options 12105963 time 5640
+r 1 L(s0) 1 
+r 2 L(s0) 2 
+r 3 L(s0) 3 
+r 4 L(s0) 4 
+r 5 L(s0) 1 
+r 6 L(s0) 2 
+r 7 L(s0) 3 
+r 8 L(s0) 4 
+r 9 L(s0) 1 
+r 10 L(s0) 2 
+r 11 L(s0) 3 
+r 12 L(s0) 4 
+r 13 L(s0) 1 
+r 14 L(s0) 2 
+r 15 L(s0) 3 
+r 16 L(s0) 4 
+r 17 L(s0) 1 
+r 18 L(s0) 2 
+r 19 L(s0) 3 
+r 20 L(s0) 4 
+r 21 L(s0) 1 
+r 22 L(s0) 2 
+r 23 L(s0) -1 
+r 24 L(s0) 0 
+r 25 L(s0) -3 
+r 26 L(s0) -2 
+r 27 L(s0) -5 
+r 28 L(s0) -4 
+r 29 L(s0) -7 
+r 30 L(s0) -6 
+r 31 L(s0) -9 
+r 32 L(s0) -8 
+r 33 L(s0) -11 
+r 34 L(s0) -10 
+r 35 L(s0) -13 
+r 36 L(s0) -12 
+r 37 L(s0) -15 
+r 38 L(s0) -14 
+r 39 L(s0) -17 
+r 40 L(s0) -16 
+r 41 L(s0) -19 
+r 42 L(s0) -18 
+r 43 L(s0) -21 
+r 44 L(s0) -20 
+r 45 L(s0) -23 
+r 46 L(s0) -22 
+r 47 L(s0) -25 
+r 48 L(s0) -24 
+r 49 L(s0) -27 
+r 50 L(s0) -26 
+r 51 L(s0) -29 
+r 52 L(s0) -28 
+r 53 L(s0) -31 
+r 54 L(s0) -30 
+r 55 L(s0) -33 
+r 56 L(s0) -32 
+r 57 L(s0) -35 
+r 58 L(s0) -34 
+r 59 L(s0) -37 
+r 60 L(s0) -36 

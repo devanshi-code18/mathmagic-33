@@ -1,0 +1,20 @@
+K 4 N 1 candidates 1 dominant yes multi_states 0 states 1 | 0 2
+K 4 N 2 candidates 1 dominant yes multi_states 0 states 3 | 0 0 4
+K 4 N 3 candidates 1 dominant yes multi_states 0 states 8 | 0 0 0 8
+K 4 N 4 candidates 1 dominant yes multi_states 0 states 20 | 0 0 0 0 16
+K 4 N 5 candidates 1 dominant yes multi_states 0 states 41 | 0 0 0 0 8 24
+K 4 N 6 candidates 1 dominant yes multi_states 0 states 87 | 0 0 0 0 0 40 24
+K 4 N 7 candidates 1 dominant yes multi_states 0 states 172 | 0 0 0 0 0 0 104 24
+K 4 N 8 candidates 1 dominant yes multi_states 0 states 327 | 0 0 0 0 0 0 64 168 24
+K 4 N 9 candidates 1 dominant yes multi_states 0 states 594 | 0 0 0 0 0 0 0 272 216 24
+K 4 N 10 candidates 1 dominant yes multi_states 0 states 1055 | 0 0 0 0 0 0 0 88 672 240 24
+K 4 N 11 candidates 1 dominant yes multi_states 0 states 1795 | 0 0 0 0 0 0 0 0 568 1192 264 24
+K 4 N 12 candidates 1 dominant yes multi_states 0 states 2965 | 0 0 0 0 0 0 0 0 112 2112 1560 288 24
+K 4 N 13 candidates 1 dominant yes multi_states 0 states 4734 | 0 0 0 0 0 0 0 0 0 1056 4928 1872 312 24
+K 4 N 14 candidates 1 dominant yes multi_states 2 states 7403 | 0 0 0 0 0 0 0 0 0 136 5712 7992 2184 336 24
+K 4 N 15 candidates 1 dominant yes multi_states 4 states 11291 | 0 0 0 0 0 0 0 0 0 0 1864 17256 10744 2520 360 24
+K 4 N 16 candidates 1 dominant yes multi_states 16 states 16834 | 0 0 0 0 0 0 0 0 0 0 160 13976 34696 13416 2880 384 24
+K 4 N 17 candidates 1 dominant yes multi_states 56 states 24565 | 0 0 0 0 0 0 0 0 0 0 0 3248 54296 53512 16320 3264 408 24
+K 4 N 18 candidates 1 dominant yes multi_states 160 states 35289 | 0 0 0 0 0 0 0 0 0 0 0 184 31992 133784 72472 19584 3672 432 24
+K 4 N 19 candidates 1 dominant yes multi_states 367 states 49784 | 0 0 0 0 0 0 0 0 0 0 0 0 5720 158464 239424 92840 23256 4104 456 24
+K 4 N 20 candidates 25 dominant NO multi_states 769 states 69168 | 0 0 0 0 0 0 0 0 0 0 0 0 208 70176 473048 356464 116256 27360 4560 480 24 | 0 0 0 0 0 0 0 0 0 0 0 0 208 70180 473043 356465 116256 273

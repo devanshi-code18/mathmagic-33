@@ -1,0 +1,22 @@
+K=2 Nmax=7 neg=1 threads=16 bits/entry=32
+  L[1] = 1  (0.00s, rss 4 MB)
+  L[2] = 1  (0.00s, rss 4 MB)
+  L[3] = 1  (0.00s, rss 4 MB)
+  L[4] = 1  (0.00s, rss 4 MB)
+  L[5] = 1  (0.00s, rss 4 MB)
+layers done: 6 canonical states with D<=5 (0.0s)
+  r=2: 6 states (0.00s, rss 4 MB)
+  r=3: 5 states (0.00s, rss 4 MB)
+  r=4: 4 states (0.00s, rss 4 MB)
+  r=5: 3 states (0.00s, rss 4 MB)
+  r=6: 2 states (0.00s, rss 4 MB)
+  r=7: 1 states (0.00s, rss 4 MB)
+values done (0.0s, rss 4 MB)
+  strategy N=1: 1 move states, 2 leaves
+  strategy N=2: 3 move states, 3 leaves
+  strategy N=3: 6 move states, 4 leaves
+  strategy N=4: 10 move states, 5 leaves
+  strategy N=5: 15 move states, 6 leaves
+  strategy N=6: 21 move states, 7 leaves
+  strategy N=7: 28 move states, 8 leaves
+total 0.0s, peak rss 4 MB

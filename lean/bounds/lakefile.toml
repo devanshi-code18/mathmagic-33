@@ -1,0 +1,31 @@
+name = "MM33LB"
+defaultTargets = ["NoisyTournaments", "LBCore", "MM33LB"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NoisyTournaments"
+roots = ["NoisyTournaments.Defs"]
+
+[[lean_lib]]
+name = "LBCore"
+roots = ["LBCore.Checker"]
+precompileModules = true
+
+[[lean_lib]]
+name = "MM33LB"
+
+[[lean_exe]]
+name = "checkcert"
+root = "tools.CheckMain"
+
+[[lean_exe]]
+name = "negstream"
+root = "tools.NegStream"
+
+[[lean_exe]]
+name = "bench"
+root = "tools.Bench"

@@ -1,0 +1,5 @@
+K=11 e=39916800 t=25 : FALSE  nodes=3273 table=3273 time=0.0s
+K=11 e=39916800 t=24 : TRUE  nodes=6144 table=6069 time=0.1s
+dump_pos: 2979 entries
+dump_neg: 3096 entries
+RESULT g(11) = 24   floor(log2 K!) = 25  canon=9971 leaves=11536 full=0

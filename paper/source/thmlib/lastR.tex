@@ -1,0 +1,6 @@
+\begin{theorem}[the last game for ranking]\label{thm:lastR}
+Let $K\ge2$ and $p=2/3$. At a position with one game left, give each order $\tau$ the weight $w_\tau=2^{a_\tau}$, where $a_\tau$ is the number of games so far consistent with $\tau$. The best value of the last game (in the units of Theorem~\ref{thm:dp}(iii)) is $\max_{\tau\ne\tau'}\big[2w_\tau+\max(w_\tau,2w_{\tau'})\big]$; it is attained by any game on which a most likely order $\tau$ and a next most likely order $\tau'$ disagree.
+\end{theorem}
+\begin{proof}
+A game multiplies the weight of every order by $2$ in one outcome and by $1$ in the other, and the value of a game is the sum over the two outcomes of the largest new weight. If both maxima are attained by the same order $\sigma$, the value is $3w_\sigma\le3w_\tau$. Otherwise they are attained by distinct orders $\sigma_1,\sigma_2$, and the value is at most $2w_{\sigma_1}+2w_{\sigma_2}\le2w_\tau+2w_{\tau'}$. Both bounds are at most $2w_\tau+\max(w_\tau,2w_{\tau'})$. A game on which $\tau$ and $\tau'$ disagree gives $2w_\tau$ in the outcome favouring $\tau$, and in the other outcome $\max(w_\tau,2w_{\tau'})$, since every other order has new weight at most $2w_{\tau'}$.
+\end{proof}

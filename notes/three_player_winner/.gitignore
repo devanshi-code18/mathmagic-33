@@ -1,0 +1,4 @@
+*.pkl
+__pycache__/
+w3fast
+w3fast8

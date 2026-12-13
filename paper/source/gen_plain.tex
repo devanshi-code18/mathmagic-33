@@ -1,0 +1,73 @@
+\subsection{Friedman's tables}
+All 118 entries of Friedman's two tables (40 for ranking, $K=2,\dots,6$, $N\le7$; 78 for the winner, $K=2,\dots,7$, $N\le12$) are the exact optima (Corollary~\ref{cor:friedman}); none can be improved. For every entry an explicit optimal schedule is verified as well, not just the value (Theorem~\ref{thm:strategies}), and the tables are extended well beyond Friedman's range (Theorem~\ref{thm:ext}). The method is a dynamic program over the net results between pairs (Theorem~\ref{thm:dp}), with a table checker that is proved correct in Lean.
+
+\subsection{Two players: best of $N$}
+Play A vs B every time and guess the player with more wins (a coin flip on a tie). This is optimal for every $p$ (Theorem~\ref{thm:k2}). The even-numbered games never help: after an odd number of games one player leads by at least one, and a single extra game can only keep the decision or create a tie worth exactly as much. So $\PR(2,2m)=\PR(2,2m-1)$, as Friedman's table shows.
+
+\subsection{Ranking: never ask a question whose answer you can deduce}
+If A has beaten B and B has beaten C, the game A vs C is \emph{redundant}: an order consistent with the results already predicts A, and if C wins anyway, no order is consistent any more. As long as every game is non-redundant, every possible sequence of results is consistent with some order, and each of the $2^N$ result sequences gets the full weight $(2/3)^N$. That gives success probability exactly $(4/3)^N/K!$, and nothing can do better (Theorem~\ref{thm:bound}). After some number of games the order may be fully determined on some branch, and then every remaining game is redundant; the largest $N$ for which a strategy can play $N$ games without ever comparing two players already ordered by earlier results, on every branch, is called $g(K)$. So for $N\le g(K)$ the optimal strategies are exactly those that never play a game whose result is implied by earlier results.
+\begin{example}[$K=4$, $N=4$]
+Friedman's ``A plays everyone, then two with equal records play'' never asks a redundant question: after A plays B, C and D, two players with equal records against A are never ordered by the results. All $2^4$ result sequences are consistent, so the success probability is $(4/3)^4/24=32/243$.
+\end{example}
+
+The values of $g(K)$ are verified for $K\le13$ (Theorem~\ref{thm:gvalues}; $\dagger$: compiled evaluation):
+\begin{center}\small
+\begin{tabular}{lcccccccccccc}\toprule
+$K$ & 2&3&4&5&6&7&8&9&10&11&12&13\\ \midrule
+$g(K)$ & 1&2$^\dagger$&4$^\dagger$&6$^\dagger$&9$^\dagger$&11$^\dagger$&14$^\dagger$&18$^\dagger$&21$^\dagger$&24$^\dagger$&28$^\dagger$&31$^\dagger$\\
+\bottomrule\end{tabular}
+\end{center}
+So, for example, with seven players the best ranking success is exactly $(4/3)^N/7!$ for up to $11$ games.
+
+\subsection{Ranking three players: chase the runner-up}
+Keep a running count of upsets for each of the six orders. The \emph{leader} is the order with the fewest upsets; the \emph{runners-up} are the orders with the next fewest.
+\begin{quote}
+\textbf{Rule.} Play a pair of players that the leader and a runner-up rank differently. If several orders tie for the lead, play a pair on which two of them disagree. At the end, guess the leader.
+\end{quote}
+This rule is optimal for every number of games, every starting position, and every win probability $p>\frac12$, and the best schedule does not depend on $p$ (Theorem~\ref{thm:k3}). Any pair it allows is optimal. It is not the same as ``play the two players whose head-to-head record is closest''.
+\begin{example}[the rule in action]
+Upset counts of the six orders after each game, and the games the rule allows next.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc l}\toprule
+game & result & ABC & ACB & CAB & CBA & BCA & BAC & rule allows next\\ \midrule
+-- & -- & 0&0&0&0&0&0 & any\\
+1 & A beats B & 0&0&0&1&1&1 & A--C or B--C\\
+2 & A beats C & 0&0&1&2&2&1 & B--C\\
+3 & C beats B & 1&0&1&2&3&2 & B--C or A--C, \emph{not} A--B\\
+4 & B beats C & 1&1&2&3&3&2 & B--C\\
+5 & C beats B & 2&1&2&3&4&3 & guess ACB\\
+\bottomrule\end{tabular}
+\end{center}
+After game 3 the leader is ACB and the runners-up are ABC and CAB. All three put A above B, so A--B cannot separate the leader from a rival, and the rule never plays it here.
+\end{example}
+
+With $N$ games the optimal schedule loses nothing to any pattern of at most $\lfloor (N-3)/3\rfloor$ upsets, and no schedule does better (Theorem~\ref{thm:k3zero}).
+
+The optimal probability has an exact formula for every number of games (Theorem~\ref{thm:k3exact}): $\frac16\sum_jc_N(j)p^{N-j}q^j$, where the whole-number counts $c_N(j)$ come from a simple process on three numbers and do not depend on $p$. For example, with $9$ games the rule names the right order with probability $29792/59049\approx50.5\%$, and no strategy does better. Table~\ref{tab:k3R} and Appendix~\ref{app:tables} list the exact values for up to $100$ games.
+
+Unlike two players, for three every extra game strictly helps, for ranking and for picking the winner (Theorem~\ref{thm:k3mono}).
+
+\subsection{Guessing the winner: the last game}
+With one game left, play the two players most likely to be the best, for any beliefs and any $p$ (Theorem~\ref{thm:last}). For example, with $K=3$, $N=2$, after A beats B the chances of being best are in ratio $2p:1:2q$ for A, C, B, so the last game is A vs C: Friedman's ``winner vs C''.
+
+\subsection{Guessing the winner: the end of the tournament}
+For three players and $p\ge2/3$ (Friedman's case included) the end of an optimal tournament does not depend on $p$ (Theorem~\ref{thm:w3guess}). The final guess: for each player, count the upsets of the two orders that put that player on top, and name the player whose better order has the fewest upsets, breaking ties by the other order. The last game: play the two players most likely to be best, unless no game can change the guess (Theorem~\ref{thm:w3one}); which case applies is decided by those upset counts alone.
+
+For smaller $p$ the last game does depend on $p$. After A has beaten B in each of the first $k$ games, with one game left, every game is equally good exactly when $x^k-2x^{k-1}+1\le0$ for $x=p/q$, and otherwise only A vs C is optimal (Theorem~\ref{thm:w3thm4}); for $k=3$ the switch is at the golden ratio, $p=(\sqrt5-1)/2\approx0.618$.
+
+\subsection{Guessing the winner: a knockout start}
+Splitting $2m$ players into $m$ first-round pairs and then playing optimally among the $m$ winners gives exactly $p$ times the $m$-player optimum with $N-m$ games (Theorem~\ref{thm:knockout}): the best player survives the first round with probability $p$, and the winners are then a fresh $m$-player problem. For four players and three games (``A vs B, C vs D, winners play'') this gives $\frac23\cdot\frac23=\frac49$, which is Friedman's verified value (Table~\ref{tab:verW}).
+
+\subsection{Players that lie}
+Suppose an adversary may flip the result of at most $e$ games (equivalently, at most $e$ games are upsets). How many games guarantee the correct full order? At least $Ke+S(K)$, where $S(K)$ is the number of comparisons that sorting $K$ items needs in the worst case without lies (Theorem~\ref{thm:liarlower}). The idea: let the adversary answer the first $N-e$ games truthfully. Either those games leave two neighbouring players in some consistent order never compared, or they contain a full sorting procedure, which forces at least $S(K)-(K-1)$ of them onto pairs that are not neighbours in the true order; then, with $N=Ke+S(K)-1$, some neighbouring pair was played at most $e$ times. Swap that pair and answer the last $e$ games according to the swapped order: the results are consistent, up to $e$ lies, with both orders, so no strategy can tell them apart.
+
+For $K=2,\dots,8$ the classical sorting numbers $S(K)=1,3,5,7,10,13,16$, re-verified here (Theorem~\ref{thm:liarS}), turn this into at least $2e+1$, $3e+3$, $4e+5$, $5e+7$, $6e+10$, $7e+13$ and $8e+16$ games.
+
+For three to eight players this is exact: $3e+3$, $4e+5$, $5e+7$, $6e+10$, $7e+13$ and $8e+16$ games always suffice (Theorems~\ref{thm:liarK3},~\ref{thm:liarK4} and~\ref{thm:liarK567}); each extra lie costs exactly $K$ games. For three players the rule is simple: keep the leading order, the one with the fewest upsets; of its two neighbouring pairs (top against middle, middle against bottom), play the pair whose head-to-head record is closer. With $e=0$ this is three games: A vs B; then one of them against C; then, if two players are still tied for a place they play each other, and if the order is already settled a neighbouring pair plays again. Each further possible lie costs exactly three more games.
+
+\subsection{Many games}
+With random upsets the error of any schedule shrinks at most geometrically: no strategy, for ranking or for the winner, can make the error smaller than about $e^{-N\C_{1/K}(p)}$, where $\C_{1/K}(p)=-\log\big(p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}\big)$ (Theorem~\ref{thm:explower}). In words: each extra game can shrink the error by at most a factor of about $p^{1/K}q^{1-1/K}+p^{1-1/K}q^{1/K}$, which for three players at $p=2/3$ is $(2^{1/3}+2^{2/3})/3\approx0.949$.
+
+For guessing the winner this speed is reached (Theorem~\ref{thm:expupperW}) by a simple rule that never needs to know $N$ or $p$. Keep a ``who-beat-whom'' forest: while there are several trees, let two roots play and put the loser under the winner; once everyone is in one tree, replay the weakest link (the parent--child pair with the smallest net record), cutting it when its record falls to zero; at the end, name the root. Its error is at most a polynomial in $N$ times $e^{-N\C_{1/K}(p)}$, so for the winner the error rate $e^{-N\C_{1/K}(p)}$ is exactly right, for the best strategy and for this one (Theorem~\ref{thm:explimitW}).
+
+For ranking the same rate is reached (Theorems~\ref{thm:expupperR} and~\ref{thm:explimitR}) by an equally simple rule that ignores $N$ and $p$: keep a current guess of the order; replay the neighbouring pair whose head-to-head record, counted in favour of the guess, is smallest; if the lower-placed player wins when that record is even, swap the two; at the end, name the current guess. So for every $K$ and $p$ the optimal error decays at exactly the rate $e^{-N\C_{1/K}(p)}$, for ranking and for picking the winner alike.

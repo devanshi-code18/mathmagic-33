@@ -1,0 +1,27 @@
+K 4 N 1 candidates 1 dominant yes states 2 multi 0 | 0 2 |
+K 4 N 2 candidates 1 dominant yes states 4 multi 0 | 0 0 4 |
+K 4 N 3 candidates 1 dominant yes states 9 multi 0 | 0 0 0 8 |
+K 4 N 4 candidates 1 dominant yes states 21 multi 0 | 0 0 0 0 16 |
+K 4 N 5 candidates 1 dominant yes states 42 multi 0 | 0 0 0 0 8 24 |
+K 4 N 6 candidates 1 dominant yes states 88 multi 0 | 0 0 0 0 0 40 24 |
+K 4 N 7 candidates 1 dominant yes states 173 multi 0 | 0 0 0 0 0 0 104 24 |
+K 4 N 8 candidates 1 dominant yes states 328 multi 0 | 0 0 0 0 0 0 64 168 24 |
+K 4 N 9 candidates 1 dominant yes states 595 multi 0 | 0 0 0 0 0 0 0 272 216 24 |
+K 4 N 10 candidates 1 dominant yes states 1056 multi 0 | 0 0 0 0 0 0 0 88 672 240 24 |
+K 4 N 11 candidates 1 dominant yes states 1796 multi 0 | 0 0 0 0 0 0 0 0 568 1192 264 24 |
+K 4 N 12 candidates 1 dominant yes states 2966 multi 0 | 0 0 0 0 0 0 0 0 112 2112 1560 288 24 |
+K 4 N 13 candidates 1 dominant yes states 4735 multi 0 | 0 0 0 0 0 0 0 0 0 1056 4928 1872 312 24 |
+K 4 N 14 candidates 1 dominant yes states 7404 multi 2 | 0 0 0 0 0 0 0 0 0 136 5712 7992 2184 336 24 |
+K 4 N 15 candidates 1 dominant yes states 11292 multi 4 | 0 0 0 0 0 0 0 0 0 0 1864 17256 10744 2520 360 24 |
+K 4 N 16 candidates 1 dominant yes states 16835 multi 16 | 0 0 0 0 0 0 0 0 0 0 160 13976 34696 13416 2880 384 24 |
+K 4 N 17 candidates 1 dominant yes states 24566 multi 56 | 0 0 0 0 0 0 0 0 0 0 0 3248 54296 53512 16320 3264 408 24 |
+K 4 N 18 candidates 1 dominant yes states 35290 multi 160 | 0 0 0 0 0 0 0 0 0 0 0 184 31992 133784 72472 19584 3672 432 24 |
+K 4 N 19 candidates 1 dominant yes states 49785 multi 367 | 0 0 0 0 0 0 0 0 0 0 0 0 5720 158464 239424 92840 23256 4104 456 24 |
+K 4 N 20 candidates 25 dominant NO states 69169 multi 769 | 0 0 0 0 0 0 0 0 0 0 0 0 208 70176 473048 356464 116256 27360 4560 480 24 | 0 0 0 0 0 0 0 0 0 0 0 0 208 70180 473043 356465 116256 27360 4560
+K 4 N 21 candidates 1 dominant yes states 94744 multi 1498 | 0 0 0 0 0 0 0 0 0 0 0 0 0 10304 437272 984896 483552 143640 31920 5040 504 24 |
+K 4 N 22 candidates 3553 dominant NO states 128181 multi 2621 | 0 0 0 0 0 0 0 0 0 0 0 0 0 232 150224 1567064 1627320 630848 175560 36960 5544 528 24 | 0 0 0 0 0 0 0 0 0 0 0 0 0 232 150224 1567081 1627
+K 4 N 23 candidates 65 dominant NO states 171248 multi 4523 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19048 1155432 3789560 2355512 807384 212520 42504 6072 552 24 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19048 1155436 3789
+
+real	50m0.531s
+user	49m6.221s
+sys	0m3.158s

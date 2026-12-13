@@ -1,0 +1,12 @@
+strat/
+mm
+mm2
+pdp
+pdp_bin
+pdp_old
+leafenum
+tcanon
+poset
+creplay
+*.npy
+__pycache__/

@@ -1,0 +1,300 @@
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rccccc}\toprule $N\backslash K$ & 2 & 3 & 4 & 5 & 6\\ \midrule
+0 & \makecell{$1/2$\\{\tiny 50.00\%}} & \makecell{$1/6$\\{\tiny 16.67\%}} & \makecell{$1/24$\\{\tiny 4.17\%}} & \makecell{$1/120$\\{\tiny 0.83\%}} & \makecell{$1/720$\\{\tiny 0.14\%}}\\
+1 & \makecell{$2/3$\\{\tiny 66.67\%}} & \makecell{$2/9$\\{\tiny 22.22\%}} & \makecell{$1/18$\\{\tiny 5.56\%}} & \makecell{$1/90$\\{\tiny 1.11\%}} & \makecell{$1/540$\\{\tiny 0.19\%}}\\
+2 & \makecell{$2/3$\\{\tiny 66.67\%}} & \makecell{$8/27$\\{\tiny 29.63\%}} & \makecell{$2/27$\\{\tiny 7.41\%}} & \makecell{$2/135$\\{\tiny 1.48\%}} & \makecell{$1/405$\\{\tiny 0.25\%}}\\
+3 & \makecell{$20/27$\\{\tiny 74.07\%}} & \makecell{$28/81$\\{\tiny 34.57\%}} & \makecell{$8/81$\\{\tiny 9.88\%}} & \makecell{$8/405$\\{\tiny 1.98\%}} & \makecell{$4/1215$\\{\tiny 0.33\%}}\\
+4 & \makecell{$20/27$\\{\tiny 74.07\%}} & \makecell{$88/243$\\{\tiny 36.21\%}} & \makecell{$32/243$\\{\tiny 13.17\%}} & \makecell{$32/1215$\\{\tiny 2.63\%}} & \makecell{$16/3645$\\{\tiny 0.44\%}}\\
+5 & \makecell{$64/81$\\{\tiny 79.01\%}} & \makecell{$296/729$\\{\tiny 40.60\%}} & \makecell{$112/729$\\{\tiny 15.36\%}} & \makecell{$128/3645$\\{\tiny 3.51\%}} & \makecell{$64/10935$\\{\tiny 0.59\%}}\\
+6 & \makecell{$64/81$\\{\tiny 79.01\%}} & \makecell{$944/2187$\\{\tiny 43.16\%}} & \makecell{$352/2187$\\{\tiny 16.10\%}} & \makecell{$512/10935$\\{\tiny 4.68\%}} & \makecell{$256/32805$\\{\tiny 0.78\%}}\\
+7 & \makecell{$1808/2187$\\{\tiny 82.67\%}} & \makecell{$2992/6561$\\{\tiny 45.60\%}} & \makecell{$1216/6561$\\{\tiny 18.53\%}} & \makecell{$1984/32805$\\{\tiny 6.05\%}} & \makecell{$1024/98415$\\{\tiny 1.04\%}}\\
+\bottomrule\end{tabular}
+\caption{Optimal ranking probability $\PR(K,N)$ at $p=2/3$ for Friedman's range: every entry is verified optimal (Theorem~\ref{thm:friedmanR}, compiled evaluation; the columns $K=2$ and $K=3$ are also kernel-checked, by Theorems~\ref{thm:k2} and~\ref{thm:k3exact}). All 40 values equal Friedman's.}\label{tab:verR}\end{table}
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rcccccc}\toprule $N\backslash K$ & 2 & 3 & 4 & 5 & 6 & 7\\ \midrule
+0 & \makecell{$1/2$\\{\tiny 50.00\%}} & \makecell{$1/3$\\{\tiny 33.33\%}} & \makecell{$1/4$\\{\tiny 25.00\%}} & \makecell{$1/5$\\{\tiny 20.00\%}} & \makecell{$1/6$\\{\tiny 16.67\%}} & \makecell{$1/7$\\{\tiny 14.29\%}}\\
+1 & \makecell{$2/3$\\{\tiny 66.67\%}} & \makecell{$4/9$\\{\tiny 44.44\%}} & \makecell{$1/3$\\{\tiny 33.33\%}} & \makecell{$4/15$\\{\tiny 26.67\%}} & \makecell{$2/9$\\{\tiny 22.22\%}} & \makecell{$4/21$\\{\tiny 19.05\%}}\\
+2 & \makecell{$2/3$\\{\tiny 66.67\%}} & \makecell{$14/27$\\{\tiny 51.85\%}} & \makecell{$7/18$\\{\tiny 38.89\%}} & \makecell{$14/45$\\{\tiny 31.11\%}} & \makecell{$7/27$\\{\tiny 25.93\%}} & \makecell{$2/9$\\{\tiny 22.22\%}}\\
+3 & \makecell{$20/27$\\{\tiny 74.07\%}} & \makecell{$44/81$\\{\tiny 54.32\%}} & \makecell{$4/9$\\{\tiny 44.44\%}} & \makecell{$16/45$\\{\tiny 35.56\%}} & \makecell{$8/27$\\{\tiny 29.63\%}} & \makecell{$16/63$\\{\tiny 25.40\%}}\\
+4 & \makecell{$20/27$\\{\tiny 74.07\%}} & \makecell{$140/243$\\{\tiny 57.61\%}} & \makecell{$38/81$\\{\tiny 46.91\%}} & \makecell{$52/135$\\{\tiny 38.52\%}} & \makecell{$26/81$\\{\tiny 32.10\%}} & \makecell{$52/189$\\{\tiny 27.51\%}}\\
+5 & \makecell{$64/81$\\{\tiny 79.01\%}} & \makecell{$148/243$\\{\tiny 60.91\%}} & \makecell{$40/81$\\{\tiny 49.38\%}} & \makecell{$1496/3645$\\{\tiny 41.04\%}} & \makecell{$28/81$\\{\tiny 34.57\%}} & \makecell{$8/27$\\{\tiny 29.63\%}}\\
+6 & \makecell{$64/81$\\{\tiny 79.01\%}} & \makecell{$1376/2187$\\{\tiny 62.92\%}} & \makecell{$1124/2187$\\{\tiny 51.39\%}} & \makecell{$944/2187$\\{\tiny 43.16\%}} & \makecell{$268/729$\\{\tiny 36.76\%}} & \makecell{$20/63$\\{\tiny 31.75\%}}\\
+7 & \makecell{$1808/2187$\\{\tiny 82.67\%}} & \makecell{$4304/6561$\\{\tiny 65.60\%}} & \makecell{$392/729$\\{\tiny 53.77\%}} & \makecell{$986/2187$\\{\tiny 45.08\%}} & \makecell{$7624/19683$\\{\tiny 38.73\%}} & \makecell{$572/1701$\\{\tiny 33.63\%}}\\
+8 & \makecell{$1808/2187$\\{\tiny 82.67\%}} & \makecell{$13256/19683$\\{\tiny 67.35\%}} & \makecell{$10936/19683$\\{\tiny 55.56\%}} & \makecell{$3085/6561$\\{\tiny 47.02\%}} & \makecell{$296/729$\\{\tiny 40.60\%}} & \makecell{$243823/688905$\\{\tiny 35.39\%}}\\
+9 & \makecell{$16832/19683$\\{\tiny 85.52\%}} & \makecell{$13664/19683$\\{\tiny 69.42\%}} & \makecell{$3776/6561$\\{\tiny 57.55\%}} & \makecell{$143816/295245$\\{\tiny 48.71\%}} & \makecell{$124736/295245$\\{\tiny 42.25\%}} & \makecell{$5680/15309$\\{\tiny 37.10\%}}\\
+10 & \makecell{$16832/19683$\\{\tiny 85.52\%}} & \makecell{$41936/59049$\\{\tiny 71.02\%}} & \makecell{$104984/177147$\\{\tiny 59.26\%}} & \makecell{$447236/885735$\\{\tiny 50.49\%}} & \makecell{$1164556/2657205$\\{\tiny 43.83\%}} & \makecell{$1436096/3720087$\\{\tiny 38.60\%}}\\
+11 & \makecell{$640/729$\\{\tiny 87.79\%}} & \makecell{$128848/177147$\\{\tiny 72.74\%}} & \makecell{$4000/6561$\\{\tiny 60.97\%}} & \makecell{$276712/531441$\\{\tiny 52.07\%}} & \makecell{$3616384/7971615$\\{\tiny 45.37\%}} & \makecell{$4470392/11160261$\\{\tiny 40.06\%}}\\
+12 & \makecell{$640/729$\\{\tiny 87.79\%}} & \makecell{$1182112/1594323$\\{\tiny 74.15\%}} & \makecell{$332528/531441$\\{\tiny 62.57\%}} & \makecell{$4276042/7971615$\\{\tiny 53.64\%}} & \makecell{$11194744/23914845$\\{\tiny 46.81\%}} & \makecell{$13874431/33480783$\\{\tiny 41.44\%}}\\
+\bottomrule\end{tabular}
+\caption{Optimal winner probability $\PW(K,N)$ at $p=2/3$ for Friedman's range: every entry is verified optimal (Theorem~\ref{thm:friedmanW}, compiled evaluation; $K=2$ also by Theorem~\ref{thm:k2}, kernel-checked). All 78 values equal Friedman's.}\label{tab:verW}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=2$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/2$ & 0.500000 & \textbf{F}\\
+1 & $2/3$ & 0.666667 & \textbf{F}\\
+2 & $2/3$ & 0.666667 & \textbf{F}\\
+3 & $20/27$ & 0.740741 & \textbf{F}\\
+4 & $20/27$ & 0.740741 & \textbf{F}\\
+5 & $64/81$ & 0.790123 & \textbf{F}\\
+6 & $64/81$ & 0.790123 & \textbf{F}\\
+7 & $1808/2187$ & 0.826703 & \textbf{F}\\
+8 & $1808/2187$ & 0.826703 & \\
+9 & $16832/19683$ & 0.855154 & \\
+10 & $16832/19683$ & 0.855154 & \\
+11 & $640/729$ & 0.877915 & \\
+12 & $640/729$ & 0.877915 & \\
+13 & $476416/531441$ & 0.896461 & \\
+14 & $476416/531441$ & 0.896461 & \\
+15 & $4360960/4782969$ & 0.911768 & \\
+16 & $4360960/4782969$ & 0.911768 & \\
+17 & $13265920/14348907$ & 0.924525 & \\
+18 & $13265920/14348907$ & 0.924525 & \\
+19 & $1086986240/1162261467$ & 0.935234 & \\
+20 & $1086986240/1162261467$ & 0.935234 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=3$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/6$ & 0.166667 & \textbf{F}\\
+1 & $2/9$ & 0.222222 & \textbf{F}\\
+2 & $8/27$ & 0.296296 & \textbf{F}\\
+3 & $28/81$ & 0.345679 & \textbf{F}\\
+4 & $88/243$ & 0.362140 & \textbf{F}\\
+5 & $296/729$ & 0.406036 & \textbf{F}\\
+6 & $944/2187$ & 0.431642 & \textbf{F}\\
+7 & $2992/6561$ & 0.456028 & \textbf{F}\\
+8 & $9568/19683$ & 0.486105 & \\
+9 & $29792/59049$ & 0.504530 & \\
+10 & $94016/177147$ & 0.530723 & \\
+11 & $291904/531441$ & 0.549269 & \\
+12 & $909184/1594323$ & 0.570263 & \\
+13 & $2817920/4782969$ & 0.589157 & \\
+14 & $8702720/14348907$ & 0.606508 & \\
+15 & $26887936/43046721$ & 0.624622 & \\
+16 & $82633216/129140163$ & 0.639872 & \\
+17 & $254325248/387420489$ & 0.656458 & \\
+18 & $779254784/1162261467$ & 0.670464 & \\
+19 & $2389568512/3486784401$ & 0.685322 & \\
+20 & $7305656320/10460353203$ & 0.698414 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal ranking probability $\PR(K,N)$ at $p=2/3$, shown for $N\le20$ (Theorems~\ref{thm:friedmanR}, \ref{thm:ext}, \ref{thm:k2}, \ref{thm:k3exact}). Unmarked: kernel-checked; $^\dagger$: compiled evaluation. \textbf{F}: entry of Friedman's table. Larger $N$: Appendix~\ref{app:tables}.}\label{tab:extR}\label{tab:k3R}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=4$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/24$\textsuperscript{$\dagger$} & 0.041667 & \textbf{F}\\
+1 & $1/18$\textsuperscript{$\dagger$} & 0.055556 & \textbf{F}\\
+2 & $2/27$\textsuperscript{$\dagger$} & 0.074074 & \textbf{F}\\
+3 & $8/81$\textsuperscript{$\dagger$} & 0.098765 & \textbf{F}\\
+4 & $32/243$\textsuperscript{$\dagger$} & 0.131687 & \textbf{F}\\
+5 & $112/729$\textsuperscript{$\dagger$} & 0.153635 & \textbf{F}\\
+6 & $352/2187$\textsuperscript{$\dagger$} & 0.160951 & \textbf{F}\\
+7 & $1216/6561$\textsuperscript{$\dagger$} & 0.185338 & \textbf{F}\\
+8 & $3968/19683$\textsuperscript{$\dagger$} & 0.201595 & \\
+9 & $12800/59049$\textsuperscript{$\dagger$} & 0.216769 & \\
+10 & $41344/177147$\textsuperscript{$\dagger$} & 0.233388 & \\
+11 & $44800/177147$\textsuperscript{$\dagger$} & 0.252897 & \\
+12 & $424448/1594323$\textsuperscript{$\dagger$} & 0.266225 & \\
+13 & $1361920/4782969$\textsuperscript{$\dagger$} & 0.284744 & \\
+14 & $4297216/14348907$\textsuperscript{$\dagger$} & 0.299480 & \\
+15 & $13573120/43046721$\textsuperscript{$\dagger$} & 0.315311 & \\
+16 & $14256128/43046721$\textsuperscript{$\dagger$} & 0.331178 & \\
+17 & $133955584/387420489$\textsuperscript{$\dagger$} & 0.345763 & \\
+18 & $420005888/1162261467$\textsuperscript{$\dagger$} & 0.361370 & \\
+19 & $1310076928/3486784401$\textsuperscript{$\dagger$} & 0.375726 & \\
+20 & $4085506048/10460353203$\textsuperscript{$\dagger$} & 0.390571 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=5$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/120$\textsuperscript{$\dagger$} & 0.008333 & \textbf{F}\\
+1 & $1/90$\textsuperscript{$\dagger$} & 0.011111 & \textbf{F}\\
+2 & $2/135$\textsuperscript{$\dagger$} & 0.014815 & \textbf{F}\\
+3 & $8/405$\textsuperscript{$\dagger$} & 0.019753 & \textbf{F}\\
+4 & $32/1215$\textsuperscript{$\dagger$} & 0.026337 & \textbf{F}\\
+5 & $128/3645$\textsuperscript{$\dagger$} & 0.035117 & \textbf{F}\\
+6 & $512/10935$\textsuperscript{$\dagger$} & 0.046822 & \textbf{F}\\
+7 & $1984/32805$\textsuperscript{$\dagger$} & 0.060479 & \textbf{F}\\
+8 & $6016/98415$\textsuperscript{$\dagger$} & 0.061129 & \\
+9 & $20224/295245$\textsuperscript{$\dagger$} & 0.068499 & \\
+10 & $23552/295245$\textsuperscript{$\dagger$} & 0.079771 & \\
+11 & $5120/59049$\textsuperscript{$\dagger$} & 0.086708 & \\
+12 & $83456/885735$\textsuperscript{$\dagger$} & 0.094222 & \\
+13 & $2456576/23914845$\textsuperscript{$\dagger$} & 0.102722 & \\
+14 & $8018944/71744535$\textsuperscript{$\dagger$} & 0.111771 & \\
+15 & $8603648/71744535$\textsuperscript{$\dagger$} & 0.119921 & \\
+16 & $83310592/645700815$\textsuperscript{$\dagger$} & 0.129024 & \\
+17 & $89264128/645700815$\textsuperscript{$\dagger$} & 0.138244 & \\
+18 & $170897408/1162261467$\textsuperscript{$\dagger$} & 0.147039 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal ranking probability $\PR(K,N)$ at $p=2/3$, continued (marks as in Table~\ref{tab:extR}).}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=6$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/720$\textsuperscript{$\dagger$} & 0.001389 & \textbf{F}\\
+1 & $1/540$\textsuperscript{$\dagger$} & 0.001852 & \textbf{F}\\
+2 & $1/405$\textsuperscript{$\dagger$} & 0.002469 & \textbf{F}\\
+3 & $4/1215$\textsuperscript{$\dagger$} & 0.003292 & \textbf{F}\\
+4 & $16/3645$\textsuperscript{$\dagger$} & 0.004390 & \textbf{F}\\
+5 & $64/10935$\textsuperscript{$\dagger$} & 0.005853 & \textbf{F}\\
+6 & $256/32805$\textsuperscript{$\dagger$} & 0.007804 & \textbf{F}\\
+7 & $1024/98415$\textsuperscript{$\dagger$} & 0.010405 & \textbf{F}\\
+8 & $4096/295245$\textsuperscript{$\dagger$} & 0.013873 & \\
+9 & $16384/885735$\textsuperscript{$\dagger$} & 0.018498 & \\
+10 & $55808/2657205$\textsuperscript{$\dagger$} & 0.021003 & \\
+11 & $177152/7971615$\textsuperscript{$\dagger$} & 0.022223 & \\
+12 & $616448/23914845$\textsuperscript{$\dagger$} & 0.025777 & \\
+13 & $26624/885735$\textsuperscript{$\dagger$} & 0.030059 & \\
+14 & $1396736/43046721$\textsuperscript{$\dagger$} & 0.032447 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=7$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/5040$\textsuperscript{$\dagger$} & 0.000198 & \\
+1 & $1/3780$\textsuperscript{$\dagger$} & 0.000265 & \\
+2 & $1/2835$\textsuperscript{$\dagger$} & 0.000353 & \\
+3 & $4/8505$\textsuperscript{$\dagger$} & 0.000470 & \\
+4 & $16/25515$\textsuperscript{$\dagger$} & 0.000627 & \\
+5 & $64/76545$\textsuperscript{$\dagger$} & 0.000836 & \\
+6 & $256/229635$\textsuperscript{$\dagger$} & 0.001115 & \\
+7 & $1024/688905$\textsuperscript{$\dagger$} & 0.001486 & \\
+8 & $4096/2066715$\textsuperscript{$\dagger$} & 0.001982 & \\
+9 & $16384/6200145$\textsuperscript{$\dagger$} & 0.002643 & \\
+10 & $65536/18600435$\textsuperscript{$\dagger$} & 0.003523 & \\
+11 & $262144/55801305$\textsuperscript{$\dagger$} & 0.004698 & \\
+12 & $1042432/167403915$\textsuperscript{$\dagger$} & 0.006227 & \\
+13 & $3387392/502211745$\textsuperscript{$\dagger$} & 0.006745 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal ranking probability $\PR(K,N)$ at $p=2/3$, continued (marks as in Table~\ref{tab:extR}).}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=2$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/2$ & 0.500000 & \textbf{F}\\
+1 & $2/3$ & 0.666667 & \textbf{F}\\
+2 & $2/3$ & 0.666667 & \textbf{F}\\
+3 & $20/27$ & 0.740741 & \textbf{F}\\
+4 & $20/27$ & 0.740741 & \textbf{F}\\
+5 & $64/81$ & 0.790123 & \textbf{F}\\
+6 & $64/81$ & 0.790123 & \textbf{F}\\
+7 & $1808/2187$ & 0.826703 & \textbf{F}\\
+8 & $1808/2187$ & 0.826703 & \textbf{F}\\
+9 & $16832/19683$ & 0.855154 & \textbf{F}\\
+10 & $16832/19683$ & 0.855154 & \textbf{F}\\
+11 & $640/729$ & 0.877915 & \textbf{F}\\
+12 & $640/729$ & 0.877915 & \textbf{F}\\
+13 & $476416/531441$ & 0.896461 & \\
+14 & $476416/531441$ & 0.896461 & \\
+15 & $4360960/4782969$ & 0.911768 & \\
+16 & $4360960/4782969$ & 0.911768 & \\
+17 & $13265920/14348907$ & 0.924525 & \\
+18 & $13265920/14348907$ & 0.924525 & \\
+19 & $1086986240/1162261467$ & 0.935234 & \\
+20 & $1086986240/1162261467$ & 0.935234 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=3$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/3$\textsuperscript{$\dagger$} & 0.333333 & \textbf{F}\\
+1 & $4/9$\textsuperscript{$\dagger$} & 0.444444 & \textbf{F}\\
+2 & $14/27$\textsuperscript{$\dagger$} & 0.518519 & \textbf{F}\\
+3 & $44/81$\textsuperscript{$\dagger$} & 0.543210 & \textbf{F}\\
+4 & $140/243$\textsuperscript{$\dagger$} & 0.576132 & \textbf{F}\\
+5 & $148/243$\textsuperscript{$\dagger$} & 0.609053 & \textbf{F}\\
+6 & $1376/2187$\textsuperscript{$\dagger$} & 0.629172 & \textbf{F}\\
+7 & $4304/6561$\textsuperscript{$\dagger$} & 0.655998 & \textbf{F}\\
+8 & $13256/19683$\textsuperscript{$\dagger$} & 0.673475 & \textbf{F}\\
+9 & $13664/19683$\textsuperscript{$\dagger$} & 0.694203 & \textbf{F}\\
+10 & $41936/59049$\textsuperscript{$\dagger$} & 0.710190 & \textbf{F}\\
+11 & $128848/177147$\textsuperscript{$\dagger$} & 0.727351 & \textbf{F}\\
+12 & $1182112/1594323$\textsuperscript{$\dagger$} & 0.741451 & \textbf{F}\\
+13 & $1205696/1594323$\textsuperscript{$\dagger$} & 0.756243 & \\
+14 & $11032832/14348907$\textsuperscript{$\dagger$} & 0.768897 & \\
+15 & $415360/531441$\textsuperscript{$\dagger$} & 0.781573 & \\
+16 & $34139840/43046721$\textsuperscript{$\dagger$} & 0.793088 & \\
+17 & $311453120/387420489$\textsuperscript{$\dagger$} & 0.803915 & \\
+18 & $946571264/1162261467$\textsuperscript{$\dagger$} & 0.814422 & \\
+19 & $319126528/387420489$\textsuperscript{$\dagger$} & 0.823721 & \\
+20 & $2905473280/3486784401$\textsuperscript{$\dagger$} & 0.833282 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal winner probability $\PW(K,N)$ at $p=2/3$, shown for $N\le20$ (Theorems~\ref{thm:friedmanW}, \ref{thm:ext}, \ref{thm:k2}). Unmarked: kernel-checked; $^\dagger$: compiled evaluation. \textbf{F}: entry of Friedman's table. Larger $N$: Appendix~\ref{app:tables}.}\label{tab:extW}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=4$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/4$\textsuperscript{$\dagger$} & 0.250000 & \textbf{F}\\
+1 & $1/3$\textsuperscript{$\dagger$} & 0.333333 & \textbf{F}\\
+2 & $7/18$\textsuperscript{$\dagger$} & 0.388889 & \textbf{F}\\
+3 & $4/9$\textsuperscript{$\dagger$} & 0.444444 & \textbf{F}\\
+4 & $38/81$\textsuperscript{$\dagger$} & 0.469136 & \textbf{F}\\
+5 & $40/81$\textsuperscript{$\dagger$} & 0.493827 & \textbf{F}\\
+6 & $1124/2187$\textsuperscript{$\dagger$} & 0.513946 & \textbf{F}\\
+7 & $392/729$\textsuperscript{$\dagger$} & 0.537723 & \textbf{F}\\
+8 & $10936/19683$\textsuperscript{$\dagger$} & 0.555606 & \textbf{F}\\
+9 & $3776/6561$\textsuperscript{$\dagger$} & 0.575522 & \textbf{F}\\
+10 & $104984/177147$\textsuperscript{$\dagger$} & 0.592638 & \textbf{F}\\
+11 & $4000/6561$\textsuperscript{$\dagger$} & 0.609663 & \textbf{F}\\
+12 & $332528/531441$\textsuperscript{$\dagger$} & 0.625710 & \textbf{F}\\
+13 & $3066448/4782969$\textsuperscript{$\dagger$} & 0.641118 & \\
+14 & $3135328/4782969$\textsuperscript{$\dagger$} & 0.655519 & \\
+15 & $28827872/43046721$\textsuperscript{$\dagger$} & 0.669688 & \\
+16 & $88136768/129140163$\textsuperscript{$\dagger$} & 0.682489 & \\
+17 & $269529920/387420489$\textsuperscript{$\dagger$} & 0.695704 & \\
+18 & $821810624/1162261467$\textsuperscript{$\dagger$} & 0.707079 & \\
+19 & $2508232384/3486784401$\textsuperscript{$\dagger$} & 0.719354 & \\
+20 & $2543884480/3486784401$\textsuperscript{$\dagger$} & 0.729579 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=5$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/5$\textsuperscript{$\dagger$} & 0.200000 & \textbf{F}\\
+1 & $4/15$\textsuperscript{$\dagger$} & 0.266667 & \textbf{F}\\
+2 & $14/45$\textsuperscript{$\dagger$} & 0.311111 & \textbf{F}\\
+3 & $16/45$\textsuperscript{$\dagger$} & 0.355556 & \textbf{F}\\
+4 & $52/135$\textsuperscript{$\dagger$} & 0.385185 & \textbf{F}\\
+5 & $1496/3645$\textsuperscript{$\dagger$} & 0.410425 & \textbf{F}\\
+6 & $944/2187$\textsuperscript{$\dagger$} & 0.431642 & \textbf{F}\\
+7 & $986/2187$\textsuperscript{$\dagger$} & 0.450846 & \textbf{F}\\
+8 & $3085/6561$\textsuperscript{$\dagger$} & 0.470203 & \textbf{F}\\
+9 & $143816/295245$\textsuperscript{$\dagger$} & 0.487107 & \textbf{F}\\
+10 & $447236/885735$\textsuperscript{$\dagger$} & 0.504932 & \textbf{F}\\
+11 & $276712/531441$\textsuperscript{$\dagger$} & 0.520682 & \textbf{F}\\
+12 & $4276042/7971615$\textsuperscript{$\dagger$} & 0.536408 & \textbf{F}\\
+13 & $13179008/23914845$\textsuperscript{$\dagger$} & 0.551081 & \\
+14 & $1502816/2657205$\textsuperscript{$\dagger$} & 0.565563 & \\
+15 & $13851584/23914845$\textsuperscript{$\dagger$} & 0.579204 & \\
+16 & $382810208/645700815$\textsuperscript{$\dagger$} & 0.592860 & \\
+17 & $1173018112/1937102445$\textsuperscript{$\dagger$} & 0.605553 & \\
+18 & $133066784/215233605$\textsuperscript{$\dagger$} & 0.618244 & \\
+19 & $2197254496/3486784401$\textsuperscript{$\dagger$} & 0.630166 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal winner probability $\PW(K,N)$ at $p=2/3$, continued (marks as in Table~\ref{tab:extW}).}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=6$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/6$\textsuperscript{$\dagger$} & 0.166667 & \textbf{F}\\
+1 & $2/9$\textsuperscript{$\dagger$} & 0.222222 & \textbf{F}\\
+2 & $7/27$\textsuperscript{$\dagger$} & 0.259259 & \textbf{F}\\
+3 & $8/27$\textsuperscript{$\dagger$} & 0.296296 & \textbf{F}\\
+4 & $26/81$\textsuperscript{$\dagger$} & 0.320988 & \textbf{F}\\
+5 & $28/81$\textsuperscript{$\dagger$} & 0.345679 & \textbf{F}\\
+6 & $268/729$\textsuperscript{$\dagger$} & 0.367627 & \textbf{F}\\
+7 & $7624/19683$\textsuperscript{$\dagger$} & 0.387339 & \textbf{F}\\
+8 & $296/729$\textsuperscript{$\dagger$} & 0.406036 & \textbf{F}\\
+9 & $124736/295245$\textsuperscript{$\dagger$} & 0.422483 & \textbf{F}\\
+10 & $1164556/2657205$\textsuperscript{$\dagger$} & 0.438264 & \textbf{F}\\
+11 & $3616384/7971615$\textsuperscript{$\dagger$} & 0.453658 & \textbf{F}\\
+12 & $11194744/23914845$\textsuperscript{$\dagger$} & 0.468109 & \textbf{F}\\
+13 & $11542432/23914845$\textsuperscript{$\dagger$} & 0.482647 & \\
+14 & $21353020/43046721$\textsuperscript{$\dagger$} & 0.496043 & \\
+15 & $12187664/23914845$\textsuperscript{$\dagger$} & 0.509628 & \\
+\bottomrule\end{tabular}\hfill\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=7$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/7$\textsuperscript{$\dagger$} & 0.142857 & \textbf{F}\\
+1 & $4/21$\textsuperscript{$\dagger$} & 0.190476 & \textbf{F}\\
+2 & $2/9$\textsuperscript{$\dagger$} & 0.222222 & \textbf{F}\\
+3 & $16/63$\textsuperscript{$\dagger$} & 0.253968 & \textbf{F}\\
+4 & $52/189$\textsuperscript{$\dagger$} & 0.275132 & \textbf{F}\\
+5 & $8/27$\textsuperscript{$\dagger$} & 0.296296 & \textbf{F}\\
+6 & $20/63$\textsuperscript{$\dagger$} & 0.317460 & \textbf{F}\\
+7 & $572/1701$\textsuperscript{$\dagger$} & 0.336273 & \textbf{F}\\
+8 & $243823/688905$\textsuperscript{$\dagger$} & 0.353928 & \textbf{F}\\
+9 & $5680/15309$\textsuperscript{$\dagger$} & 0.371024 & \textbf{F}\\
+10 & $1436096/3720087$\textsuperscript{$\dagger$} & 0.386038 & \textbf{F}\\
+11 & $4470392/11160261$\textsuperscript{$\dagger$} & 0.400563 & \textbf{F}\\
+12 & $13874431/33480783$\textsuperscript{$\dagger$} & 0.414400 & \textbf{F}\\
+13 & $214869043/502211745$\textsuperscript{$\dagger$} & 0.427846 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal winner probability $\PW(K,N)$ at $p=2/3$, continued (marks as in Table~\ref{tab:extW}).}\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\begin{tabular}{r@{\hspace{4pt}}l@{\hspace{4pt}}l@{\hspace{2pt}}c}\toprule \multicolumn{4}{c}{$K=8$}\\ \midrule $N$ & exact & decimal & \\ \midrule
+0 & $1/8$\textsuperscript{$\dagger$} & 0.125000 & \\
+1 & $1/6$\textsuperscript{$\dagger$} & 0.166667 & \\
+2 & $7/36$\textsuperscript{$\dagger$} & 0.194444 & \\
+3 & $2/9$\textsuperscript{$\dagger$} & 0.222222 & \\
+4 & $13/54$\textsuperscript{$\dagger$} & 0.240741 & \\
+5 & $7/27$\textsuperscript{$\dagger$} & 0.259259 & \\
+6 & $5/18$\textsuperscript{$\dagger$} & 0.277778 & \\
+7 & $8/27$\textsuperscript{$\dagger$} & 0.296296 & \\
+8 & $76/243$\textsuperscript{$\dagger$} & 0.312757 & \\
+9 & $80/243$\textsuperscript{$\dagger$} & 0.329218 & \\
+10 & $2124434/6200145$\textsuperscript{$\dagger$} & 0.342643 & \\
+11 & $784/2187$\textsuperscript{$\dagger$} & 0.358482 & \\
+12 & $6897584/18600435$\textsuperscript{$\dagger$} & 0.370829 & \\
+\bottomrule\end{tabular}
+\caption{Verified optimal winner probability $\PW(K,N)$ at $p=2/3$, continued (marks as in Table~\ref{tab:extW}).}\end{table}

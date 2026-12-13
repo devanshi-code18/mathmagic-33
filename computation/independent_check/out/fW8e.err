@@ -1,0 +1,11 @@
+{"forward_depth": 1, "states": 1, "secs": 0.8}
+{"forward_depth": 2, "states": 6, "secs": 0.8}
+{"forward_depth": 3, "states": 24, "secs": 0.9}
+{"forward_depth": 4, "states": 130, "secs": 0.9}
+{"forward_depth": 5, "states": 684, "secs": 1.0}
+{"forward_depth": 6, "states": 4116, "secs": 1.2}
+{"forward_depth": 7, "states": 24979, "secs": 2.3}
+{"forward_depth": 8, "states": 154504, "secs": 7.3}
+{"forward_depth": 9, "states": 935557, "secs": 36.5}
+/usr/local/fbcode/platform010/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-30rjx8dq', '/mp-i6wmatfg', '/mp-tvr7f8ro', '/mp-7kn47083', '/mp-c1gbwxo4', '/mp-34szkz57'}
+  warnings.warn(

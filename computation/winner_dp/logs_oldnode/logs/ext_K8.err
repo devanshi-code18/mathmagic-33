@@ -1,0 +1,79 @@
+K=8 gen G[1]: 1 states (0.0s, rss 2 MB)
+K=8 gen G[2]: 5 states (0.0s, rss 2 MB)
+K=8 gen G[3]: 20 states (0.0s, rss 2 MB)
+K=8 gen G[4]: 99 states (0.0s, rss 2 MB)
+K=8 gen G[5]: 497 states (0.0s, rss 2 MB)
+K=8 gen G[6]: 2809 states (0.0s, rss 2 MB)
+K=8 gen G[7]: 15987 states (0.0s, rss 2 MB)
+K=8 gen G[8]: 91211 states (0.0s, rss 4 MB)
+K=8 gen G[9]: 502543 states (0.2s, rss 15 MB)
+K=8 gen G[10]: 2638001 states (1.0s, rss 70 MB)
+K=8 gen G[11]: 13059491 states (4.6s, rss 344 MB)
+K=8 gen G[12]: 60812423 states (21.8s, rss 1620 MB)
+K=8 values allocated (rss 2952 MB)
+K=8 r=1: 77123088 states (27.8s)
+K=8 r=2: 77123088 states (1056.8s)
+K=8 r=3: 16310665 states (9.7s)
+K=8 r=4: 3251174 states (2.1s)
+K=8 r=5: 613173 states (0.4s)
+K=8 r=6: 110630 states (0.1s)
+K=8 r=7: 19419 states (0.0s)
+K=8 r=8: 3432 states (0.0s)
+K=8 r=9: 623 states (0.0s)
+K=8 r=10: 126 states (0.0s)
+K=8 r=11: 27 states (0.0s)
+K=8 r=12: 7 states (0.0s)
+K=8 r=13: 2 states (0.0s)
+K=8 r=14: 1 states (0.0s)
+K=8 Nmax=14 solved in 1124.7s (rss 2952 MB)
+K=8 N=1 strategy: 3 nodes
+K=8 N=1 extracted (0.0s)
+K=8 N=2 strategy: 7 nodes
+K=8 N=2 extracted (0.0s)
+K=8 N=3 strategy: 15 nodes
+K=8 N=3 extracted (0.0s)
+K=8 N=4 strategy: 31 nodes
+K=8 N=4 extracted (0.0s)
+K=8 N=5 strategy: 63 nodes
+K=8 N=5 extracted (0.0s)
+K=8 N=6 strategy: 127 nodes
+K=8 N=6 extracted (0.0s)
+K=8 N=7 strategy: 255 nodes
+K=8 N=7 extracted (0.0s)
+K=8 N=8 strategy: 511 nodes
+K=8 N=8 extracted (0.0s)
+K=8 N=9 strategy: 831 nodes
+K=8 N=9 extracted (0.0s)
+K=8 N=10 strategy: 1603 nodes
+K=8 N=10 extracted (0.0s)
+K=8 N=11 strategy: 2943 nodes
+K=8 N=11 extracted (0.0s)
+K=8 N=12 strategy: 4591 nodes
+K=8 N=12 extracted (0.1s)
+K=8 N=13 strategy: 7103 nodes
+K=8 N=13 extracted (0.1s)
+K=8 N=14 strategy: 15011 nodes
+K=8 N=14 extracted (0.1s)
+	Command being timed: "./bin/wsolve 8 14 96 results 1 14 1"
+	User time (seconds): 106610.72
+	System time (seconds): 35.37
+	Percent of CPU this job got: 9478%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:45.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3017872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 248142
+	Voluntary context switches: 5253
+	Involuntary context switches: 349096
+	Swaps: 0
+	File system inputs: 3496
+	File system outputs: 4792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

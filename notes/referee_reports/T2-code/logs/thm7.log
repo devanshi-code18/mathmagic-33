@@ -1,0 +1,10 @@
+thm7 monotone x=11/10 N<=40: True  min gain=1.345e-03
+thm7 monotone x=6/5 N<=40: True  min gain=2.605e-03
+thm7 monotone x=3/2 N<=40: True  min gain=4.441e-03
+thm7 monotone x=2/1 N<=40: True  min gain=3.031e-03
+thm7 monotone x=5/2 N<=40: True  min gain=1.287e-03
+thm7 monotone x=3/1 N<=40: True  min gain=4.439e-04
+thm7 monotone x=5/1 N<=40: True  min gain=6.146e-06
+thm7 monotone x=10/1 N<=40: True  min gain=2.135e-09
+thm7 monotone x=100/1 N<=40: True  min gain=1.366e-23
+thm7 monotone x=1001/1000 N<=40: True  min gain=1.296e-05

@@ -1,0 +1,5 @@
+certificates/K3.json: K=3, S=3, states=2, inequalities=6, certified additive upper=3
+certificates/K4.json: K=4, S=5, states=7, inequalities=42, certified additive upper=5
+certificates/K5.json: K=5, S=7, states=46, inequalities=446, certified additive upper=7
+certificates/K6.json: K=6, S=10, states=890, inequalities=13782, certified additive upper=10
+certificates/K7.json: K=7, S=13, states=29062, inequalities=610665, certified additive upper=13

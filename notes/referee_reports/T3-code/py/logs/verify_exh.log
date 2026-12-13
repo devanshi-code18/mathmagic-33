@@ -1,0 +1,6 @@
+R 4 exh 14  {'paths': 786432, 'err': 753664, 'maxmarks': 2, 'maxscore': 4, 'nint': 3}
+R 5 exh 12  {'paths': 983040, 'err': 974848, 'maxmarks': 3, 'maxscore': 8, 'nint': 3}
+R 3 exh 18  {'paths': 3145728, 'err': 2621440, 'maxmarks': 1, 'maxscore': 2, 'nint': 2}
+W 3 exh 18  {'paths': 786432, 'err': 561082, 'maxmarks': 0, 'maxscore': 1, 'nint': 0}
+W 4 exh 16  {'paths': 196608, 'err': 160801, 'maxmarks': 0, 'maxscore': 2, 'nint': 0}
+W 5 exh 15  {'paths': 98304, 'err': 82253, 'maxmarks': 0, 'maxscore': 3, 'nint': 0}

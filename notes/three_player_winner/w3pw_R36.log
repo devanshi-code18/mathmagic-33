@@ -1,0 +1,60 @@
+r 0 done 29.7 pieces(0,r): 1
+r 1 done 39.2 pieces(0,r): 1
+r 2 done 53.2 pieces(0,r): 1
+r 3 done 70.6 pieces(0,r): 1
+r 4 done 90.6 pieces(0,r): 1
+r 5 done 112.3 pieces(0,r): 1
+r 6 done 135.6 pieces(0,r): 1
+r 7 done 159.8 pieces(0,r): 3
+r 8 done 185.2 pieces(0,r): 2
+r 9 done 213.1 pieces(0,r): 5
+r 10 done 243.2 pieces(0,r): 4
+r 11 done 278.3 pieces(0,r): 9
+r 12 done 330.6 pieces(0,r): 8
+r 13 done 380.6 pieces(0,r): 16
+r 14 done 442.7 pieces(0,r): 19
+r 15 done 520.3 pieces(0,r): 32
+r 16 done 617.9 pieces(0,r): 31
+r 17 done 737.8 pieces(0,r): 50
+r 18 done 882.2 pieces(0,r): 54
+r 19 done 1054.3 pieces(0,r): 72
+r 20 done 1251.4 pieces(0,r): 89
+r 21 done 1474.8 pieces(0,r): 110
+r 22 done 1719.7 pieces(0,r): 136
+r 23 done 1982.1 pieces(0,r): 168
+r 24 done 2256.3 pieces(0,r): 208
+r 25 done 2532.8 pieces(0,r): 248
+r 26 done 2799.9 pieces(0,r): 287
+r 27 done 3047.5 pieces(0,r): 341
+r 28 done 3261.8 pieces(0,r): 385
+r 29 done 3437.5 pieces(0,r): 461
+r 30 done 3568.6 pieces(0,r): 528
+r 31 done 3656.6 pieces(0,r): 589
+r 32 done 3708.8 pieces(0,r): 713
+r 33 done 3733.5 pieces(0,r): 754
+r 34 done 3741.0 pieces(0,r): 901
+r 35 done 3742.4 pieces(0,r): 976
+r 36 done 3742.8 pieces(0,r): 1143
+	Command being timed: "python3 w3pw.py 36"
+	User time (seconds): 3725.30
+	System time (seconds): 5.50
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:02:58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4825424
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 28
+	Minor (reclaiming a frame) page faults: 1131542
+	Voluntary context switches: 695
+	Involuntary context switches: 45437
+	Swaps: 0
+	File system inputs: 10512
+	File system outputs: 416600
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

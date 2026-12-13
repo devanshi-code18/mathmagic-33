@@ -1,0 +1,16 @@
+results/strat/R_K6_N1.txt: K=6 N=1 replay=1/540 (0.001851851852) file=1/540 OK
+results/strat/R_K6_N2.txt: K=6 N=2 replay=1/405 (0.002469135802) file=1/405 OK
+results/strat/R_K6_N3.txt: K=6 N=3 replay=4/1215 (0.003292181070) file=4/1215 OK
+results/strat/R_K6_N4.txt: K=6 N=4 replay=16/3645 (0.004389574760) file=16/3645 OK
+results/strat/R_K6_N5.txt: K=6 N=5 replay=64/10935 (0.005852766347) file=64/10935 OK
+results/strat/R_K6_N6.txt: K=6 N=6 replay=256/32805 (0.007803688462) file=256/32805 OK
+results/strat/R_K6_N7.txt: K=6 N=7 replay=1024/98415 (0.010404917949) file=1024/98415 OK
+results/strat/R_K6_N8.txt: K=6 N=8 replay=4096/295245 (0.013873223933) file=4096/295245 OK
+results/strat/R_K6_N9.txt: K=6 N=9 replay=16384/885735 (0.018497631910) file=16384/885735 OK
+results/strat/R_K6_N10.txt: K=6 N=10 replay=55808/2657205 (0.021002519565) file=55808/2657205 OK
+results/strat/R_K6_N11.txt: K=6 N=11 replay=177152/7971615 (0.022222849448) file=177152/7971615 OK
+results/strat/R_K6_N12.txt: K=6 N=12 replay=616448/23914845 (0.025776792616) file=616448/23914845 OK
+results/strat/R_K6_N13.txt: K=6 N=13 replay=26624/885735 (0.030058651854) file=26624/885735 OK
+results/strat/R_K6_N14.txt: K=6 N=14 replay=1396736/43046721 (0.032446977785) file=1396736/43046721 OK
+results/strat/R_K6_N15.txt: K=6 N=15 replay=23140352/645700815 (0.035837575952) file=23140352/645700815 OK
+results/strat/R_K6_N16.txt: K=6 N=16 replay=25726976/645700815 (0.039843493151) file=25726976/645700815 OK

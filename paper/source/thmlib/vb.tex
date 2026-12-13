@@ -1,0 +1,7 @@
+\begin{theorem}[volume bound]\label{thm:vb}
+Let $\frac12\le p\le1$. For every strategy of horizon $N$:
+$\mathrm{success}_R\le\frac1{K!}\,T_N\big(K!\big)$ and $\mathrm{success}_W\le\frac{(K-1)!}{K!}\,T_N\big(K\big)$, where $T_N(M)$ is the sum of the $2^N$ largest elements of the multiset containing $M\binom Nj$ copies of $p^{N-j}q^j$ for $j=0,\dots,N$.
+\end{theorem}
+\begin{proof}
+For each order $\sigma$, exactly $\binom Nj$ of the $2^N$ leaves have $j$ upsets for $\sigma$ (at every node one child adds an upset for $\sigma$). Ranking: the success is $\frac1{K!}\sum_\ell\max_\sigma\Pr[\ell\mid\sigma]$, a sum of $2^N$ values $\Pr[\ell\mid\sigma_\ell]$ taken at distinct leaves, hence at distinct pairs (leaf, order), from the multiset of all $K!\cdot2^N$ values; it is at most the sum of the $2^N$ largest. Winner: split the orders into $(K-1)!$ classes of $K$ orders, each class containing one order with each player on top. Then $\max_x\sum_{\sigma:\,\mathrm{top}=x}\Pr[\ell\mid\sigma]\le\sum_{\text{classes }c}\max_{\sigma\in c}\Pr[\ell\mid\sigma]$, and for each class the argument for ranking, applied to its $K$ orders, bounds $\sum_\ell\max_{\sigma\in c}\Pr[\ell\mid\sigma]$ by $T_N(K)$.
+\end{proof}

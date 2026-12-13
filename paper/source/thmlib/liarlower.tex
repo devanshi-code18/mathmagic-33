@@ -1,0 +1,10 @@
+\begin{theorem}[liar lower bound]\label{thm:liarlower}
+For every $K\ge2$ and every $e\ge0$: $\ Ke+S(K)\le N_K(e)$, with $N_K(e)$ and $S(K)$ as defined in Section~\ref{sec:problem}.
+\end{theorem}
+\begin{proof}
+Suppose a strategy is correct against at most $e$ upsets with $N=Ke+S(K)-1$ games (a shorter strategy can be padded). Let $n_1=N-e=(K-1)e+S(K)-1$ and consider its first $n_1$ games answered without upsets. We claim that some order $s$ has a noiseless prefix in which some consecutive pair of $s$ is played at most $e$ times.
+\emph{Case 1: some noiseless prefix does not determine a total order.} Let $s$ be a linear extension of its results; the prefix is the noiseless prefix for $s$. Some consecutive pair of $s$ is incomparable in the result poset (otherwise the consecutive relations would form a chain implying every pair), so it was never played.
+\emph{Case 2: every noiseless prefix determines the order.} Then the first $n_1$ games form a noiseless sorting algorithm. Deleting comparisons implied by earlier results leaves a sorting tree, so some true order $s$ has at least $S(K)$ non-redundant comparisons in its prefix; these involve distinct pairs, and at most $K-1$ of them are consecutive in $s$. So at least $S(K)-(K-1)$ prefix games are on non-consecutive pairs, at most $n_1-(S(K)-K+1)=(K-1)(e+1)-1$ are on the $K-1$ consecutive pairs, and some consecutive pair is played at most $e$ times.
+Swap that pair in $s$ to get $s'$; $s$ and $s'$ disagree only on this pair. Answer the remaining $e$ games as $s'$ would. The full transcript has at most $e$ upsets for $s$ (all in the last $e$ games) and at most $e$ upsets for $s'$ (only the at most $e$ prefix games on the swapped pair). The strategy sees the same transcript under two admissible true orders, so it errs on one of them.
+\end{proof}
+

@@ -1,0 +1,10 @@
+\begin{theorem}[the ranking error exponent]\label{thm:explimitR}
+For every $K\ge2$ and $\frac12\le p<1$, the optimal ranking success $\PR(K,N)$ (an optimal strategy of horizon $N$ exists) satisfies
+\[
+\lim_{N\to\infty}-\frac1N\log\big(1-\PR(K,N)\big)=\C_{1/K}(p),
+\]
+and the same limit holds for the error of the minimum-adjacent-margin rule of Theorem~\ref{thm:expupperR}.
+\end{theorem}
+\begin{proof}
+As for Theorem~\ref{thm:explimitW}, with Theorem~\ref{thm:expupperR} in place of Theorem~\ref{thm:expupperW}: the lower bound of Theorem~\ref{thm:explower} and the upper bound of Theorem~\ref{thm:expupperR} differ from $e^{-N\C_{1/K}(p)}$ by factors whose logarithm is $O(\sqrt N+L\log N)$.
+\end{proof}

@@ -1,0 +1,13 @@
+thm9 r=0: 5173 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=1: 4649 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=2: 4162 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=3: 3710 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=4: 3293 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=5: 2907 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=6: 2554 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=7: 2230 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=8: 1935 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=9: 1667 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=10: 1426 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=11: 1208 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0
+thm9 r=12: 1015 canonical states (M+r<=28); optimal-set differences among x in (2^(r+1), inf): 0

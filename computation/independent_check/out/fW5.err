@@ -1,0 +1,13 @@
+{"forward_depth": 1, "states": 1, "secs": 0.0}
+{"forward_depth": 2, "states": 6, "secs": 0.0}
+{"forward_depth": 3, "states": 23, "secs": 0.0}
+{"forward_depth": 4, "states": 110, "secs": 0.0}
+{"forward_depth": 5, "states": 427, "secs": 0.0}
+{"forward_depth": 6, "states": 1681, "secs": 0.1}
+{"forward_depth": 7, "states": 5881, "secs": 0.2}
+{"forward_depth": 8, "states": 19448, "secs": 0.5}
+{"forward_depth": 9, "states": 59305, "secs": 1.4}
+{"forward_depth": 10, "states": 170583, "secs": 4.1}
+{"forward_depth": 11, "states": 461644, "secs": 11.4}
+{"forward_depth": 12, "states": 1188332, "secs": 31.2}
+{"forward_depth": 13, "states": 2915417, "secs": 88.1}

@@ -1,0 +1,2 @@
+{"obj": "W", "K": 7, "N": 11, "num": 357631360, "den": 892820880, "value": "4470392/11160261", "dec": "0.4005633918", "friedman": "4470392/11160261", "cmp": "equal", "states": 138518, "canon_calls": 0, "bottom_states": 112943, "secs": 88.1, "engine": "fast", "vl": 2, "nosym": false}
+{"obj": "W", "K": 7, "N": 12, "num": 1109954480, "den": 2678462640, "value": "13874431/33480783", "dec": "0.4143998365", "friedman": "13874431/33480783", "cmp": "equal", "states": 716165, "canon_calls": 0, "bottom_states": 577647, "secs": 465.11, "engine": "fast", "vl": 2, "nosym": false}

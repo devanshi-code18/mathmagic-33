@@ -1,0 +1,6 @@
+K=14 e=87178291200 t=36 : FALSE  nodes=2636928 table=2636928 time=38.6s
+K=14 e=87178291200 t=35 : TRUE  nodes=3138636 table=3101247 time=42.5s
+dump_pos: 101069 entries
+dump_neg: 2184374 entries
+RESULT g(14) = 35   floor(log2 K!) = 36  canon=5421036 leaves=5898984 full=0
+102.97 s 3882912 KB

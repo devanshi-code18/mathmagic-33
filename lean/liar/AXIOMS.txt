@@ -1,0 +1,125 @@
+'MM33LC.Query.ext_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.adjacent_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.swapped_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.answer_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Tree.prefix_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.pickOrder_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.compress_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.compress_height_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.compress_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Tree.eval_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Tree.eval_mixed_ask' depends on axioms: [propext, Quot.sound]
+'MM33LC.lies_nil' depends on axioms: [Quot.sound]
+'MM33LC.lies_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.lies_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.lies_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.lies_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.noiseless_of_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.prefix_identifies_of_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_tree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.exists_guaranteed_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.N_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.N_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.forget_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.shared_sortable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.shared_liarNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.zero_lies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.shared_sortingNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Bridge.liar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Tree.truthfulOutput_mem_labels' depends on axioms: [propext, Quot.sound]
+'MM33LC.Tree.labels_length_le' depends on axioms: [propext, Quot.sound]
+'MM33LC.sorting_information_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.depth_lt_S_of_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.SortCert.checkTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.SortCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.S6' depends on axioms: [propext, Classical.choice, Quot.sound, MM33LC.v6._native.native_decide.ax_1_1✝]
+'MM33LC.S7' depends on axioms: [propext, Classical.choice, Quot.sound, MM33LC.v7._native.native_decide.ax_1_1✝]
+'MM33LC.S8' depends on axioms: [propext, Classical.choice, Quot.sound, MM33LC.v8._native.native_decide.ax_1_1✝]
+'MM33LC.shared_sorting_depths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.v6._native.native_decide.ax_1_1✝,
+ MM33LC.v7._native.native_decide.ax_1_1✝,
+ MM33LC.v8._native.native_decide.ax_1_1✝]
+'MM33LC.shared_S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.ScoredPolicy.tree_height' depends on axioms: [propext, Quot.sound]
+'MM33LC.ScoredPolicy.tree_correct_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.ScoredPolicy.final_invariant' depends on axioms: [propext, Quot.sound]
+'MM33LC.ScoredPolicy.guarantee_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Query.relative_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Three.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.exists_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.begin_valid' depends on axioms: [propext, Quot.sound]
+'MM33LC.Positive.advance_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.drift_begin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.drift_advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.exit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Positive.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Query.rebase_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Query.rebase_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Query.rebase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Query.rebase_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.adj_rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mem_orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mem_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mask_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.score_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.pos_step_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.zero_step_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mask_zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mask_change_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.mask_change_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.adj_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.exists_adj_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.score_ge_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.Margins.score_ge_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskStrategy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskCert.lookupList_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskCert.credit_sound' depends on axioms: [propext, Quot.sound]
+'MM33LC.MaskCert.checkRow_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.PackedMask.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_five_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.v5._native.native_decide.ax_1_1✝]
+'MM33LC.liar_six_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.v6._native.native_decide.ax_1_1✝]
+'MM33LC.liar_seven_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.v7._native.native_decide.ax_1_1✝]
+'MM33LC.MaskBits.index_injective' depends on axioms: [propext]
+'MM33LC.MaskBits.testBit_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskBits.decode_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskBits.code_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskBits.code_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.MaskBits.mem_queries' depends on axioms: [propext, Quot.sound]
+'MM33LC.MaskBits.permute_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.FastPacked.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33LC.liar_eight_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.cert_eight._native.native_decide.ax_1_1✝]
+'MM33LC.liar_exact_five_through_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ MM33LC.cert_eight._native.native_decide.ax_1_1✝,
+ MM33LC.v5._native.native_decide.ax_1_1✝,
+ MM33LC.v6._native.native_decide.ax_1_1✝,
+ MM33LC.v7._native.native_decide.ax_1_1✝,
+ MM33LC.v6._native.native_decide.ax_1_1✝,
+ MM33LC.v7._native.native_decide.ax_1_1✝,
+ MM33LC.v8._native.native_decide.ax_1_1✝]

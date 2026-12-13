@@ -1,0 +1,13 @@
+level 1: 1 states (cap 2048)
+level 2: 6 states (cap 2048)
+level 3: 21 states (cap 2048)
+level 4: 105 states (cap 2048)
+level 5: 522 states (cap 2048)
+level 6: 2999 states (cap 8192)
+level 7: 18064 states (cap 32768)
+level 8: 116601 states (cap 262144)
+level 9: 779189 states (cap 2097152)
+level 10: 5303407 states (cap 8388608)
+level 11: 35937307 states (cap 67108864)
+Command terminated by signal 15
+  [18335.56s 7186148KB] pdp W 10 17 13 160 2

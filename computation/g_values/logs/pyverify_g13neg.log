@@ -1,0 +1,10 @@
+certs/g13.neg: OK  f(antichain_13) < 32  (5166132 entries, python, 24 workers)
+
+real	21m6.259s
+user	485m58.206s
+sys	1m1.111s
+certs/g13.pos: OK  f(antichain_13) >= 31  (46689 entries, python, 8 workers)
+
+real	0m0.902s
+user	0m5.402s
+sys	0m0.062s

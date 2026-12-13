@@ -1,0 +1,13 @@
+{"N": 16, "depth": 1, "r": 15, "states": 1, "secs": 0.0}
+{"N": 16, "depth": 2, "r": 14, "states": 6, "secs": 0.0}
+{"N": 16, "depth": 3, "r": 13, "states": 21, "secs": 0.1}
+{"N": 16, "depth": 4, "r": 12, "states": 101, "secs": 0.1}
+{"N": 16, "depth": 5, "r": 11, "states": 443, "secs": 0.2}
+{"N": 16, "depth": 6, "r": 10, "states": 1952, "secs": 0.3}
+{"N": 16, "depth": 7, "r": 9, "states": 7882, "secs": 0.7}
+{"N": 16, "depth": 8, "r": 8, "states": 29714, "secs": 2.1}
+{"N": 16, "depth": 9, "r": 7, "states": 102919, "secs": 7.4}
+{"N": 16, "depth": 10, "r": 6, "states": 330842, "secs": 27.3}
+{"N": 16, "depth": 11, "r": 5, "states": 990027, "secs": 87.5}
+{"N": 16, "depth": 12, "r": 4, "states": 2778554, "secs": 259.6}
+{"N": 16, "depth": 13, "r": 3, "states": 7351760, "secs": 669.4}

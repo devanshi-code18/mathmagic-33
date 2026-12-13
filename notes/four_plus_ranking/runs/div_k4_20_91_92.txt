@@ -1,0 +1,3 @@
+r 11 games played 9 window D=0: ABCD ABDC ; D=2: ACBD ADBC BACD BADC BCAD CABD ; D=3: BCDA BDAC BDCA DABC ; D=4: ACDB ADCB CADB CBAD ; D=5: CBDA CDAB DACB DBAC DBCA DCAB ; D=7: CDBA DCBA
+   opt at 9:1 ['AB']  opt at 9:2 ['CD']
+found 1

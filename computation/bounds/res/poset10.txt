@@ -1,0 +1,1 @@
+K=10 T_K=21 (floor log2 K! = 21) posets=962

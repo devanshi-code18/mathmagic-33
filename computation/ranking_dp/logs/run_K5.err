@@ -1,0 +1,95 @@
+value bytes=8
+K=5 Nmax=26 neg=1 threads=48 bits/entry=12
+  L[1] = 1  (0.00s, rss 4 MB)
+  L[2] = 4  (0.00s, rss 4 MB)
+  L[3] = 13  (0.00s, rss 4 MB)
+  L[4] = 49  (0.00s, rss 4 MB)
+  L[5] = 154  (0.00s, rss 4 MB)
+  L[6] = 489  (0.00s, rss 4 MB)
+  L[7] = 1388  (0.00s, rss 5 MB)
+  L[8] = 3684  (0.00s, rss 5 MB)
+  L[9] = 8993  (0.00s, rss 6 MB)
+  L[10] = 20588  (0.01s, rss 6 MB)
+  L[11] = 44231  (0.01s, rss 9 MB)
+  L[12] = 90187  (0.02s, rss 10 MB)
+  L[13] = 175141  (0.04s, rss 15 MB)
+  L[14] = 326224  (0.07s, rss 25 MB)
+  L[15] = 584973  (0.12s, rss 41 MB)
+  L[16] = 1014502  (0.21s, rss 72 MB)
+  L[17] = 1706760  (0.34s, rss 116 MB)
+  L[18] = 2794699  (0.55s, rss 193 MB)
+  L[19] = 4464380  (0.93s, rss 318 MB)
+  L[20] = 6974273  (1.46s, rss 567 MB)
+  L[21] = 10674635  (2.16s, rss 805 MB)
+  L[22] = 16036612  (3.34s, rss 1227 MB)
+  L[23] = 23681587  (4.89s, rss 1852 MB)
+  L[24] = 34423702  (7.12s, rss 2805 MB)
+layers done: 103027270 canonical states with D<=24 (21.3s)
+  r=2: 103027270 states (19.70s, rss 3591 MB)
+  r=3: 68603568 states (18.97s, rss 4114 MB)
+  r=4: 44921981 states (12.42s, rss 4457 MB)
+  r=5: 28885369 states (7.88s, rss 4677 MB)
+  r=6: 18210734 states (4.79s, rss 4816 MB)
+  r=7: 11236461 states (2.87s, rss 4902 MB)
+  r=8: 6772081 states (1.64s, rss 4953 MB)
+  r=9: 3977382 states (0.93s, rss 4984 MB)
+  r=10: 2270622 states (0.49s, rss 5001 MB)
+  r=11: 1256120 states (0.26s, rss 5011 MB)
+  r=12: 671147 states (0.13s, rss 5016 MB)
+  r=13: 344923 states (0.07s, rss 5018 MB)
+  r=14: 169782 states (0.04s, rss 5020 MB)
+  r=15: 79595 states (0.02s, rss 5020 MB)
+  r=16: 35364 states (0.01s, rss 5021 MB)
+  r=17: 14776 states (0.01s, rss 5021 MB)
+  r=18: 5783 states (0.00s, rss 5021 MB)
+  r=19: 2099 states (0.00s, rss 5021 MB)
+  r=20: 711 states (0.00s, rss 5021 MB)
+  r=21: 222 states (0.00s, rss 5021 MB)
+  r=22: 68 states (0.00s, rss 5021 MB)
+  r=23: 19 states (0.00s, rss 5021 MB)
+  r=24: 6 states (0.00s, rss 5021 MB)
+  r=25: 2 states (0.00s, rss 5021 MB)
+  r=26: 1 states (0.00s, rss 5021 MB)
+values done (91.5s, rss 5021 MB)
+  strategy N=1: 1 move states, 2 leaves
+  strategy N=2: 3 move states, 4 leaves
+  strategy N=3: 7 move states, 8 leaves
+  strategy N=4: 15 move states, 16 leaves
+  strategy N=5: 31 move states, 32 leaves
+  strategy N=6: 63 move states, 64 leaves
+  strategy N=7: 127 move states, 128 leaves
+  strategy N=8: 192 move states, 188 leaves
+  strategy N=9: 433 move states, 414 leaves
+  strategy N=10: 1015 move states, 960 leaves
+  strategy N=11: 1937 move states, 1696 leaves
+  strategy N=12: 3733 move states, 3226 leaves
+  strategy N=13: 7343 move states, 5950 leaves
+  strategy N=14: 13263 move states, 10296 leaves
+  strategy N=15: 24247 move states, 17592 leaves
+  strategy N=16: 40383 move states, 27752 leaves
+  strategy N=17: 74337 move states, 48044 leaves
+  strategy N=18: 115181 move states, 70806 leaves
+total 94.3s, peak rss 5040 MB
+	Command being timed: "./rsolve 5 26 48 results 18"
+	User time (seconds): 4116.89
+	System time (seconds): 1.13
+	Percent of CPU this job got: 4366%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5078892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 135585
+	Voluntary context switches: 2451
+	Involuntary context switches: 10352
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 39928
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

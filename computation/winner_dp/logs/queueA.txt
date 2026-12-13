@@ -1,0 +1,1 @@
+K=6 N=22 exit=0 K=6 N=22 solved in 701.6s (rss 17624 MB) 	Maximum resident set size (kbytes): 18041688

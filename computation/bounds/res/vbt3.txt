@@ -1,0 +1,12 @@
+R K=10 N=23 VB-tight=1 nodes=22798 vb=50404662444032
+[141.21s 53868KB] R 10 23 vbt 0 0 strat/R_10_23.json
+  done: R 10 23 vbt 0 0 strat/R_10_23.json
+R K=10 N=24 VB-tight=1 nodes=45344 vb=171178069065728
+[277.70s 53860KB] R 10 24 vbt 0 0 strat/R_10_24.json
+  done: R 10 24 vbt 0 0 strat/R_10_24.json
+R K=10 N=22 VB-tight=1 nodes=273262 vb=16406238199808
+[1494.87s 53836KB] R 10 22 vbt 0 0 strat/R_10_22.json
+  done: R 10 22 vbt 0 0 strat/R_10_22.json
+  done: R 9 22 vbt 0 0 strat/R_9_22.json
+  done: R 8 20 vbt 0 0 strat/R_8_20.json
+  done: R 8 21 vbt 0 0 strat/R_8_21.json

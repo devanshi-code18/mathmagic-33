@@ -1,0 +1,7 @@
+budget 0 -> 131072 (nodes 673933, memo 673933)
+budget 131072 -> 262144 (nodes 847750, memo 800054)
+budget 262144 -> 393216 (nodes 1008789, memo 916834)
+budget 393216 -> 524288 (nodes 1139669, memo 1004471)
+budget 524288 -> 655360 (nodes 1268686, memo 1090985)
+budget 655360 -> 786432 (nodes 1385785, memo 1168462)
+budget 786432 -> 917504 (nodes 1501387, memo 1244974)

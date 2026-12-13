@@ -1,0 +1,6 @@
+{"forward_depth": 1, "states": 1, "secs": 0.1}
+{"forward_depth": 2, "states": 6, "secs": 0.1}
+{"forward_depth": 3, "states": 24, "secs": 0.1}
+{"forward_depth": 4, "states": 129, "secs": 0.1}
+{"forward_depth": 5, "states": 668, "secs": 0.1}
+{"forward_depth": 6, "states": 3811, "secs": 0.2}

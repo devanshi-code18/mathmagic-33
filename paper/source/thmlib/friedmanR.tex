@@ -1,0 +1,6 @@
+\begin{theorem}[Friedman's ranking table]\label{thm:friedmanR}
+At $p=2/3$, for $K=2,\dots,6$ and $N=0,\dots,7$, the optimum $\PR(K,N)$ is the value in Table~\ref{tab:verR}. These are exactly the 40 values in Friedman's ranking table; each is optimal.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:dp}(iii), $\PR(K,N)=h_N(0)/(K!\,3^N)$. A table checker, proved sound in the kernel, accepts precomputed tables of the integer recursion $h$ (over relabelling classes of net-result states) for $K=2,\dots,6$ and all $N\le7$ and confirms the root values; the check of the tables is run by compiled code.
+\end{proof}
