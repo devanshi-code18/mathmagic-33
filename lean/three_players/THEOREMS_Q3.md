@@ -17,5 +17,15 @@ equal to `e^{-C_{1/3}(p)}`), `W₁(t) = F₀/t + 1/t + F₀/t²`, `F₀ = 3t/(t-
 | **Theorem U** | For `1/2 < p < 1` and every `N`: `1 − optR3 p (N+1) ≤ (5/6)·2p·F^N·(t + t(t−1)·N·W₁(t))` | `MM33Q3.k3_error_upper` | MM33Q3/Main.lean |
 | **Theorem U (O-form)** | `∃ C, ∀ N ≥ 1, ∀ v, IsOptimalR p 3 N v → 1 − v ≤ C·N·F^N` | `MM33Q3.k3_error_O` | MM33Q3/Main.lean |
 
+| fwd | Forward functionals `Mu` (path measure / F^n) and `Nu` (Doob transform by `U = t^{(a−3b)/2}`): monotone, linear, telescoping; Chapman–Kolmogorov `Mu_A`; comparison `Nu g ≤ Mu (U·g)` | `MM33Q3.Mu_tel`, `Nu_tel`, `Mu_A`, `Mu_ge_Nu` | MM33Q3/Lower1.lean |
+| facts | One-step facts at every reachable state (7 types incl. root): `K̃U ≥ U`; drifts of `Ψ = t^{−H}`, `Φ = t^{−k}`, `y` under the Doob kernel; `K̃V ≥ V + (t−1)U·1_bottom`; Foster–Lyapunov `K̃(VΛ) ≤ (γΛ + b₀)K̃V`, `Λ = θ^k ζ_δ` | `MM33Q3.facts_all` | MM33Q3/Lower2.lean |
+| lemmaA | `Σ_{s<T} Nu_s(1_bottom) ≥ ((t−1)/2t)·T − 3` (top visits ≤ 4t/(t−1) via `Φ`, `Ψ`) | `MM33Q3.sum_bot` | MM33Q3/Lower3.lean |
+| Vgrowth | `Mu_T(V) ≥ 1 + (t−1)(((t−1)/2t)T − 3)` | `MM33Q3.Mu_V_lower` | MM33Q3/Lower4.lean |
+| backL | `F^n·t^{−M}V(s)(1 − (γ^nΛ(s) + B_n)/θ^M) ≤ A n s` | `MM33Q3.back_lower` | MM33Q3/Lower4.lean |
+| core | for `T ≤ N` with `γ^{N−T}ζθ^T ≤ θ^M/4`, `b₀/(1−γ) ≤ θ^M/4`: `E_y(N)/F^N ≥ (1/2t^M)(1 + (t−1)(((t−1)/2t)T − 3))` | `MM33Q3.lower_core` | MM33Q3/Lower4.lean |
+| **Theorem L** | For `1/2 < p < 1`: `∃ c > 0, ∃ N₀, ∀ N ≥ N₀, c·N·F^N ≤ 1 − optR3 p N` | `MM33Q3.k3_error_lower` | MM33Q3/Theta.lean |
+| **Θ** | For `1/2 < p < 1`: `∃ c C, 0 < c, ∃ N₀, ∀ N ≥ N₀, ∀ v, IsOptimalR p 3 N v → c·N·F^N ≤ 1 − v ∧ 1 − v ≤ C·N·F^N` | `MM33Q3.k3_error_Theta` | MM33Q3/Theta.lean |
+
+Explicit parameters (`thOf`, `gaOf`, `zeOf`): `θ = (t + max(1, t−1))/2`, `γ = (t/θ + θ)/(1+t)`, `ζ = θ²(1+t)/(t − 1 + 2θ²)`, `b₀ = θ + ζ`.
 Previous best (LE, `LE.Ranking.ranking_error_upper` + optimality): prefactor of degree 2L = 6 in N.
-The matching lower bound `1 − P* ≥ c·N·F^N` (N ≥ N₀) is PROVED by hand and refereed (Theorem L); Lean in progress.
+The exact constant `1 − P* ~ ((t−1)(t³−1)/(9t²))·N·F^N` is CHECKED (numerics), not Lean.

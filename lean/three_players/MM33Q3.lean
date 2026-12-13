@@ -2,3 +2,8 @@ import MM33Q3.Sandwich
 import MM33Q3.PathSum
 import MM33Q3.Upper
 import MM33Q3.Main
+import MM33Q3.Lower1
+import MM33Q3.Lower2
+import MM33Q3.Lower3
+import MM33Q3.Lower4
+import MM33Q3.Theta
