@@ -1,5 +1,5 @@
 name = "MM33LB"
-defaultTargets = ["NoisyTournaments", "LBCore", "P3Core", "MM33LB", "MM33P3"]
+defaultTargets = ["NoisyTournaments", "LBCore", "P3Core", "MM33LB", "MM33P3", "Q2Core", "Q2"]
 
 [[require]]
 name = "mathlib"
@@ -57,3 +57,11 @@ root = "tools.CntFast"
 [[lean_exe]]
 name = "splitcheck"
 root = "tools.SplitMain"
+
+[[lean_lib]]
+name = "Q2Core"
+roots = ["Q2Core.PSplit"]
+precompileModules = true
+
+[[lean_lib]]
+name = "Q2"
