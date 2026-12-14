@@ -53,8 +53,8 @@ for f in sorted(glob.glob('NoisyTournaments/P4/UB/R*.lean')):
 for f in sorted(glob.glob('NoisyTournaments/P4/UBD/R*.lean')):
     n = os.path.basename(f)[:-5]
     if 'UBD:' + n not in ok: continue
-    K, N = map(int, n[1:].split('_'))
-    out.append(f"R K={K} N={N}  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.check{n}  entries: NoisyTournament.P4.UBD.belowVB_R_{K}_{N}  file: {f}  ({ok['UBD:' + n]})")
+    K, N = map(int, re.match(r'R(\d+)_(\d+)', n).groups())
+    out.append(f"R K={K} N={N}  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.check{n}  entries: NoisyTournament.P4.UBD.belowVB_R_{n[1:]}  file: {f}  ({ok['UBD:' + n]})")
 if 'UB:BelowVB' in ok:
     for K, N in re.findall(r'theorem belowVB_R_(\d+)_(\d+)', open('NoisyTournaments/P4/UB/BelowVB.lean').read()):
         out.append(f"R K={K} N={N}  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_{K}_{N}  file: NoisyTournaments/P4/UB/BelowVB.lean")
@@ -63,7 +63,10 @@ if 'InTable' in ok:
         out.append(f"R K={K} N={N}  VB attained (table optimum = VB, kernel VB value)  entries: NoisyTournament.P4.VB.vbAttainedR_{K}_{N}  file: NoisyTournaments/P4/VB/InTable.lean")
 open('ext_ranges.txt', 'w').write('\n'.join(out) + '\n')
 # axioms file
-mods, thms = ["NoisyTournaments.P4.VBStrat", "NoisyTournaments.P4.CChecker", "NoisyTournaments.P4.BBChecker", "NoisyTournaments.P4.UBChecker"], [
+mods, thms = ["NoisyTournaments.P4.VBStrat", "NoisyTournaments.P4.CChecker", "NoisyTournaments.P4.BBChecker", "NoisyTournaments.P4.UBChecker",
+    "NoisyTournaments.P4.HistVB", "NoisyTournaments.P4.HistPhi", "NoisyTournaments.P4.CanonIR"], [
+    "NoisyTournament.Impl.sum_agree_eq_hsum", "NoisyTournament.Impl.vbHist_eq", "NoisyTournament.Impl.vbHist_ge",
+    "NoisyTournament.Impl.phiRHist_eq", "NoisyTournament.Impl.phiRHist_spec", "NoisyTournament.Impl.canonIR_spec",
     "NoisyTournament.Impl.verifyU_sound", "NoisyTournament.Impl.isOptimalR_of_ub",
     "NoisyTournament.Impl.verifyBB_sound", "NoisyTournament.Impl.vbNat_ge", "NoisyTournament.hDP_R_le_vbGreedy",
     "NoisyTournament.exists_vbset", "NoisyTournament.sum_le_vbGreedy",

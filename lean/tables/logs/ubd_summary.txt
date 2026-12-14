@@ -3,3 +3,5 @@ R7_20 FAIL 33s maxrss_kb=6927048
 R7_20 OK 45s maxrss_kb=7000000
 R9_23 OK 1325s maxrss_kb=7276760
 R8_19 OK 4830s maxrss_kb=7072408
+R10_26 OK 401s maxrss_kb=7433220
+R9_23h OK 12s maxrss_kb=7100000

@@ -1,8 +1,10 @@
-import P4PKernel
 import NoisyTournaments.P4.VBStrat
 import NoisyTournaments.P4.CChecker
 import NoisyTournaments.P4.BBChecker
 import NoisyTournaments.P4.UBChecker
+import NoisyTournaments.P4.HistVB
+import NoisyTournaments.P4.HistPhi
+import NoisyTournaments.P4.CanonIR
 import NoisyTournaments.Tables.Ext.R3_101_130
 import NoisyTournaments.Tables.Ext.R3_131_160
 import NoisyTournaments.P4.CTab.W4_41_61p1
@@ -34,10 +36,18 @@ import NoisyTournaments.P4.UB.R7_12
 import NoisyTournaments.P4.UB.R7_16
 import NoisyTournaments.P4.UB.R7_17
 import NoisyTournaments.P4.UB.R8_15
+import NoisyTournaments.P4.UBD.R10_26
 import NoisyTournaments.P4.UBD.R7_20
 import NoisyTournaments.P4.UBD.R8_19
 import NoisyTournaments.P4.UBD.R9_23
+import NoisyTournaments.P4.UBD.R9_23h
 
+#print axioms NoisyTournament.Impl.sum_agree_eq_hsum
+#print axioms NoisyTournament.Impl.vbHist_eq
+#print axioms NoisyTournament.Impl.vbHist_ge
+#print axioms NoisyTournament.Impl.phiRHist_eq
+#print axioms NoisyTournament.Impl.phiRHist_spec
+#print axioms NoisyTournament.Impl.canonIR_spec
 #print axioms NoisyTournament.Impl.verifyU_sound
 #print axioms NoisyTournament.Impl.isOptimalR_of_ub
 #print axioms NoisyTournament.Impl.verifyBB_sound
@@ -260,6 +270,10 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.P4.UB.hubR8_15
 #print axioms NoisyTournament.P4.UB.valR8_15
 #print axioms NoisyTournament.P4.UB.optR_8_15
+#print axioms NoisyTournament.P4.UBD.checkR10_26
+#print axioms NoisyTournament.P4.UBD.hubR10_26
+#print axioms NoisyTournament.P4.UBD.vbR10_26
+#print axioms NoisyTournament.P4.UBD.belowVB_R_10_26
 #print axioms NoisyTournament.P4.UBD.checkR7_20
 #print axioms NoisyTournament.P4.UBD.hubR7_20
 #print axioms NoisyTournament.P4.UBD.vbR7_20
@@ -272,3 +286,7 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.P4.UBD.hubR9_23
 #print axioms NoisyTournament.P4.UBD.vbR9_23
 #print axioms NoisyTournament.P4.UBD.belowVB_R_9_23
+#print axioms NoisyTournament.P4.UBD.checkR9_23h
+#print axioms NoisyTournament.P4.UBD.hubR9_23h
+#print axioms NoisyTournament.P4.UBD.vbR9_23h
+#print axioms NoisyTournament.P4.UBD.belowVB_R_9_23h

@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Below-volume-bound module for ranking cell (K, N): upper-bound certificate = all states within D games
 of the root (D >= 0), or, if a cert file is given, that state set; state volume bound beyond.
-gen_ubd.py K N D b par [certfile]"""
+gen_ubd.py K N D b par [certfile]
+Env VBH=1: histogram volume bound (`vbHist`, P4/HistVB.lean; no K!-order table, needed for K >= 10);
+  the last-game evaluator stays `phiRFast K (aboveTable K)` behind a lambda (never evaluated when the
+  certificate has no state with r <= 2). VBH=2: also the histogram last-game value (`phiRHist`).
+Env CANON=IR: individualisation-refinement canonical form (`canonIR`, budget 100000 leaves) instead of
+  the signature canon (needed for K = 10 certificates with shallow symmetric states).
+Env SUFFIX=<s>: module name R<K>_<N><s>."""
+import os
 import sys
 from fractions import Fraction
 from math import comb, factorial
@@ -14,7 +21,10 @@ def topsum_int(c, N, m):
     return s
 vb = topsum_int(factorial(K), N, 2 ** N)
 P = Fraction(vb, factorial(K) * 3 ** N)
-name = f"R{K}_{N}"
+hist = os.environ.get("VBH") in ("1", "2")
+hphi = os.environ.get("VBH") == "2"
+sfx = os.environ.get("SUFFIX", "")
+name = f"R{K}_{N}" + sfx
 src = f'''import NoisyTournaments.P4.UBChecker
 
 /-! Ranking, K = {K}, N = {N}: every strategy is strictly below the volume bound (upper-bound
@@ -48,7 +58,7 @@ theorem vb{name} : (((Nat.factorial {K}) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : �
 
 /-- **Strictly below the volume bound at R({K},{N})**: every horizon-{N} ranking strategy has success
 `< (1/{K}!) topSum(2/3, {K}!, {N}, 2^{N})`. -/
-theorem belowVB_R_{K}_{N} : ∀ t : Strategy {K} (Equiv.Perm (Fin {K})) {N},
+theorem belowVB_R_{K}_{N}{sfx} : ∀ t : Strategy {K} (Equiv.Perm (Fin {K})) {N},
     successR (2 / 3 : ℚ) t
       < (((Nat.factorial {K}) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial {K}) {N} (2 ^ {N}) := by
   intro t
@@ -75,6 +85,21 @@ def levels{name} : List KeyLevel :=
   List.replicate ({N} - {D} - 2) emptyKL{name} ++
     buildKeyLevels {K} {b} ({N} - {D}) 16 4096 (fun _ => 10) (canonKeySig {K} {b} 720) [{N}]'''
 src = src.replace('{LEVELS}', lv)
+if hist:
+    src = src.replace('import NoisyTournaments.P4.UBChecker', 'import NoisyTournaments.P4.UBChecker\nimport NoisyTournaments.P4.HistVB', 1)
+    src = src.replace(f"def tbl{name} : List (Array ℕ) := aboveTable {K}\n", "")
+    src = src.replace(f"(canonSig {K} {b} 720) (phiRFast {K} (aboveTable {K}))\n      (vbNat (aboveTable {K}) (binomTable {N}))",
+                      f"(canonSig {K} {b} 720) (fun a => phiRFast {K} (aboveTable {K}) a)\n      (vbHist {K} (binomTable {N}))")
+    src = src.replace(f"vbNat_ge (by norm_num) {N} r a ha hd", f"vbHist_ge (by norm_num) {N} r a ha hd")
+    if hphi:
+        src = src.replace('import NoisyTournaments.P4.HistVB', 'import NoisyTournaments.P4.HistPhi', 1)
+        src = src.replace(f"(fun a => phiRFast {K} (aboveTable {K}) a)", f"(phiRHist {K})")
+        src = src.replace(f"(phiRFast_spec {K} (by norm_num))", f"(phiRHist_spec {K} (by norm_num))")
+if os.environ.get("CANON") == "IR":
+    src = src.replace('import NoisyTournaments.P4.UBChecker', 'import NoisyTournaments.P4.UBChecker\nimport NoisyTournaments.P4.CanonIR', 1)
+    src = src.replace(f"canonSig {K} {b} 720", f"canonIR {K} {b} 100000")
+    src = src.replace(f"canonKeySig {K} {b} 720", f"canonKeyIR {K} {b} 100000")
+    src = src.replace(f"canonSig_spec {K} {b} 720", f"canonIR_spec {K} {b} 100000")
 if cert and cert.endswith('.fcert'):
     src = src.replace('import NoisyTournaments.P4.UBChecker', 'import NoisyTournaments.P4.UBChecker\nimport P4PKernel', 1)
 open(f'NoisyTournaments/P4/UBD/{name}.lean', 'w').write(src)

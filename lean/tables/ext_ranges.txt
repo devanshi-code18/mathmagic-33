@@ -67,9 +67,11 @@ R K=7 N=12  exact (upper-bound certificate + explicit strategy)  check: NoisyTou
 R K=7 N=16  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_16  entries: NoisyTournament.P4.UB.optR_7_16  file: NoisyTournaments/P4/UB/R7_16.lean  (550s)
 R K=7 N=17  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_17  entries: NoisyTournament.P4.UB.optR_7_17  file: NoisyTournaments/P4/UB/R7_17.lean  (3792s)
 R K=8 N=15  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR8_15  entries: NoisyTournament.P4.UB.optR_8_15  file: NoisyTournaments/P4/UB/R8_15.lean  (496s)
+R K=10 N=26  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR10_26  entries: NoisyTournament.P4.UBD.belowVB_R_10_26  file: NoisyTournaments/P4/UBD/R10_26.lean  (401s)
 R K=7 N=20  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR7_20  entries: NoisyTournament.P4.UBD.belowVB_R_7_20  file: NoisyTournaments/P4/UBD/R7_20.lean  (45s)
 R K=8 N=19  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR8_19  entries: NoisyTournament.P4.UBD.belowVB_R_8_19  file: NoisyTournaments/P4/UBD/R8_19.lean  (4830s)
 R K=9 N=23  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR9_23  entries: NoisyTournament.P4.UBD.belowVB_R_9_23  file: NoisyTournaments/P4/UBD/R9_23.lean  (1325s)
+R K=9 N=23  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR9_23h  entries: NoisyTournament.P4.UBD.belowVB_R_9_23h  file: NoisyTournaments/P4/UBD/R9_23h.lean  (12s)
 R K=6 N=13  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_13  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=14  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_14  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=15  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_15  file: NoisyTournaments/P4/UB/BelowVB.lean

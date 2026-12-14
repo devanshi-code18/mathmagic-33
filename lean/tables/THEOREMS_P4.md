@@ -51,6 +51,17 @@ the minimal set of `mm` bb memo states needed to bound every game (`tools/bb/mm.
 (native `checkRK_N`: root bound ≤ VB − 1 from a state set, e.g. the states expanded by M5's `mm vbt`
 tightness search, supplied by Q4).
 
+## Histogram volume bound and IR canonical form (K ≥ 10)
+
+| Lean name | file | statement |
+|---|---|---|
+| `Impl.sum_agree_eq_hsum` | P4/HistVB.lean | For `a.size = K*K` and any `f : ℕ → ℕ`: `Σ_σ f (agree σ (toNet K a)) = Σ_e (histOf K a)[e] · f e`. `histOf` (P4HKernel) is a subset DP over player bit masks: the orders of a set `S` are "best player `x ∈ S` first, then an order of `S \ x`", and `x` first adds `Σ_{y ∈ S \ x} max(d x y, 0)`. |
+| `Impl.vbHist_eq`, `Impl.vbHist_ge` | P4/HistVB.lean | `vbHist K bt r a = vbNat (aboveTable K) bt r a`; hence `hDP r (toNet a) ≤ vbHist K (binomTable R) r a` (state volume bound in `2^K·K` histogram shifts instead of `K!` orders). |
+| `Impl.phiRHist_eq`, `Impl.phiRHist_spec` | P4/HistPhi.lean | `phiRHist K a = phiRFast K (aboveTable K) a` (exact one-game-left value from the histogram; `top2` is permutation invariant). |
+| `Impl.canonIR_spec` | P4/CanonIR.lean | `canonIR K b bud a` is a relabelling of `a` (`canonSafe`); `heurIR` (P4C2Kernel, untrusted) is individualisation-refinement with twin classes, canonical on the R(10,26) set where the signature canon (cap 720) is not. |
+
+`gen_ubd.py`: `VBH=1` uses `vbHist`, `VBH=2` also `phiRHist`, `CANON=IR` uses `canonIR`.
+
 ## Extension tables
 
 Per entry `IsOptimal{R|W} (2/3 : ℚ) K N v` (exact optimum over all adaptive horizon-N strategies):
@@ -74,7 +85,8 @@ Per entry `IsOptimal{R|W} (2/3 : ℚ) K N v` (exact optimum over all adaptive ho
 | W | 7, 8 | LA: 0..13, 0..12 |
 
 Strictly below the volume bound (Lean): R(6,13..18), R(7,12), R(7,16), R(7,17), R(8,15) (exact values);
-R(7,20), R(8,19), R(9,23) (`belowVB_R_K_N`, upper-bound certificates from Q4's tightness-search sets).
+R(7,20), R(8,19), R(9,23), R(10,26) (`belowVB_R_K_N`, upper-bound certificates from Q4's tightness-search
+and refutation sets; R(10,26) and R(9,23)h with the histogram bound and IR canon).
 
 Not reached (brief targets): W K=4 even N=42..60; W K=6 N=17..22; W K=7 N=14..19; W K=8 N=13..17;
 W K=9 N≤16, K=10 N≤14; R K=4 N=41..77; R K=5 N=19..33; R K=6 N=19..22; R K=7 N=18. Reasons: the
