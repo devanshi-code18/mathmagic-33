@@ -16,3 +16,8 @@ open MM33K3 MM33Q3
 #print axioms MM33Q3.leTree_optimal
 #print axioms MM33Q3.leRanking_optimal
 #print axioms MM33Q3.leRanking_error_Theta
+#print axioms MM33Q3.LK.consistent_next
+#print axioms MM33Q3.LK.upsets_Sstat
+#print axioms MM33Q3.LK.tree_mle
+#print axioms MM33Q3.LK.leRankingK_mle
+#print axioms MM33Q3.LK.leRankingK_decoding_optimal

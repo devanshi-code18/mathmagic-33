@@ -14,3 +14,8 @@
 'MM33Q3.leTree_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MM33Q3.leRanking_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MM33Q3.leRanking_error_Theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.LK.consistent_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.LK.upsets_Sstat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.LK.tree_mle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.LK.leRankingK_mle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM33Q3.LK.leRankingK_decoding_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

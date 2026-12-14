@@ -40,3 +40,14 @@ The exact constant `1 − P* ~ ((t−1)(t³−1)/(9t²))·N·F^N` is CHECKED (nu
 | mm | in a consistent state an adjacent pair of minimum `|score|` is a minimum-margin game (LD's `marginO`) | `MM33Q3.mm_of_consistent` | MM33Q3/LERule.lean |
 | **opt** | for `1/2 < p < 1`, every `N`, every valid tie-breaking: `successR p (leTree sel N initial) = optR3 p N`; LE's own choice: `IsOptimalR p 3 N (successR p (leRanking N))` | `MM33Q3.leTree_optimal`, `leRanking_optimal` | MM33Q3/LERule.lean |
 | **Θ** | `∃ c C, 0 < c, ∃ N₀, ∀ N ≥ N₀: c·N·F^N ≤ 1 − successR p (leRanking N) ≤ C·N·F^N` | `MM33Q3.leRanking_error_Theta` | MM33Q3/LERule.lean |
+
+## LE's minimum-adjacent-margin rule, any K: the guess is maximum-likelihood
+
+| id | statement | Lean name | file |
+|---|---|---|---|
+| port | LE's rule (`LE.Ranking`) for general `K ≥ 2` in the shared model, any valid choice `sel` of the minimum adjacent pair; `leRankingK` uses LE's `Classical.choose` | `MM33Q3.LK.tree`, `leRankingK` | MM33Q3/LERuleK.lean |
+| inv | every pair's score agrees in sign with the order (LE's `Consistent`), preserved | `MM33Q3.LK.consistent_next` | MM33Q3/LERuleK.lean |
+| upsets | along every path: `n − 2·upsets_σ = S_σ(final) − S_σ(start)`, `S_σ = Σ_e ±score(e)` | `MM33Q3.LK.upsets_Sstat` | MM33Q3/LERuleK.lean |
+| **mle** | for `1/2 ≤ p ≤ 1`, every `N`, path `ω`, order `σ`: `P(ω | σ) ≤ P(ω | guess at ω)` | `MM33Q3.LK.tree_mle`, `leRankingK_mle` | MM33Q3/LERuleK.lean |
+| **decode** | replacing LE's guesses by any function of the path does not increase `successR` (its only loss against the optimum is in the choice of games) | `MM33Q3.LK.leRankingK_decoding_optimal` | MM33Q3/LERuleK.lean |
+
