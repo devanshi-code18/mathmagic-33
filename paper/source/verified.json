@@ -43,7 +43,7 @@
    "id": "ext",
    "tex": "thmlib/ext.tex",
    "check": "native",
-   "lean_text": "\\nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \\nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \\nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \\nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \\nolinkurl{NoisyTournaments/Tables/Ext/*.lean}; compact checker: \\nolinkurl{NoisyTournament.P4.CTab.optW_4_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_5_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_6_N} in \\nolinkurl{NoisyTournaments/P4/CTab/W4_41_61p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W5_21_25p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W6_16_16.lean}, with \\nolinkurl{NoisyTournament.Impl.verifyRootsC_sound} in \\nolinkurl{NoisyTournaments/P4/CChecker.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+   "lean_text": "\\nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \\nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \\nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \\nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \\nolinkurl{NoisyTournaments/Tables/Ext/*.lean}; compact checker: \\nolinkurl{NoisyTournament.P4.CTab.optW_4_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_5_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_6_N} in \\nolinkurl{NoisyTournaments/P4/CTab/W4_41_61p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W5_20_24p0.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W5_21_25p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W6_16_16.lean}, with \\nolinkurl{NoisyTournament.Impl.verifyRootsC_sound} in \\nolinkurl{NoisyTournaments/P4/CChecker.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   },
   {
    "id": "k2",
@@ -337,7 +337,7 @@
    "id": "ubcert",
    "tex": "thmlib/ubcert.tex",
    "check": "native",
-   "lean_text": "exact optima \\nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.optR_6_18}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_16} and \\nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \\nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \\nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_8_19}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \\nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \\nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \\nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.verifyU_sound}, \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \\nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \\nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \\nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+   "lean_text": "exact optima \\nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.optR_6_18}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_16}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_17} and \\nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \\nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \\nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_8_19}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \\nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \\nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \\nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.verifyU_sound}, \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \\nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \\nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \\nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   },
   {
    "id": "liarTwo",
@@ -371,7 +371,7 @@
    ],
    "7": [
     0,
-    16
+    17
    ]
   },
   "W": {
@@ -389,7 +389,7 @@
    ],
    "5": [
     0,
-    19
+    25
    ],
    "6": [
     0,
@@ -507,11 +507,6 @@
     57,
     59,
     61
-   ],
-   "5": [
-    21,
-    23,
-    25
    ]
   }
  }

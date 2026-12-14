@@ -157,7 +157,7 @@ def vb(K, N, p=F(2, 3)):
     return tot / factorial(K)
 
 
-tables = {3: 160, 4: 40, 5: 18, 6: 18, 7: 16}          # verified ranking ranges (Theorems 8, 9, ubcert)
+tables = {3: 160, 4: 40, 5: 18, 6: 18, 7: 17}          # verified ranking ranges (Theorems 8, 9, ubcert)
 vbcells = {8: [16, 17, 18], 9: [19, 20, 21], 10: [22, 23, 24]}  # Theorem 9
 below = {7: [20], 8: [15, 19], 9: [23]}  # upper-bound certificates: optimum < V (Theorem ubcert)
 gK = {3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21}
