@@ -43,7 +43,7 @@
    "id": "ext",
    "tex": "thmlib/ext.tex",
    "check": "native",
-   "lean_text": "\\nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \\nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \\nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \\nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \\nolinkurl{NoisyTournaments/Tables/Ext/*.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+   "lean_text": "\\nolinkurl{NoisyTournament.Tables.Ext.optR_K_N}, \\nolinkurl{NoisyTournament.Tables.Ext.optW_K_N} with table checks \\nolinkurl{Tables.Ext.hDP_RK_lo_hi}, \\nolinkurl{Tables.Ext.hDP_WK_lo_hi} in \\nolinkurl{NoisyTournaments/Tables/Ext/*.lean}; compact checker: \\nolinkurl{NoisyTournament.P4.CTab.optW_4_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_5_N}, \\nolinkurl{NoisyTournament.P4.CTab.optW_6_N} in \\nolinkurl{NoisyTournaments/P4/CTab/W4_41_61p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W5_21_25p1.lean}, \\nolinkurl{NoisyTournaments/P4/CTab/W6_16_16.lean}, with \\nolinkurl{NoisyTournament.Impl.verifyRootsC_sound} in \\nolinkurl{NoisyTournaments/P4/CChecker.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   },
   {
    "id": "k2",
@@ -337,7 +337,7 @@
    "id": "ubcert",
    "tex": "thmlib/ubcert.tex",
    "check": "native",
-   "lean_text": "exact optima \\nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.optR_6_17}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_16} and \\nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \\nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \\nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \\nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \\nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \\nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.verifyU_sound}, \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \\nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \\nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \\nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+   "lean_text": "exact optima \\nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.optR_6_18}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_16} and \\nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \\nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \\nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_8_19}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \\nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \\nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \\nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.verifyU_sound}, \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \\nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \\nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \\nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   }
  ],
  "friedman_all": true,
@@ -361,7 +361,7 @@
    ],
    "6": [
     0,
-    17
+    18
    ],
    "7": [
     0,
@@ -387,7 +387,7 @@
    ],
    "6": [
     0,
-    15
+    16
    ],
    "7": [
     0,
@@ -486,5 +486,27 @@
    "label": "fig:tables",
    "caption": "All 118 entries of Friedman's two tables and the further verified values, in the layout of his page, shown up to $N=60$ (ranking with $K=2$ and $K=3$ continues to $N=79$ and $N=160$, and the winner with $K=3$ to $N=62$, in Appendix~\\ref{app:tables}). Unmarked values are kernel-checked: ranking with $K=2$ (every $N$ shown) and $K=3$ up to $N=40$, and the winner with $K=2$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\\ref{thm:k2}, evaluated exactly). $\\dagger$: verified optimal with compiled evaluation (Theorems~\\ref{thm:friedmanR},~\\ref{thm:friedmanW},~\\ref{thm:ext},~\\ref{thm:vbattained},~\\ref{thm:ubcert}). Shaded cells lie beyond Friedman's table. Exact fractions are in Tables~\\ref{tab:verR}--\\ref{tab:extW} and Appendix~\\ref{app:tables}."
   }
- ]
+ ],
+ "tables_extra": {
+  "W": {
+   "4": [
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61
+   ],
+   "5": [
+    21,
+    23,
+    25
+   ]
+  }
+ }
 }

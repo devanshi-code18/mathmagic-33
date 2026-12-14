@@ -103,7 +103,9 @@ def dec(x, d): return f"{Decimal(x.numerator) / Decimal(x.denominator):.{d}f}"
 def brk(s, n=12): return r'\allowbreak{}'.join(s[i:i+n] for i in range(0, len(s), n))
 def rng(obj, K):
     r = V['tables'][obj].get(str(K))
-    return [] if not r else [N for N in range(r[0], r[1] + 1) if (obj, K, N) in T]
+    base = [] if not r else list(range(r[0], r[1] + 1))
+    extra = V.get('tables_extra', {}).get(obj, {}).get(str(K), [])
+    return [N for N in sorted(set(base) | set(extra)) if (obj, K, N) in T]
 def kmark(obj, K, N):
     kc = V.get('kernel_cells', {}).get(obj, {})
     return '' if N <= kc.get(str(K), -1) else r'\textsuperscript{$\dagger$}'
@@ -150,7 +152,11 @@ for obj, name in (('R', 'ranking'), ('W', 'winner')):
     for K in range(2, 11):
         Ns = rng(obj, K)
         if not Ns or Ns[-1] <= 20: continue
-        app.append(r"\subsection*{%s, $K=%d$, $N=%d..%d$}" % (name.capitalize(), K, Ns[0], Ns[-1]))
+        r0 = V['tables'][obj].get(str(K)); ex = [N for N in Ns if not (r0 and r0[0] <= N <= r0[1])]
+        if ex:
+            app.append(r"\subsection*{%s, $K=%d$, $N=%d..%d$ and $N=%s$}" % (name.capitalize(), K, r0[0], r0[1], ",".join(map(str, ex))))
+        else:
+            app.append(r"\subsection*{%s, $K=%d$, $N=%d..%d$}" % (name.capitalize(), K, Ns[0], Ns[-1]))
         app.append(r"{\scriptsize\begin{longtable}{r p{0.70\textwidth} l}\toprule $N$ & exact value & decimal\\ \midrule\endhead")
         for N in Ns:
             x = T[(obj, K, N)]
