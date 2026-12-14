@@ -56,3 +56,29 @@ tightness search, supplied by Q4).
 Per entry `IsOptimal{R|W} (2/3 : ℚ) K N v` (exact optimum over all adaptive horizon-N strategies):
 `NoisyTournament.Tables.Ext.opt{R|W}_K_N` (LA checker, LA's generator) or
 `NoisyTournament.P4.CTab.opt{R|W}_K_N` (compact checker). Ranges: `ext_ranges.txt`.
+
+## Coverage after P4 (LA + P4; exact optimum at p = 2/3 unless noted)
+
+| objective | K | verified N |
+|---|---|---|
+| R | 3 | 0..160 |
+| R | 4, 5 | LA: 0..40, 0..18 |
+| R | 6 | 0..18 (15..18: upper-bound certificate + strategy) |
+| R | 7 | 0..17 (14, 15: VB attained; 16, 17: certificate + strategy) |
+| R | 8 | 15 (certificate + strategy), 16..18 (VB attained) |
+| R | 9 | 19..21 (VB attained) |
+| R | 10 | 22..24 (VB attained) |
+| W | 4 | 0..40, and odd 41..61 |
+| W | 5 | 0..25 |
+| W | 6 | 0..16 |
+| W | 7, 8 | LA: 0..13, 0..12 |
+
+Strictly below the volume bound (Lean): R(6,13..18), R(7,12), R(7,16), R(7,17), R(8,15) (exact values);
+R(7,20), R(8,19), R(9,23) (`belowVB_R_K_N`, upper-bound certificates from Q4's tightness-search sets).
+
+Not reached (brief targets): W K=4 even N=42..60; W K=6 N=17..22; W K=7 N=14..19; W K=8 N=13..17;
+W K=9 N≤16, K=10 N≤14; R K=4 N=41..77; R K=5 N=19..33; R K=6 N=19..22; R K=7 N=18. Reasons: the
+full DP grows like N^(K(K-1)/2+1) (W(4,61) one parity took 4.4 h and 43 GB here; W(5,25) 2.4 h,
+56 GB; W(6,16) 1.2 h, 51 GB), the winner base evaluator costs O(K!) per state (K ≥ 7), and the
+ranking certificates grow about 3.5x per N at K = 6 (R(6,18): 3.5M states, 68 min).
+Certificate files: `data/ub/*.cert` (text) or `*.fcert` (fixed-width, `P4PKernel.parseCertFixed`).

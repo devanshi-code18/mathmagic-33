@@ -6,6 +6,7 @@ import NoisyTournaments.P4.UB.R6_17
 import NoisyTournaments.P4.UB.R6_18
 import NoisyTournaments.P4.UB.R7_12
 import NoisyTournaments.P4.UB.R7_16
+import NoisyTournaments.P4.UB.R7_17
 import NoisyTournaments.P4.UB.R8_15
 
 /-! Exact ranking optima strictly below the volume bound (corollaries of `P4.UB.optR_K_N`; VB values kernel). -/
@@ -76,6 +77,14 @@ theorem belowVB_R_7_16 : IsOptimalR (2 / 3 : ℚ) 7 16 (27508736 / 2711943423 : 
       < (((Nat.factorial 7) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial 7) 16 (2 ^ 16) := by
   refine ⟨optR_7_16, ?_⟩
   rw [vbR_value (n := 2312634368) (by decide)]
+  norm_num [Nat.factorial]
+
+/-- R(7,17) = 29622272/2711943423 < VB = 474873856/40679151345. -/
+theorem belowVB_R_7_17 : IsOptimalR (2 / 3 : ℚ) 7 17 (29622272 / 2711943423 : ℚ) ∧
+    (29622272 / 2711943423 : ℚ)
+      < (((Nat.factorial 7) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial 7) 17 (2 ^ 17) := by
+  refine ⟨optR_7_17, ?_⟩
+  rw [vbR_value (n := 7597981696) (by decide)]
   norm_num [Nat.factorial]
 
 /-- R(8,15) = 557056/301327047 < VB = 8388608/4519905705. -/
