@@ -69,6 +69,24 @@ static int vbtB(const int8_t *d, int r) {
   return ok;
 }
 static int REPD = 0; static u64 REPB = 200000; static u64 REPOK = 0, REPTRY = 0;
+
+/* shared exact memo ("learned table"): tightness of (canonical state, r) does not depend on N, so exact results from
+   any earlier evaluation (any N, same K) are reused. Record = KL key bytes + value byte + action byte. */
+static void memo_load(const char *fn) {
+  FILE *f = fopen(fn, "rb"); if (!f) return;
+  uint8_t rec[64]; u64 n = 0;
+  while (fread(rec, 1, KL + 2, f) == (size_t)(KL + 2)) { hput(rec, rec[KL], rec[KL + 1]); n++; }
+  fclose(f); fprintf(stderr, "memo: loaded %llu\n", (unsigned long long)n);
+}
+static void memo_dump(const char *fn) {
+  FILE *f = fopen(fn, "wb"); if (!f) return;
+  u64 n = 0;
+  for (u64 i = 0; i < HCAP; i++) {
+    uint8_t *k = HK + i * KL; if (k[0] == 0xFF) continue;
+    if (k[0] >= 1 && k[0] < 40 && HV[i] <= 1) { fwrite(k, 1, KL, f); uint8_t v = (uint8_t)HV[i], a = HA[i]; fputc(v, f); fputc(a, f); n++; }
+  }
+  fclose(f); fprintf(stderr, "memo: dumped %llu\n", (unsigned long long)n);
+}
 typedef struct { int p; double sc; } MV;
 static int mvcmp(const void *a, const void *b) { double x = ((const MV *)a)->sc, y = ((const MV *)b)->sc; return x < y ? 1 : (x > y ? -1 : 0); }
 
@@ -152,8 +170,10 @@ int main(int argc, char **argv) {
   if (getenv("EVO_REP")) REPD = atoi(getenv("EVO_REP"));
   if (getenv("EVO_REPB")) REPB = strtoull(getenv("EVO_REPB"), 0, 10);
   init_pairs(); init_binom(); KL = NP + 1; hinit(1 << 20);
+  if (getenv("EVO_MEMO_IN")) memo_load(getenv("EVO_MEMO_IN"));
   int8_t d[45] = {0};
   u64 fail = greedy(d, N);
+  if (getenv("EVO_MEMO_OUT")) memo_dump(getenv("EVO_MEMO_OUT"));
   double frac = (double)fail / (double)((u64)1 << N);
   unsigned long long fr = 0; for (int r = 0; r < 40; r++) fr += FAILN[r];
   printf("SCORE %.9f fail=%llu nodes=%llu vbtnodes=%llu failnodes=%llu rep=%llu/%llu\n", frac, (unsigned long long)fail, (unsigned long long)GNODES, (unsigned long long)VBTN, fr, (unsigned long long)REPOK, (unsigned long long)REPTRY);
