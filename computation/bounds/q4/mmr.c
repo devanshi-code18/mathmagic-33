@@ -329,9 +329,37 @@ static u64 Vbb(const int8_t *d, int r) {
   return best;
 }
 
+
+/* Q4 search heuristics. VBT_H=1: order additive games by the smaller child's Berlekamp weight
+   w(c) = r*|A0(c)| + |A1(c)| (A0/A1 = orders with 0/1 upsets so far; the child has r-1 games left), largest first,
+   and test the child with the smaller weight first. VBT_SEED: random perturbation of the order. */
+static int VH = 0; static u64 VSEED2 = 0, VRNG2 = 0x9E3779B97F4A7C15ull; static int VNOISE2 = 0;
+static u64 vrand(void) { VRNG2 ^= VRNG2 << 13; VRNG2 ^= VRNG2 >> 7; VRNG2 ^= VRNG2 << 17; return VRNG2; }
+static u64 wchild(const int8_t *cd, int rr) { u64 c[40]; levelcounts(cd, 1, c); return c[0] * (u64)(rr + 1) + c[1]; }
+typedef struct { int p; u64 wp, wm; u128 key; } HACT;
+static int hactcmp(const void *a, const void *b) { u128 x = ((const HACT *)a)->key, y = ((const HACT *)b)->key; return x < y ? 1 : (x > y ? -1 : 0); }
+/* fills acts in search order; first[i] = 1 if the +child should be tested first */
+static int order_additive(int8_t *cd, int r, int *outp, int *firstplus) {
+  u128 b0 = vbound(cd, r);
+  int acts[45]; int na = allowed(cd, r, acts);
+  HACT A[45]; int n = 0;
+  for (int ai = 0; ai < na; ai++) {
+    int p = acts[ai];
+    cd[p]++; u128 b1 = bnd(cd, r - 1); u64 w1 = VH ? wchild(cd, r - 1) : 0; cd[p] -= 2; u128 b2 = bnd(cd, r - 1); u64 w2 = VH ? wchild(cd, r - 1) : 0; cd[p]++;
+    if (b1 + b2 != b0) continue;
+    A[n].p = p; A[n].wp = w1; A[n].wm = w2;
+    if (VH) A[n].key = (u128)(w1 < w2 ? w1 : w2);
+    else A[n].key = b1 < b2 ? b1 : b2;
+    n++;
+  }
+  qsort(A, n, sizeof(HACT), hactcmp);
+  if (VSEED2 && n > 1) for (int a = 0; a + 1 < n; a++) if ((int)(vrand() % 1000) < VNOISE2) { int b = a + 1 + (int)((vrand() >> 20) % (u64)(n - a - 1)); HACT t = A[a]; A[a] = A[b]; A[b] = t; }
+  for (int i = 0; i < n; i++) { outp[i] = A[i].p; firstplus[i] = VH ? (A[i].wp <= A[i].wm) : 1; }
+  return n;
+}
 /* VB-tightness search: a strategy attains the volume bound iff at every node of it VB(node) = VB(c+) + VB(c-)
    for the chosen game and both children are tight (VB is excessive). Boolean DFS over additive games, memo 0/1. */
-static u64 VBTN; static FILE *VDUMP = 0; static u64 VSEED = 0, VRNG = 88172645463325252ull; static int VNOISE = 300;
+static u64 VBTN, VLIMIT = 0; static FILE *VDUMP = 0; static u64 VSEED = 0, VRNG = 88172645463325252ull; static int VNOISE = 300;
 static int vbt(const int8_t *d, int r) {
   if (r == 0) return 1;
   uint8_t key[48];
@@ -340,28 +368,15 @@ static int vbt(const int8_t *d, int r) {
   long f = hfind(key);
   if (f >= 0) return (int)HV[f];
   VBTN++;
+  if (VLIMIT && VBTN > VLIMIT) exit(4);   /* restart portfolio: give up this seed */
   int8_t cd[45]; memcpy(cd, key + 1, NP);
   if (VDUMP) { fprintf(VDUMP, "%d", r); for (int p = 0; p < NP; p++) fprintf(VDUMP, " %d", cd[p]); fputc('\n', VDUMP); }
-  u128 b0 = vbound(cd, r);
-  int acts[45]; int na = allowed(cd, r, acts);
+  int ps[45], fp[45]; int n = order_additive(cd, r, ps, fp);
   int ok = 0, arg = 255;
-  ACT A[45]; int n = 0;
-  for (int ai = 0; ai < na; ai++) {
-    int p = acts[ai];
-    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
-    if (b1 + b2 == b0) { A[n].p = p; A[n].bp = b1; A[n].bm = b2; A[n].b = b1 < b2 ? b1 : b2; n++; }
-  }
-  qsort(A, n, sizeof(ACT), actcmp);   // most balanced first
-  if (VSEED) {                          // portfolio: randomized near-heuristic order
-    for (int a = 0; a + 1 < n; a++) {
-      VRNG ^= VRNG << 13; VRNG ^= VRNG >> 7; VRNG ^= VRNG << 17;
-      if ((VRNG % 1000) < (u64)VNOISE) { ACT tmp = A[a]; int b = a + 1 + (int)((VRNG >> 20) % (u64)(n - a - 1)); A[a] = A[b]; A[b] = tmp; }
-    }
-  }
   for (int ai = 0; ai < n && !ok; ai++) {
-    int p = A[ai].p;
-    cd[p]++; int t1 = vbt(cd, r - 1); cd[p] -= 2;
-    int t2 = t1 ? vbt(cd, r - 1) : 0; cd[p]++;
+    int p = ps[ai]; int s1 = fp[ai] ? 1 : -1;   /* first child: cd[p] += s1 */
+    cd[p] += s1; int t1 = vbt(cd, r - 1); cd[p] -= 2 * s1;
+    int t2 = t1 ? vbt(cd, r - 1) : 0; cd[p] += s1;
     if (t1 && t2) { ok = 1; arg = p; }
   }
   hput(key, (u64)ok, arg);
@@ -381,26 +396,94 @@ static int vbl(const int8_t *d, int r, int D) {
   if (f >= 0) { u64 v = HV[f]; if (v == 1) return 1; if (v == 2 + 255) return 0; if ((int)(v - 2) >= D) return 2; }
   VLN++;
   int8_t cd[45]; memcpy(cd, key + 1, NP);
-  u128 b0 = vbound(cd, r);
-  int acts[45]; int na = allowed(cd, r, acts);
-  ACT A[45]; int n = 0;
-  for (int ai = 0; ai < na; ai++) {
-    int p = acts[ai];
-    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
-    if (b1 + b2 == b0) { A[n].p = p; A[n].bp = b1; A[n].bm = b2; A[n].b = b1 < b2 ? b1 : b2; n++; }
-  }
-  qsort(A, n, sizeof(ACT), actcmp);
+  int ps[45], fp[45]; int n = order_additive(cd, r, ps, fp);
   int ok = 0, arg = 255, complete = (n <= D + 1);
   for (int ai = 0; ai < n && ai <= D && !ok; ai++) {
-    int p = A[ai].p;
-    cd[p]++; int t1 = vbl(cd, r - 1, D - ai); cd[p] -= 2;
-    int t2 = (t1 == 1) ? vbl(cd, r - 1, D - ai) : 0; cd[p]++;
+    int p = ps[ai]; int s1 = fp[ai] ? 1 : -1;
+    cd[p] += s1; int t1 = vbl(cd, r - 1, D - ai); cd[p] -= 2 * s1;
+    int t2 = (t1 == 1) ? vbl(cd, r - 1, D - ai) : 0; cd[p] += s1;
     if (t1 == 1 && t2 == 1) { ok = 1; arg = p; }
     else if (t1 == 2 || (t1 == 1 && t2 == 2)) complete = 0;
   }
   u64 val = ok ? 1 : (u64)(2 + (complete ? 255 : D));
   hput(key, val, arg);
   return ok ? 1 : (complete ? 0 : 2);
+}
+
+/* proof extraction after a complete LDS refutation (memo flag 0x40: 1 = tight, 2 + 255 = refuted completely) */
+static FILE *XDUMPL; static u64 XNL;
+static int vstatus_l(const int8_t *d, int r) {
+  if (r == 0) return 1;
+  uint8_t key[48]; canon(d, key + 1, NULL); key[0] = (uint8_t)(r | 0x40);
+  long f = hfind(key); if (f < 0) return -1; u64 v = HV[f]; return v == 1 ? 1 : (v == 2 + 255 ? 0 : -1);
+}
+static int visited_l(const int8_t *d, int r) {
+  uint8_t key[48]; canon(d, key + 1, NULL); key[0] = (uint8_t)(r | 0xC0); return hfind(key) >= 0;
+}
+static void vextract_l(const int8_t *d, int r) {
+  uint8_t key[48]; canon(d, key + 1, NULL); key[0] = (uint8_t)(r | 0xC0);
+  if (hfind(key) >= 0) return;
+  hput(key, 1, 255); XNL++;
+  int8_t cd[45]; memcpy(cd, key + 1, NP);
+  fprintf(XDUMPL, "%d", r); for (int p = 0; p < NP; p++) fprintf(XDUMPL, " %d", cd[p]); fputc('\n', XDUMPL);
+  u128 b0 = vbound(cd, r);
+  int acts[45]; int na = allowed(cd, r, acts);
+  for (int ai = 0; ai < na; ai++) {
+    int p = acts[ai];
+    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
+    if (b1 + b2 != b0) continue;
+    cd[p]++; int s1 = vstatus_l(cd, r - 1), v1 = (r - 1 > 0) && visited_l(cd, r - 1); cd[p] -= 2;
+    int s2 = vstatus_l(cd, r - 1), v2 = (r - 1 > 0) && visited_l(cd, r - 1); cd[p]++;
+    int pick = 0;
+    if (s1 == 0 && v1) pick = 1; else if (s2 == 0 && v2) pick = 2; else if (s1 == 0) pick = 1; else if (s2 == 0) pick = 2;
+    if (pick == 1) { cd[p]++; vextract_l(cd, r - 1); cd[p]--; }
+    else if (pick == 2) { cd[p]--; vextract_l(cd, r - 1); cd[p]++; }
+    else { fprintf(stderr, "extract_l: additive game with no refuted child (r=%d p=%d s=%d,%d)\n", r, p, s1, s2); exit(3); }
+  }
+}
+
+/* proof minimisation: VBT_MINPROOF=in.txt VBT_XDUMP=out.txt. Loads a refutation proof set (states marked refuted),
+   computes tree costs cost(s) = 1 + sum over additive games of the cheaper refuted child (memo flag 0x20), and
+   re-extracts preferring already-extracted children, then cheaper ones. */
+static u64 cost_l(int8_t *d, int r) {
+  if (r == 0) return (u64)1 << 50;
+  uint8_t key[48]; canon(d, key + 1, NULL);
+  key[0] = (uint8_t)(r | 0x40); long f = hfind(key); if (f < 0 || HV[f] != 2 + 255) return (u64)1 << 50;
+  key[0] = (uint8_t)(r | 0x20); f = hfind(key); if (f >= 0) return HV[f];
+  hput(key, (u64)1 << 50, 255);   /* cycle guard (r decreases, so none) */
+  int8_t cd[45]; memcpy(cd, key + 1, NP);
+  u128 b0 = vbound(cd, r); int acts[45]; int na = allowed(cd, r, acts);
+  u64 c = 1;
+  for (int ai = 0; ai < na; ai++) {
+    int p = acts[ai];
+    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
+    if (b1 + b2 != b0) continue;
+    cd[p]++; u64 c1 = cost_l(cd, r - 1); cd[p] -= 2; u64 c2 = cost_l(cd, r - 1); cd[p]++;
+    u64 m = c1 < c2 ? c1 : c2; c += m; if (c > ((u64)1 << 50)) c = (u64)1 << 50;
+  }
+  key[0] = (uint8_t)(r | 0x20); hput(key, c, 255);
+  return c;
+}
+static void vextract_min(const int8_t *d, int r) {
+  uint8_t key[48]; canon(d, key + 1, NULL); key[0] = (uint8_t)(r | 0xC0);
+  if (hfind(key) >= 0) return;
+  hput(key, 1, 255); XNL++;
+  int8_t cd[45]; memcpy(cd, key + 1, NP);
+  fprintf(XDUMPL, "%d", r); for (int p = 0; p < NP; p++) fprintf(XDUMPL, " %d", cd[p]); fputc('\n', XDUMPL);
+  u128 b0 = vbound(cd, r); int acts[45]; int na = allowed(cd, r, acts);
+  for (int ai = 0; ai < na; ai++) {
+    int p = acts[ai];
+    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
+    if (b1 + b2 != b0) continue;
+    cd[p]++; int s1 = vstatus_l(cd, r - 1), v1 = (r - 1 > 0) && visited_l(cd, r - 1); u64 c1 = cost_l(cd, r - 1); cd[p] -= 2;
+    int s2 = vstatus_l(cd, r - 1), v2 = (r - 1 > 0) && visited_l(cd, r - 1); u64 c2 = cost_l(cd, r - 1); cd[p]++;
+    int pick = 0;
+    if (s1 == 0 && v1) pick = 1; else if (s2 == 0 && v2) pick = 2;
+    else if (s1 == 0 && s2 == 0) pick = c1 <= c2 ? 1 : 2; else if (s1 == 0) pick = 1; else if (s2 == 0) pick = 2;
+    if (pick == 1) { cd[p]++; vextract_min(cd, r - 1); cd[p]--; }
+    else if (pick == 2) { cd[p]--; vextract_min(cd, r - 1); cd[p]++; }
+    else { fprintf(stderr, "minproof: additive game with no refuted child (r=%d p=%d)\n", r, p); exit(3); }
+  }
 }
 
 /* proof extraction after a refutation: refuted nodes only; for each additive game one refuted child */
@@ -561,13 +644,32 @@ int main(int argc, char **argv) {
   if (MODE == 4) {
     if (getenv("VBT_SEED")) { VSEED = strtoull(getenv("VBT_SEED"), 0, 10); VRNG ^= VSEED * 0x9E3779B97F4A7C15ull; if (!VRNG) VRNG = 1; }
     if (getenv("VBT_NOISE")) VNOISE = atoi(getenv("VBT_NOISE"));
+    if (getenv("VBT_MINPROOF")) {
+      FILE *fi = fopen(getenv("VBT_MINPROOF"), "r"); int r, nl = 0;
+      while (fscanf(fi, "%d", &r) == 1) {
+        int8_t c[45]; for (int p = 0; p < NP; p++) { int x; if (fscanf(fi, "%d", &x) != 1) return 1; c[p] = x; }
+        uint8_t key[48]; canon(c, key + 1, NULL); key[0] = (uint8_t)(r | 0x40); hput(key, 2 + 255, 255); nl++;
+      }
+      fclose(fi);
+      fprintf(stderr, "minproof: loaded %d states, root cost %llu\n", nl, (unsigned long long)cost_l(d, N));
+      XDUMPL = fopen(getenv("VBT_XDUMP"), "w"); vextract_min(d, N); fclose(XDUMPL);
+      printf("R K=%d N=%d minproof %d -> %llu states\n", K, N, nl, (unsigned long long)XNL);
+      return 0;
+    }
     if (getenv("VBT_DUMP")) VDUMP = fopen(getenv("VBT_DUMP"), "w");
+    if (getenv("VBT_H")) VH = atoi(getenv("VBT_H"));
+    if (getenv("VBT_LIMIT")) VLIMIT = strtoull(getenv("VBT_LIMIT"), 0, 10);
+    if (getenv("VBT_SEED")) { VSEED2 = strtoull(getenv("VBT_SEED"), 0, 10); VRNG2 ^= VSEED2 * 0x2545F4914F6CDD1Dull; if (!VRNG2) VRNG2 = 1; VNOISE2 = getenv("VBT_NOISE") ? atoi(getenv("VBT_NOISE")) : 300; }
     if (getenv("VBT_LDS")) {
       int maxD = atoi(getenv("VBT_LDS")), lok = 0;
       for (int D = 0; D <= maxD && !lok; D++) {
         int rr = vbl(d, N, D); lok = (rr == 1);
         fprintf(stderr, "LDS D=%d ok=%d nodes=%llu memo=%llu\n", D, lok, (unsigned long long)VLN, (unsigned long long)HCNT);
-        if (rr == 0) { fprintf(stderr, "LDS: root searched completely, not tight\n"); break; }
+        if (rr == 0) {
+          fprintf(stderr, "LDS: root searched completely, not tight\n");
+          if (getenv("VBT_XDUMP")) { XDUMPL = fopen(getenv("VBT_XDUMP"), "w"); vextract_l(d, N); fclose(XDUMPL); fprintf(stderr, "extracted %llu refuted states\n", (unsigned long long)XNL); }
+          break;
+        }
       }
       printf("%s K=%d N=%d LDS VB-tight=%d nodes=%llu\n", KIND ? "W" : "R", K, N, lok, (unsigned long long)VLN);
       if (lok && argc > 7) { DKEYFLAG = 0x40; DF = fopen(argv[7], "w"); fprintf(DF, "{\"K\":%d,\"N\":%d,\"objective\":\"%s\",\"tree\":", K, N, KIND ? "W" : "R"); dumpjson(d, N); fputs("}\n", DF); fclose(DF); }

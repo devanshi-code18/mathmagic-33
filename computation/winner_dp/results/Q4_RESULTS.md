@@ -65,17 +65,40 @@ Resume (build as above; `T` = threads; `out`, `work` = output and scratch direct
 The solver keeps no checkpoints: run on a machine whose allocation outlasts the estimate. Exact runs (no `Q4_UB*`)
 cost several times more (the exact W(9,17) run had not finished its last pass after 8 h on 44 threads).
 
-R tightness (does R(K,N) attain VB?), unresolved: R(9,22), R(10,25), R(10,26) (all other R cells for K <= 10 are
-settled: Theorem C in `lean/liar`, the P4 tables and below-VB certificates, M5's VB-attaining trees).
-- Search for a VB-attaining strategy (limited discrepancy; writes the tree if found):
-  `VBT_LDS=40 mmr R 9 22 vbt 0 0 R_9_22.json`, then `creplay R_9_22.json`: its numerator must equal the `vb` that
-  `mmr R 9 22 vbt` prints.
-- Exhaustive refutation with a proof set: `VBT_XDUMP=X_R_9_22.txt mmr R 9 22 vbt`; certify `X_R_9_22.txt` with the
-  P4 checker (`lean/tables`: `scripts/gen_ubd.py 9 22 0 6 <par> X_R_9_22.txt`, then
-  `lake build` on the module it generates; `scripts/cert_fixed.py` for large sets).
-- Before the loss: the exhaustive search expanded 4.3M (R(9,22)) and 1.6M (R(10,25)) states in about 5 h without a
-  verdict; the LDS search reached discrepancy 12, 6, 8 (R(9,22), R(10,25), R(10,26)) without a VB-attaining strategy.
-  Berlekamp-type slack at the root, (K!(N+1) - 2^N)/2^N: 0.99, 1.81, 0.46.
+R tightness (does R(K,N) attain VB?). All R cells for K <= 10 are settled (Theorem C in `lean/liar`, the P4 tables
+and below-VB certificates, M5's VB-attaining trees) except these three:
+| cell | root slack K!(N+1)/2^N | status |
+|---|---|---|
+| R(10,26) | 1.46 | NOT VB-attainable: CHECKED (one program, exhaustive refutation; see below); Lean open |
+| R(9,22) | 1.99 | open |
+| R(10,25) | 2.81 | open |
+
+Chip-game reading of VB attainment: a strategy attains VB iff every leaf has an order within distance 1 and no leaf has
+two orders at distance 0. With r games left, an order at distance 0 covers r+1 leaves, one at distance 1 covers one
+leaf; the weight w = (r+1)|A0| + |A1| is conserved by every game, and VB is additive at a node iff both children keep
+w >= 2^(r-1). `VBT_H=1` orders the games by the smaller child weight (largest first).
+
+R(10,26) refutation: the limited-discrepancy search with `VBT_H=1 VBT_SEED=s VBT_NOISE=350 VBT_LDS=60` searched the
+root completely for s = 43 and s = 55 (all additive games refuted at every expanded node; 288,161 states for s = 43,
+about 1 h each on one core). Commands:
+`VBT_H=1 VBT_SEED=43 VBT_NOISE=350 VBT_LDS=60 VBT_XDUMP=P.txt mmr R 10 26 vbt` (writes the refuted proof set),
+then `VBT_MINPROOF=P.txt VBT_XDUMP=Pmin.txt mmr R 10 26 vbt` (re-extracts a smaller proof set).
+Lean: the P4 checker (`scripts/gen_ubd.py 10 26 0 6 <par> <set>`) is too slow at K = 10 for a proof set of this size:
+a 2-state certificate at N = 26 did not finish in 16 min (single thread); at K = 9 a 169-state certificate (R(9,23))
+builds in 4.6 min.
+
+R(9,22), R(10,25): no VB-attaining strategy and no complete refutation in about 3.5 h on two 174-thread machines
+(limited-discrepancy search to discrepancy 20 / 9 for the longest runs, exhaustive DFS with and without the weight
+heuristic, randomized restarts with node limits; before that 4.3M / 1.6M exhaustive states in 5 h). Extending the
+R(9,21) VB tree by one game per leaf leaves 1,423,360 of 2,097,152 leaves uncovered, and in the tested part of its tree
+11 of 16 depth-12 nodes cannot be completed (exhaustive), so a VB tree for R(9,22), if one exists, starts differently.
+
+`computation/bounds/q4/mmr.c` options: `VBT_LDS=D` (limited discrepancy; tree to argv[7] if found; proof set to
+`VBT_XDUMP` if the root is refuted completely), `VBT_XDUMP` (exhaustive DFS: proof set after a refutation),
+`VBT_MINPROOF=in` (smaller proof set from a refuted set), `VBT_H`, `VBT_SEED`/`VBT_NOISE` (move order),
+`VBT_LIMIT` (node limit for restarts), `VBT_EXT=tree.dat` (one-game extension of a VB tree),
+`VBT_LNS=tree.dat VBT_LNSD=D` (keep the top D levels, re-solve below). `json2dat.py K tree.json out.dat` converts a
+found tree to the P4 VB-route format (`lean/tables/data/vb/R_K_N.dat`, `scripts/gen_vb.py K N`).
 
 ## Below-VB proof sets for the Lean checker (P4)
 `computation/bounds/q4/mmr.c` = M5's `mm.c` plus `VBT_DUMP=file` (every state the tightness search expands,
