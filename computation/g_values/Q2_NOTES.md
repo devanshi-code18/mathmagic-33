@@ -37,7 +37,12 @@ Opening optimality, value of (#free games) + f(remaining poset) vs g(n):
 λ(H_n) = δ(n) for all 3 ≤ n ≤ 16 except n = 12 (λ(H_12) = 1.836 = δ(12) + 1).
 
 λ(Y_k), k = 2..9: 0.585, 0.907, 0.714, 0.884, 1.344, 1.044, 0.951, 1.038 (f(Y_k) = 1, 3, 6, 9, 12,
-16, 20, 24). Sorting the winners completely before inserting is not optimal (14: 7 + 11 + 16 = 34
+16, 20, 24). k = 10: f(Y_10) = 28, λ(Y_10) = log2(19!!) − 28 = 1.286 (f ≥ 28 by two independent
+searches: parallel lazy-SMP 6.9e9 nodes, and single-threaded with series decomposition 4.1e7 nodes;
+f < 29 by one exact search, 8.5e4 nodes).
+Pattern so far: f(Y_k) = floor(log2 e(Y_k)) when frac(log2 e(Y_k)) ≥ 0.585 and floor − 1 when
+frac ≤ 0.344 (k ≤ 10), i.e. f(Y_k) = floor(log2 e(Y_k) − c) with one constant c ∈ (0.344, 0.585]
+fits every k ≤ 10 (HYPOTHESIS for all k; it would give sup λ(Y_k) < 1.585). Sorting the winners completely before inserting is not optimal (14: 7 + 11 + 16 = 34
 < 35), but the loss of the insertion stage shows no growth.
 
 Inserting j free elements into a chain, λ(C_L + A_j): j = 2, L ≤ 17: max 1.285 (L = 11);
@@ -68,8 +73,9 @@ several elements under the same bound, i.e. contain an antichain to be sorted.
 
 ## 4. Status of (a), (b)
 
-(a) Boundedness of δ: open. Proven: 0 ≤ δ(K) ≤ Σ frac(log2 i) ≈ 0.557K (P3, LEAN), and the
-reduction δ(2k) ≤ δ(k) + λ(Y_k) (LEAN for f, PROVED for the count). HYPOTHESIS: δ(K) < 2 for all K,
+(a) Boundedness of δ: open. Proven: 0 ≤ δ(K) ≤ Σ frac(log2 i) ≈ 0.557K (P3, LEAN), the
+reduction δ(2k+m) ≤ δ(k) + λ(Y_k + A_m) (LEAN: Q2.delta_pairs_le) and its consequence
+"λ(Y_k), λ(Y_k + A_1) ≤ C for all k ⇒ δ(K) ≤ C·floor(log2 K)" (LEAN: Q2.delta_le_log_of_loss_le). HYPOTHESIS: δ(K) < 2 for all K,
 i.e. g(K) ∈ {floor(log2 K!) − 1, floor(log2 K!)}; true for K ≤ 17 (g(17) computed twice).
 (b) Asymptotics: g(K) = log2 K! − O(K) only, i.e. g(K) = K log2 K − Θ(K) with the linear
 coefficient in [log2 e, 2] (from Σ floor(log2 i)); any improvement of the 0.557 constant needs a
