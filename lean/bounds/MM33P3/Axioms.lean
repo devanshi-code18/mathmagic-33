@@ -51,4 +51,3 @@ open NoisyTournament LB GCert P3
 #print axioms g_succ_formula
 #print axioms log2_factorial_values
 #print axioms log2_values
-#print axioms fR_antichain
