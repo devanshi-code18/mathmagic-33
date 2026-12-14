@@ -344,6 +344,12 @@
    "tex": "thmlib/liarTwo.tex",
    "check": "native",
    "lean_text": "\\nolinkurl{MM33LC.LiarOne.liar_nine_two} in \\nolinkurl{MM33LC/LiarTwo9.lean}; \\nolinkurl{MM33LC.LiarOne.liar_ten_two} in \\nolinkurl{MM33LC/LiarTwo10.lean}; checker soundness \\nolinkurl{MM33LC.LiarOne.liar_of_prefix2_checksE} in \\nolinkurl{MM33LC/LiarMany.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "leK",
+   "tex": "thmlib/leK.tex",
+   "check": "kernel",
+   "lean_text": "in \\nolinkurl{MM33Q3/LERuleK.lean}: \\nolinkurl{MM33Q3.LK.tree_mle}, \\nolinkurl{MM33Q3.LK.leRankingK_mle}, \\nolinkurl{MM33Q3.LK.leRankingK_decoding_optimal}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound}; kernel-checked."
   }
  ],
  "friedman_all": true,
