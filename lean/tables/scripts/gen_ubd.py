@@ -68,12 +68,14 @@ if cert:
 def cert{name} : String := include_str "../../../{cert}"
 
 def levels{name} : List KeyLevel :=
-  certLevels {K} {N} 8 (canonKeySig {K} {b} 720) (parseCert {K} cert{name})'''
+  certLevels {K} {N} 14 (canonKeySig {K} {b} 720) ({'parseCertFixed' if cert.endswith('.fcert') else 'parseCert'} {K} cert{name})'''
 else:
     lv = f'''/-- Certificate: all canonical states within {D} games of the root (untrusted forward pass). -/
 def levels{name} : List KeyLevel :=
   List.replicate ({N} - {D} - 2) emptyKL{name} ++
     buildKeyLevels {K} {b} ({N} - {D}) 16 4096 (fun _ => 10) (canonKeySig {K} {b} 720) [{N}]'''
 src = src.replace('{LEVELS}', lv)
+if cert and cert.endswith('.fcert'):
+    src = src.replace('import NoisyTournaments.P4.UBChecker', 'import NoisyTournaments.P4.UBChecker\nimport P4PKernel', 1)
 open(f'NoisyTournaments/P4/UBD/{name}.lean', 'w').write(src)
 print(name, 'VB', vb, P)

@@ -10,3 +10,5 @@ R6_13 OK 34s maxrss_kb=6994820
 R6_14 OK 51s maxrss_kb=6999920
 BelowVB OK 34s maxrss_kb=6937408
 R6_17 OK 973s maxrss_kb=7432280
+R6_18 OK 4050s maxrss_kb=8565996
+BelowVB OK 64s maxrss_kb=6916764

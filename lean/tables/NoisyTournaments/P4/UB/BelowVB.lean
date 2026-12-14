@@ -2,6 +2,8 @@ import NoisyTournaments.P4.UB.R6_13
 import NoisyTournaments.P4.UB.R6_14
 import NoisyTournaments.P4.UB.R6_15
 import NoisyTournaments.P4.UB.R6_16
+import NoisyTournaments.P4.UB.R6_17
+import NoisyTournaments.P4.UB.R6_18
 import NoisyTournaments.P4.UB.R7_12
 import NoisyTournaments.P4.UB.R7_16
 import NoisyTournaments.P4.UB.R8_15
@@ -42,6 +44,22 @@ theorem belowVB_R_6_16 : IsOptimalR (2 / 3 : ℚ) 6 16 (25726976 / 645700815 : �
       < (((Nat.factorial 6) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial 6) 16 (2 ^ 16) := by
   refine ⟨optR_6_16, ?_⟩
   rw [vbR_value (n := 1297874944) (by decide)]
+  norm_num [Nat.factorial]
+
+/-- R(6,17) = 251408384/5811307335 < VB = 277250048/5811307335. -/
+theorem belowVB_R_6_17 : IsOptimalR (2 / 3 : ℚ) 6 17 (251408384 / 5811307335 : ℚ) ∧
+    (251408384 / 5811307335 : ℚ)
+      < (((Nat.factorial 6) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial 6) 17 (2 ^ 17) := by
+  refine ⟨optR_6_17, ?_⟩
+  rw [vbR_value (n := 4436000768) (by decide)]
+  norm_num [Nat.factorial]
+
+/-- R(6,18) = 274161664/5811307335 < VB = 852426752/17433922005. -/
+theorem belowVB_R_6_18 : IsOptimalR (2 / 3 : ℚ) 6 18 (274161664 / 5811307335 : ℚ) ∧
+    (274161664 / 5811307335 : ℚ)
+      < (((Nat.factorial 6) : ℕ) : ℚ)⁻¹ * topSum (2 / 3 : ℚ) (Nat.factorial 6) 18 (2 ^ 18) := by
+  refine ⟨optR_6_18, ?_⟩
+  rw [vbR_value (n := 13638828032) (by decide)]
   norm_num [Nat.factorial]
 
 /-- R(7,12) = 1042432/167403915 < VB = 1048576/167403915. -/

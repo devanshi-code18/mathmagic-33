@@ -40,6 +40,9 @@ W K=8 N=12..12  check: NoisyTournament.Tables.Ext.hDP_W8_12_12  entries: NoisyTo
 # --- agent P4 additions ---
 R K=3 N=101..130  check: NoisyTournament.Tables.Ext.hDP_R3_101_130  entries: NoisyTournament.Tables.Ext.optR_3_N  file: NoisyTournaments/Tables/Ext/R3_101_130.lean  (427s, LA checker)
 R K=3 N=131..160  check: NoisyTournament.Tables.Ext.hDP_R3_131_160  entries: NoisyTournament.Tables.Ext.optR_3_N  file: NoisyTournaments/Tables/Ext/R3_131_160.lean  (2375s, LA checker)
+W K=4 N=41,43,45,47,49,51,53,55,57,59,61  check: NoisyTournament.P4.CTab.hDP_W4_41_61p1  entries: NoisyTournament.P4.CTab.optW_4_N  file: NoisyTournaments/P4/CTab/W4_41_61p1.lean  (15686s, compact checker)
+W K=5 N=21,23,25  check: NoisyTournament.P4.CTab.hDP_W5_21_25p1  entries: NoisyTournament.P4.CTab.optW_5_N  file: NoisyTournaments/P4/CTab/W5_21_25p1.lean  (8604s, compact checker)
+W K=6 N=16..16  check: NoisyTournament.P4.CTab.hDP_W6_16_16  entries: NoisyTournament.P4.CTab.optW_6_N  file: NoisyTournaments/P4/CTab/W6_16_16.lean  (4462s, compact checker)
 R K=7 N=13  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_13, NoisyTournament.P4.VB.vbAttainedR_7_13  file: NoisyTournaments/P4/VB/R7_13.lean  (39s)
 R K=7 N=14  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_14, NoisyTournament.P4.VB.vbAttainedR_7_14  file: NoisyTournaments/P4/VB/R7_14.lean  (21s)
 R K=7 N=15  VB attained (explicit strategy)  entries: NoisyTournament.P4.VB.optR_7_15, NoisyTournament.P4.VB.vbAttainedR_7_15  file: NoisyTournaments/P4/VB/R7_15.lean  (33s)
@@ -58,15 +61,19 @@ R K=6 N=14  exact (upper-bound certificate + explicit strategy)  check: NoisyTou
 R K=6 N=15  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_15  entries: NoisyTournament.P4.UB.optR_6_15  file: NoisyTournaments/P4/UB/R6_15.lean  (103s)
 R K=6 N=16  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_16  entries: NoisyTournament.P4.UB.optR_6_16  file: NoisyTournaments/P4/UB/R6_16.lean  (218s)
 R K=6 N=17  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_17  entries: NoisyTournament.P4.UB.optR_6_17  file: NoisyTournaments/P4/UB/R6_17.lean  (973s)
+R K=6 N=18  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR6_18  entries: NoisyTournament.P4.UB.optR_6_18  file: NoisyTournaments/P4/UB/R6_18.lean  (4050s)
 R K=7 N=12  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_12  entries: NoisyTournament.P4.UB.optR_7_12  file: NoisyTournaments/P4/UB/R7_12.lean  (37s)
 R K=7 N=16  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR7_16  entries: NoisyTournament.P4.UB.optR_7_16  file: NoisyTournaments/P4/UB/R7_16.lean  (550s)
 R K=8 N=15  exact (upper-bound certificate + explicit strategy)  check: NoisyTournament.P4.UB.checkR8_15  entries: NoisyTournament.P4.UB.optR_8_15  file: NoisyTournaments/P4/UB/R8_15.lean  (496s)
 R K=7 N=20  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR7_20  entries: NoisyTournament.P4.UBD.belowVB_R_7_20  file: NoisyTournaments/P4/UBD/R7_20.lean  (45s)
+R K=8 N=19  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR8_19  entries: NoisyTournament.P4.UBD.belowVB_R_8_19  file: NoisyTournaments/P4/UBD/R8_19.lean  (4830s)
 R K=9 N=23  strictly below VB (upper-bound certificate)  check: NoisyTournament.P4.UBD.checkR9_23  entries: NoisyTournament.P4.UBD.belowVB_R_9_23  file: NoisyTournaments/P4/UBD/R9_23.lean  (1325s)
 R K=6 N=13  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_13  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=14  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_14  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=15  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_15  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=6 N=16  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_16  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=6 N=17  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_17  file: NoisyTournaments/P4/UB/BelowVB.lean
+R K=6 N=18  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_6_18  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=7 N=12  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_7_12  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=7 N=16  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_7_16  file: NoisyTournaments/P4/UB/BelowVB.lean
 R K=8 N=15  exact optimum strictly below VB  entries: NoisyTournament.P4.UB.belowVB_R_8_15  file: NoisyTournaments/P4/UB/BelowVB.lean

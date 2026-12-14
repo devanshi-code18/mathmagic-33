@@ -1,9 +1,13 @@
+import P4PKernel
 import NoisyTournaments.P4.VBStrat
 import NoisyTournaments.P4.CChecker
 import NoisyTournaments.P4.BBChecker
 import NoisyTournaments.P4.UBChecker
 import NoisyTournaments.Tables.Ext.R3_101_130
 import NoisyTournaments.Tables.Ext.R3_131_160
+import NoisyTournaments.P4.CTab.W4_41_61p1
+import NoisyTournaments.P4.CTab.W5_21_25p1
+import NoisyTournaments.P4.CTab.W6_16_16
 import NoisyTournaments.P4.VB.InTable
 import NoisyTournaments.P4.VB.R10_22
 import NoisyTournaments.P4.VB.R10_23
@@ -24,10 +28,12 @@ import NoisyTournaments.P4.UB.R6_14
 import NoisyTournaments.P4.UB.R6_15
 import NoisyTournaments.P4.UB.R6_16
 import NoisyTournaments.P4.UB.R6_17
+import NoisyTournaments.P4.UB.R6_18
 import NoisyTournaments.P4.UB.R7_12
 import NoisyTournaments.P4.UB.R7_16
 import NoisyTournaments.P4.UB.R8_15
 import NoisyTournaments.P4.UBD.R7_20
+import NoisyTournaments.P4.UBD.R8_19
 import NoisyTournaments.P4.UBD.R9_23
 
 #print axioms NoisyTournament.Impl.verifyU_sound
@@ -107,6 +113,27 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.Tables.Ext.optR_3_158
 #print axioms NoisyTournament.Tables.Ext.optR_3_159
 #print axioms NoisyTournament.Tables.Ext.optR_3_160
+#print axioms NoisyTournament.P4.CTab.checkW4_41_61p1
+#print axioms NoisyTournament.P4.CTab.hDP_W4_41_61p1
+#print axioms NoisyTournament.P4.CTab.optW_4_41
+#print axioms NoisyTournament.P4.CTab.optW_4_43
+#print axioms NoisyTournament.P4.CTab.optW_4_45
+#print axioms NoisyTournament.P4.CTab.optW_4_47
+#print axioms NoisyTournament.P4.CTab.optW_4_49
+#print axioms NoisyTournament.P4.CTab.optW_4_51
+#print axioms NoisyTournament.P4.CTab.optW_4_53
+#print axioms NoisyTournament.P4.CTab.optW_4_55
+#print axioms NoisyTournament.P4.CTab.optW_4_57
+#print axioms NoisyTournament.P4.CTab.optW_4_59
+#print axioms NoisyTournament.P4.CTab.optW_4_61
+#print axioms NoisyTournament.P4.CTab.checkW5_21_25p1
+#print axioms NoisyTournament.P4.CTab.hDP_W5_21_25p1
+#print axioms NoisyTournament.P4.CTab.optW_5_21
+#print axioms NoisyTournament.P4.CTab.optW_5_23
+#print axioms NoisyTournament.P4.CTab.optW_5_25
+#print axioms NoisyTournament.P4.CTab.checkW6_16_16
+#print axioms NoisyTournament.P4.CTab.hDP_W6_16_16
+#print axioms NoisyTournament.P4.CTab.optW_6_16
 #print axioms NoisyTournament.P4.VB.vbR6_10
 #print axioms NoisyTournament.P4.VB.vbAttainedR_6_10
 #print axioms NoisyTournament.P4.VB.vbR6_11
@@ -180,6 +207,8 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.P4.UB.belowVB_R_6_14
 #print axioms NoisyTournament.P4.UB.belowVB_R_6_15
 #print axioms NoisyTournament.P4.UB.belowVB_R_6_16
+#print axioms NoisyTournament.P4.UB.belowVB_R_6_17
+#print axioms NoisyTournament.P4.UB.belowVB_R_6_18
 #print axioms NoisyTournament.P4.UB.belowVB_R_7_12
 #print axioms NoisyTournament.P4.UB.belowVB_R_7_16
 #print axioms NoisyTournament.P4.UB.belowVB_R_8_15
@@ -203,6 +232,10 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.P4.UB.hubR6_17
 #print axioms NoisyTournament.P4.UB.valR6_17
 #print axioms NoisyTournament.P4.UB.optR_6_17
+#print axioms NoisyTournament.P4.UB.checkR6_18
+#print axioms NoisyTournament.P4.UB.hubR6_18
+#print axioms NoisyTournament.P4.UB.valR6_18
+#print axioms NoisyTournament.P4.UB.optR_6_18
 #print axioms NoisyTournament.P4.UB.checkR7_12
 #print axioms NoisyTournament.P4.UB.hubR7_12
 #print axioms NoisyTournament.P4.UB.valR7_12
@@ -219,6 +252,10 @@ import NoisyTournaments.P4.UBD.R9_23
 #print axioms NoisyTournament.P4.UBD.hubR7_20
 #print axioms NoisyTournament.P4.UBD.vbR7_20
 #print axioms NoisyTournament.P4.UBD.belowVB_R_7_20
+#print axioms NoisyTournament.P4.UBD.checkR8_19
+#print axioms NoisyTournament.P4.UBD.hubR8_19
+#print axioms NoisyTournament.P4.UBD.vbR8_19
+#print axioms NoisyTournament.P4.UBD.belowVB_R_8_19
 #print axioms NoisyTournament.P4.UBD.checkR9_23
 #print axioms NoisyTournament.P4.UBD.hubR9_23
 #print axioms NoisyTournament.P4.UBD.vbR9_23
