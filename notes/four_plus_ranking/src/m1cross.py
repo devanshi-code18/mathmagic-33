@@ -2,7 +2,7 @@
 # for every strategy optimal at 2/3; the p->1 lexicographic optimum below M1's weight proves p-dependence at that N.
 import sys
 K=int(sys.argv[1]); m1={}
-for l in open('/var/twsvcscm/mm33/m1/results/R_K%d.tsv' % K):
+for l in open('computation/ranking_dp/results/R_K%d.tsv' % K):
     t=l.split('\t')
     if t[0]==str(K): m1[int(t[1])]=int(t[2])
 def rd(f):

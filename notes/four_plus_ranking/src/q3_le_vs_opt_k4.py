@@ -6,7 +6,7 @@ pairs,Svals,step=make_chain(K)
 P=list(itertools.permutations(range(K)))
 sgn=np.array([[1 if {v:k for k,v in enumerate(sg)}[i]<{v:k for k,v in enumerate(sg)}[j] else -1 for (i,j) in pairs] for sg in P])
 opt={}
-for line in open('/var/twsvcscm/q4/mathmagic-33/computation/ranking_dp/results/R_K4.tsv'):
+for line in open('./computation/ranking_dp/results/R_K4.tsv'):
     if line.startswith('K'): continue
     f=line.split('\t'); n=int(f[1]); pr=Fraction(f[3]); opt[n]=1-pr
 root=tuple([0]*len(pairs)); dist={root:1.0}
