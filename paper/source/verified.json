@@ -469,7 +469,7 @@
    "place": "plain",
    "width": "0.9",
    "label": "fig:curves",
-   "caption": "Optimal success probability against the number of games $N$ at $p=2/3$, verified values only, shown up to $N=40$. (a) Ranking: the ceiling $(4/3)^N/K!$ of Theorem~\\ref{thm:bound} for $K=2,\\dots,8$ (dotted); the exact optimum for $K=2,3$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}) and for $K=4,\\dots,7$ in the ranges of Theorems~\\ref{thm:friedmanR},~\\ref{thm:ext},~\\ref{thm:vbattained} and~\\ref{thm:ubcert}; and on the ceiling up to $N=g(K)$ for every $K$ (Theorems~\\ref{thm:bound},~\\ref{thm:gvalues}); circles mark $N=g(K)$. (b) Winner: $K=2,\\dots,8$ in the ranges of Theorems~\\ref{thm:k2},~\\ref{thm:friedmanW} and~\\ref{thm:ext}."
+   "caption": "Optimal success probability against the number of games $N$ at $p=2/3$, verified values only, shown up to $N=40$. (a) Ranking: the ceiling $(4/3)^N/K!$ of Theorem~\\ref{thm:bound} for $K=2,\\dots,8$ (dotted); the exact optimum for $K=2,3$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}) and for $K=4,\\dots,7$ in the ranges of Theorems~\\ref{thm:friedmanR},~\\ref{thm:ext},~\\ref{thm:vbattained} and~\\ref{thm:ubcert}; and on the ceiling up to $N=g(K)$ for every $K$ (Theorems~\\ref{thm:bound},~\\ref{thm:gvalues}); circles mark $N=g(K)$. (b) Winner: $K=2,\\dots,8$ in the ranges of Theorems~\\ref{thm:k2},~\\ref{thm:friedmanW} and~\\ref{thm:ext}. Isolated verified values (for example the winner with $K=5$ at $N=21,23,25$) are drawn as points without connecting lines."
   },
   {
    "file": "fig3_liar.pdf",
@@ -490,7 +490,7 @@
    "place": "tables",
    "width": "0.9",
    "label": "fig:tables",
-   "caption": "All 118 entries of Friedman's two tables and the further verified values, in the layout of his page, shown up to $N=60$ (ranking with $K=2$ and $K=3$ continues to $N=79$ and $N=160$, and the winner with $K=3$ to $N=62$, in Appendix~\\ref{app:tables}). Unmarked values are kernel-checked: ranking with $K=2$ (every $N$ shown) and $K=3$ up to $N=40$, and the winner with $K=2$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\\ref{thm:k2}, evaluated exactly). $\\dagger$: verified optimal with compiled evaluation (Theorems~\\ref{thm:friedmanR},~\\ref{thm:friedmanW},~\\ref{thm:ext},~\\ref{thm:vbattained},~\\ref{thm:ubcert}). Shaded cells lie beyond Friedman's table. Exact fractions are in Tables~\\ref{tab:verR}--\\ref{tab:extW} and Appendix~\\ref{app:tables}."
+   "caption": "All 118 entries of Friedman's two tables and the further verified values, in the layout of his page, shown up to $N=60$ (ranking with $K=2$ and $K=3$ continues to $N=79$ and $N=160$, the winner with $K=3$ to $N=62$, and the winner with $K=4$ at odd $N$ up to $61$, in Appendix~\\ref{app:tables}; cells left blank are not verified). Unmarked values are kernel-checked: ranking with $K=2$ (every $N$ shown) and $K=3$ up to $N=40$, and the winner with $K=2$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}; for $K=2$, the closed form of Theorem~\\ref{thm:k2}, evaluated exactly). $\\dagger$: verified optimal with compiled evaluation (Theorems~\\ref{thm:friedmanR},~\\ref{thm:friedmanW},~\\ref{thm:ext},~\\ref{thm:vbattained},~\\ref{thm:ubcert}). Shaded cells lie beyond Friedman's table. Exact fractions are in Tables~\\ref{tab:verR}--\\ref{tab:extW} and Appendix~\\ref{app:tables}."
   }
  ],
  "tables_extra": {
