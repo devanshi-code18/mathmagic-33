@@ -16,4 +16,7 @@ import Q2.Data.g16h.Main
 #print axioms NoisyTournament.Q2.loss_band_unbounded
 #print axioms NoisyTournament.Q2.fR_split
 #print axioms NoisyTournament.LB.GCert.le_gNR_of_psplit
+#print axioms NoisyTournament.Q2.loss_band
+#print axioms NoisyTournament.Q2.card_Ext_split_at
+#print axioms NoisyTournament.Q2.Ext_eq_of_implied
 #print axioms NoisyTournament.LB.GCert.g16h_ge

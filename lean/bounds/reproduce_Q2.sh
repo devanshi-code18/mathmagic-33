@@ -1,11 +1,33 @@
-#!/bin/sh
-# Q2 reproduction. Kernel results need no data.
-set -e
+#!/usr/bin/env bash
+# Reproduce Q2's kernel results; use --full to additionally check the g(16) certificate.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+case ${1:-} in
+  '') audit=Q2/CoreAxioms.lean ;;
+  --full) audit=Q2/Axioms.lean ;;
+  *) printf 'usage: %s [--full]\n' "$0" >&2; exit 2 ;;
+esac
+jobs=${JOBS:-4}
+[[ $jobs =~ ^[1-9][0-9]*$ ]] || { echo 'JOBS must be a positive integer' >&2; exit 2; }
+if [[ $audit == Q2/Axioms.lean ]]; then
+  dir=certs/q2/g16h
+  for f in "$dir/info.txt" "$dir"/part{0..23}.pos; do
+    [[ -s $f ]] || { printf 'Missing %s; see THEOREMS_Q2.md for certificate setup.\n' "$f" >&2; exit 2; }
+  done
+fi
 lake exe cache get
-lake build Q2.Pendant Q2.PSplit
-lake env lean Q2/Axioms.lean   # needs the g16h certificate (artifact) unpacked under certs/q2/g16h, or regenerate:
-# g++ -O3 -march=native -std=c++17 -pthread -o ppos tools/q2/ppos.cpp
-# r=$(python3 -c "import sys; sys.argv=['x']; exec(open('tools/q2/fam.py').read().split('fam=sys.argv')[0]); exec(open('tools/q2/fam.py').read().split('print(n, r)')[1]); print(heap(16)[1])")
-# POSMODE=1 REUSE=1 ./ppos 16 23 28 32 "$r" h16      # heap H_16, claim f >= 28
-# python3 tools/q2/mkopen.py 16 h16.pos h16.rootperm g16_heap.pos   # root claim 43 at the antichain
-# python3 tools/q2/mkpsplit.py g16_heap.pos g16h 24 && lake build Q2.Data.g16h.Main
+lake build Q2
+if [[ $audit == Q2/Axioms.lean ]]; then
+  targets=()
+  for i in {0..23}; do targets+=("Q2.Data.g16h.Part$i"); done
+  for ((i=0; i<${#targets[@]}; i+=jobs)); do lake build "${targets[@]:i:jobs}"; done
+  lake build Q2.Data.g16h.Main
+fi
+axlog=$(mktemp)
+trap 'rm -f -- "$axlog"' EXIT
+lake env lean "$audit" | tee "$axlog"
+if [[ $audit == Q2/Axioms.lean ]]; then
+  diff -u axioms_Q2.txt "$axlog"
+else
+  diff -u <(awk '/^\047NoisyTournament\.LB\.GCert\.g16h_ge\047 / {exit} {print}' axioms_Q2.txt) "$axlog"
+fi

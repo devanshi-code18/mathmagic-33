@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Split a positive certificate into an info table + parts and emit the Lean files.
-usage: mkpsplit.py cert.pos NAME NPARTS   (writes certs/q2/NAME/* and Q2/Data/NAME/*.lean under ~/q2/bounds)"""
+usage: mkpsplit.py cert.pos NAME NPARTS (writes certs/q2/NAME/* and Q2/Data/NAME/*.lean in this project)"""
 import sys, os, hashlib
+from pathlib import Path
 src, name, nparts = sys.argv[1], sys.argv[2], int(sys.argv[3])
-B = os.path.expanduser("~/q2/bounds")
+B = Path(__file__).resolve().parents[2]
 cdir = f"{B}/certs/q2/{name}"; ldir = f"{B}/Q2/Data/{name}"
 os.makedirs(cdir, exist_ok=True); os.makedirs(ldir, exist_ok=True)
 with open(src) as f:

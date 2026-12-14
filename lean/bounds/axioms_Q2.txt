@@ -10,6 +10,9 @@
 'NoisyTournament.Q2.loss_band_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.Q2.fR_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.LB.GCert.le_gNR_of_psplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.loss_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.card_Ext_split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.Q2.Ext_eq_of_implied' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NoisyTournament.LB.GCert.g16h_ge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
