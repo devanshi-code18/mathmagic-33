@@ -1,0 +1,6 @@
+\begin{theorem}[two lies with nine or ten players]\label{thm:liarTwo}
+$N_9(2)=37$ and $N_{10}(2)=42$. So $N_K(2)=2K+S(K)$ for $K=9,10$, as for every $K\le8$.
+\end{theorem}
+\begin{proof}[Proof outline]
+The lower bounds are Theorem~\ref{thm:liarlower} with $S(9)=19$ and $S(10)=22$ (Theorem~\ref{thm:liarOne}). For the upper bounds an explicit strategy is run, by a checker proved sound in the kernel for any number of lies, against every true order and every placement of at most two lies, split by the ranks of the first two players; the checks are run by compiled code.
+\end{proof}

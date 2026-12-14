@@ -277,7 +277,7 @@
    "id": "liarOne",
    "tex": "thmlib/liarOne.tex",
    "check": "native",
-   "lean_text": "\\nolinkurl{MM33LC.LiarOne.liar_nine_one} in \\nolinkurl{MM33LC/LiarOne9.lean}; \\nolinkurl{MM33LC.LiarOne.liar_ten_one} in \\nolinkurl{MM33LC/LiarOne10.lean}; \\nolinkurl{MM33LC.LiarOne.liar_eleven_one} in \\nolinkurl{MM33LC/LiarOne11.lean}; checker soundness \\nolinkurl{MM33LC.LiarOne.liar_one_of_check} in \\nolinkurl{MM33LC/LiarOne.lean} and \\nolinkurl{MM33LC.LiarOne.liar_one_of_prefix2_checks} in \\nolinkurl{MM33LC/LiarOneStream.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+   "lean_text": "\\nolinkurl{MM33LC.LiarOne.liar_nine_one} in \\nolinkurl{MM33LC/LiarOne9.lean}; \\nolinkurl{MM33LC.LiarOne.liar_ten_one} in \\nolinkurl{MM33LC/LiarOne10.lean}; \\nolinkurl{MM33LC.LiarOne.liar_eleven_one} in \\nolinkurl{MM33LC/LiarOne11.lean}; \\nolinkurl{MM33LC.LiarOne.liar_twelve_one_eq} in \\nolinkurl{MM33LC/LiarOne12.lean}, with \\nolinkurl{MM33LC.SortLower.sortingNumber_twelve_ge} in \\nolinkurl{MM33LC/SortTwelve.lean}; checker soundness \\nolinkurl{MM33LC.LiarOne.liar_one_of_check} in \\nolinkurl{MM33LC/LiarOne.lean} and \\nolinkurl{MM33LC.LiarOne.liar_one_of_prefix2_checks} in \\nolinkurl{MM33LC/LiarOneStream.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   },
   {
    "id": "k3err",
@@ -338,6 +338,12 @@
    "tex": "thmlib/ubcert.tex",
    "check": "native",
    "lean_text": "exact optima \\nolinkurl{NoisyTournament.P4.UB.optR_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.optR_6_18}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_12}, \\nolinkurl{NoisyTournament.P4.UB.optR_7_16} and \\nolinkurl{NoisyTournament.P4.UB.optR_8_15}, one file each in \\nolinkurl{NoisyTournaments/P4/UB/}; below the volume bound \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_6_13}, \\dots, \\nolinkurl{NoisyTournament.P4.UB.belowVB_R_8_15} in \\nolinkurl{NoisyTournaments/P4/UB/BelowVB.lean}, and \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_7_20}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_8_19}, \\nolinkurl{NoisyTournament.P4.UBD.belowVB_R_9_23}, one file each in \\nolinkurl{NoisyTournaments/P4/UBD/}; second proof for $(7,12)$: \\nolinkurl{NoisyTournament.P4.BB.optR_7_12} in \\nolinkurl{NoisyTournaments/P4/BB/R7_12.lean}; kernel-checked tools \\nolinkurl{NoisyTournament.Impl.verifyU_sound}, \\nolinkurl{NoisyTournament.Impl.isOptimalR_of_ub} in \\nolinkurl{NoisyTournaments/P4/UBChecker.lean} and \\nolinkurl{NoisyTournament.Impl.verifyBB_sound} in \\nolinkurl{NoisyTournaments/P4/BBChecker.lean}; axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
+  },
+  {
+   "id": "liarTwo",
+   "tex": "thmlib/liarTwo.tex",
+   "check": "native",
+   "lean_text": "\\nolinkurl{MM33LC.LiarOne.liar_nine_two} in \\nolinkurl{MM33LC/LiarTwo9.lean}; \\nolinkurl{MM33LC.LiarOne.liar_ten_two} in \\nolinkurl{MM33LC/LiarTwo10.lean}; checker soundness \\nolinkurl{MM33LC.LiarOne.liar_of_prefix2_checksE} in \\nolinkurl{MM33LC/LiarMany.lean} (kernel-checked); axioms: \\nolinkurl{propext, Classical.choice, Quot.sound} and, for each compiled check, its own auxiliary axiom \\nolinkurl{<check>._native.native_decide.ax_1_1}; verified with compiled evaluation (\\texttt{native\\_decide})."
   }
  ],
  "friedman_all": true,
