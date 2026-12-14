@@ -131,3 +131,17 @@ The board policy of section 7, run end to end against every true order and every
 two lie positions (Lean `liar_nine_two`, 72 chunks), proves N_9(2) = 37. Together with N_9(1) = 28
 and the all-e certificate graph (max label 19, section 7) this supports N_9(e) = 9e + 19 for every
 e; only e <= 2 are Lean theorems.
+
+## 10. Milestone 6: K = 12 one lie, ten players two lies, second K = 9 all-e computation
+
+- LEAN `liar_twelve_one_eq`: N_12(1) = 42 and S(12) = 30 (upper bound by 132 streaming one-lie
+  chunks, lower bound from `liar_lower` and the S(12) >= 30 certificate of section 8).
+- LEAN `liar_ten_two`: N_10(2) = 42, by the board policy (section 7) checked against every set of
+  at most two lie positions (90 chunks).
+- CHECKED: N_9(e) = 9e + 19 for every e. Two independent implementations of the board-policy
+  certificate graph agree: scripts/q1/maskgraph3.cpp (first) and scripts/q1/mgverify.cpp (second:
+  128-bit masks, free cells from the transitive closure, extension sets enumerated as explicit
+  interleavings, zero trees by minimax over pair queries on extension sets, independent
+  Ford–Johnson). Both report maximum label 19 = S(9) and the same 4,371,585,092 edges; the second
+  settles 154,550,737 masks over all layers (log: notes/liar_all_K/mgverify_K9.log). They also agree
+  exactly (masks and edges) for K = 5..8. Lean has N_9(e) for e = 0, 1, 2 only.

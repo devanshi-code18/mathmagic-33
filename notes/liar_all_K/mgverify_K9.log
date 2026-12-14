@@ -1,0 +1,27 @@
+K=9 S=19 leaves=362880
+size 16: 7 masks, max label 16
+size 17: 589 masks, max label 17
+size 18: 17418 masks, max label 18
+size 19: 287754 masks, max label 19
+size 20: 2753869 masks, max label 19
+size 21: 12503483 masks, max label 19
+size 22: 27824486 masks, max label 19
+size 23: 34744440 masks, max label 19
+size 24: 30153397 masks, max label 19
+size 25: 21447923 masks, max label 19
+size 26: 13119580 masks, max label 19
+size 27: 6906498 masks, max label 19
+size 28: 3108076 masks, max label 19
+size 29: 1184039 masks, max label 19
+size 30: 376740 masks, max label 19
+size 31: 98280 masks, max label 19
+size 32: 20475 masks, max label 19
+size 33: 3276 masks, max label 19
+size 34: 378 masks, max label 19
+size 35: 28 masks, max label 19
+size 36: 1 masks, max label 19
+K=9 independent: S=19 max label=19 masks=154550737 edges=4371585092 zero-trees=480 => OK
+
+real	48m40.382s
+user	48m1.804s
+sys	0m9.510s

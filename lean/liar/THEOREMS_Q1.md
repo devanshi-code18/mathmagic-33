@@ -88,3 +88,31 @@
   by board depth; at a zero margin, the table's optimal Ferrers-board tree (`MM33LC/liarone/zl9all.txt`,
   all 255 board shapes for nine players); output the current order at round 37.
 - **Cost:** 72 evaluations of about 220–300 s (3.5M runs each, about 4.4 CPU-hours), 10 min wall.
+
+## liarOneLie (e = 1): K = 12, exact
+- **Lean:** `MM33LC.LiarOne.liar_twelve_one_eq` (`MM33LC/LiarOne12.lean`).
+- **Statement (as formalized):** `NoisyTournament.liarNumber 12 1 = 42 ∧ NoisyTournament.sortingNumber 12 = 30`.
+- **Proof:** upper bound `liar_twelve_one_upper : liarNumber 12 1 ≤ 42` from 132 compiled chunks
+  `check12_a_b : checkPrefix 42 (strategy 10 table12) [a, b] = true` (ranks of players 0, 1 fixed;
+  10! rank vectors streamed per chunk) via `liar_one_of_prefix2_checks`; lower bound
+  `Bridge.liar_lower` plus `SortLower.sortingNumber_twelve_ge` (S(12) ≥ 30); combined by `omega`.
+- **Audit:** `axioms_liarone12.txt` ([propext, Classical.choice, Quot.sound] plus the 132 chunk
+  axioms and `check12` of SortTwelve).
+- **Cost:** 132 evaluations of about 50 min each (~110 CPU-hours), three waves of 45 on a 32 GiB
+  worker (each evaluation holds about 0.7 GB; 116 at once ran out of memory). Table: 270 board
+  shapes (`MM33LC/liarone/zl12.txt`); Ford–Johnson robust on all 479,001,600 leaves.
+
+## liarTwoLies (e = 2): K = 10
+- **Lean:** `MM33LC.LiarOne.liar_ten_two` (`MM33LC/LiarTwo10.lean`).
+- **Statement (as formalized):** `NoisyTournament.liarNumber 10 2 = 42` (= 2·10 + S(10)).
+- **Backend:** 90 compiled chunks `checkTwo10_a_b : checkPrefixE 2 42 (boardStrategy 8 table10all 42) [a, b] = true`
+  (every true order and every set of at most two lie positions among 42 rounds: 904 oracles per
+  order), combined by `liar_of_prefix2_checksE`.
+- **Audit:** `axioms_liartwo10.txt` ([propext, Classical.choice, Quot.sound] plus 90 chunk axioms).
+- **Cost:** 90 evaluations of about 42 min each (~63 CPU-hours), two waves of 45. Table: all 511
+  board shapes on ten players (`MM33LC/liarone/zl10all.txt`).
+
+## Reproducing the chunked theorems
+`python3 scripts/q1/gen_chunks.py . one12 two10` regenerates the chunk modules and their
+lakefile entries; `scripts/q1/pool.sh P modules.txt` builds them P at a time (choose P by memory:
+about 0.7 GB per evaluation). `three9` (N_9(3) = 46) can be generated the same way; it was not run (~126 CPU-hours) and is not registered.
