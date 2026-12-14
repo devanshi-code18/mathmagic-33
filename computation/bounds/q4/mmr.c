@@ -368,6 +368,41 @@ static int vbt(const int8_t *d, int r) {
   return ok;
 }
 
+/* limited-discrepancy tightness search: at each node the i-th additive game (heuristic order) costs i discrepancies;
+   every path may spend at most D. Memo value: 1 = tight, 2 + 255 = refuted (complete), else 2 + largest budget known
+   to fail. Returns 1 tight, 0 refuted (complete), 2 failed within the budget. */
+static u64 VLN;
+static int vbl(const int8_t *d, int r, int D) {
+  if (r == 0) return 1;
+  uint8_t key[48];
+  canon(d, key + 1, NULL);
+  key[0] = (uint8_t)(r | 0x40);
+  long f = hfind(key);
+  if (f >= 0) { u64 v = HV[f]; if (v == 1) return 1; if (v == 2 + 255) return 0; if ((int)(v - 2) >= D) return 2; }
+  VLN++;
+  int8_t cd[45]; memcpy(cd, key + 1, NP);
+  u128 b0 = vbound(cd, r);
+  int acts[45]; int na = allowed(cd, r, acts);
+  ACT A[45]; int n = 0;
+  for (int ai = 0; ai < na; ai++) {
+    int p = acts[ai];
+    cd[p]++; u128 b1 = bnd(cd, r - 1); cd[p] -= 2; u128 b2 = bnd(cd, r - 1); cd[p]++;
+    if (b1 + b2 == b0) { A[n].p = p; A[n].bp = b1; A[n].bm = b2; A[n].b = b1 < b2 ? b1 : b2; n++; }
+  }
+  qsort(A, n, sizeof(ACT), actcmp);
+  int ok = 0, arg = 255, complete = (n <= D + 1);
+  for (int ai = 0; ai < n && ai <= D && !ok; ai++) {
+    int p = A[ai].p;
+    cd[p]++; int t1 = vbl(cd, r - 1, D - ai); cd[p] -= 2;
+    int t2 = (t1 == 1) ? vbl(cd, r - 1, D - ai) : 0; cd[p]++;
+    if (t1 == 1 && t2 == 1) { ok = 1; arg = p; }
+    else if (t1 == 2 || (t1 == 1 && t2 == 2)) complete = 0;
+  }
+  u64 val = ok ? 1 : (u64)(2 + (complete ? 255 : D));
+  hput(key, val, arg);
+  return ok ? 1 : (complete ? 0 : 2);
+}
+
 /* proof extraction after a refutation: refuted nodes only; for each additive game one refuted child */
 static FILE *XDUMP; static u64 XN;
 static int vstatus(const int8_t *d, int r) {
@@ -454,10 +489,11 @@ static void dump(int8_t *d, int r) {
 }
 
 /* JSON strategy: {"play":[i,j],"win":<play[0] beats play[1]>,"loss":<play[1] beats play[0]>}, leaves {} = Bayes guess */
+static int DKEYFLAG = 0;   /* 0x40: follow the LDS memo */
 static void dumpjson(int8_t *d, int r) {
   if (r == 0) { fputs("{}", DF); return; }
   uint8_t key[48]; int perm[10];
-  canon(d, key + 1, perm); key[0] = (uint8_t)r;
+  canon(d, key + 1, perm); key[0] = (uint8_t)(r | DKEYFLAG);
   long f = hfind(key);
   if (f < 0 || HA[f] == 255) { fprintf(stderr, "dumpjson: missing state/action\n"); exit(1); }
   int p = HA[f];
@@ -526,6 +562,17 @@ int main(int argc, char **argv) {
     if (getenv("VBT_SEED")) { VSEED = strtoull(getenv("VBT_SEED"), 0, 10); VRNG ^= VSEED * 0x9E3779B97F4A7C15ull; if (!VRNG) VRNG = 1; }
     if (getenv("VBT_NOISE")) VNOISE = atoi(getenv("VBT_NOISE"));
     if (getenv("VBT_DUMP")) VDUMP = fopen(getenv("VBT_DUMP"), "w");
+    if (getenv("VBT_LDS")) {
+      int maxD = atoi(getenv("VBT_LDS")), lok = 0;
+      for (int D = 0; D <= maxD && !lok; D++) {
+        int rr = vbl(d, N, D); lok = (rr == 1);
+        fprintf(stderr, "LDS D=%d ok=%d nodes=%llu memo=%llu\n", D, lok, (unsigned long long)VLN, (unsigned long long)HCNT);
+        if (rr == 0) { fprintf(stderr, "LDS: root searched completely, not tight\n"); break; }
+      }
+      printf("%s K=%d N=%d LDS VB-tight=%d nodes=%llu\n", KIND ? "W" : "R", K, N, lok, (unsigned long long)VLN);
+      if (lok && argc > 7) { DKEYFLAG = 0x40; DF = fopen(argv[7], "w"); fprintf(DF, "{\"K\":%d,\"N\":%d,\"objective\":\"%s\",\"tree\":", K, N, KIND ? "W" : "R"); dumpjson(d, N); fputs("}\n", DF); fclose(DF); }
+      return 0;
+    }
     int ok = vbt(d, N);
     if (VDUMP) fclose(VDUMP);
     if (!ok && getenv("VBT_XDUMP")) { XDUMP = fopen(getenv("VBT_XDUMP"), "w"); vextract(d, N); fclose(XDUMP); fprintf(stderr, "extracted %llu refuted states\n", (unsigned long long)XN); }

@@ -207,6 +207,22 @@ static V UB4frechet(const int8_t* d, const V* Z0, const V (*AP0)[K]) {
   }
   return best;
 }
+
+// Upper bound on F(y,3) tighter than max_p ub[p]: per move min(VB(c1,2)+VB(c2,2), Frechet bound), moves in decreasing
+// ub order, stopping once ub cannot beat the best (both are valid upper bounds on F2(c1)+F2(c2)).
+template <int K, class V>
+static V F3boundTight(const int8_t* d, const V* Z0, const V (*AP0)[K], const V* ub, const int* ord) {
+  constexpr int P = K * (K - 1) / 2;
+  V best = 0;
+  for (int k = 0; k < P; k++) {
+    int p = ord[k];
+    if (ub[p] <= best) break;
+    V f = F3moveFrechet<K, V>(d, Z0, AP0, p);
+    V u = f < ub[p] ? f : ub[p];
+    if (u > best) best = u;
+  }
+  return best;
+}
 // exact F(y,3) given the statistics of y and the bounds from F3bounds
 template <int K, class V>
 static V F3eval(const int8_t* d0, const V* Z0, const V (*AP0)[K], const V* ub, const int* ord) {

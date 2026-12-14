@@ -23,7 +23,7 @@
 // looked up by the r = 4 pass; (3) the r = 4 pass on G_{N-4} orders moves by VB(.,3) of the children (from the
 // state's own statistics) and stops once no remaining move can beat the best. Values are unchanged (VB is a valid
 // upper bound); only the tie-breaking of which optimal move is found first can differ, not the optimal value.
-static bool g_lazy = true, g_prune4 = true, g_ubprune = true; static int g_ubtop = 0; static atomic<unsigned long long> g_ubstates{0}, g_ubchild{0};
+static bool g_lazy = true, g_prune4 = true, g_ubprune = true, g_ublazy = false, g_ubfr = false; static int g_ubtop = 0; static atomic<unsigned long long> g_ubstates{0}, g_ubchild{0};
 
 #include <fcntl.h>
 #include <unistd.h>
@@ -274,7 +274,15 @@ struct SolverLM {
       V* slot = L.vals.data() + idx;
       V v = __atomic_load_n(slot, __ATOMIC_RELAXED);
       if (v && !(v >> 63)) return v;
-      v = F3pruned<K, V>(d);
+      if (g_ublazy) {
+        // upper-bound mode: the top layer stores an upper bound on F(.,3)
+        V Zc[K], APc[P][K], ubc[P];
+        int ordc[P];
+        statsParent<K, V>(d, Zc, APc);
+        v = F3bounds<K, V>(d, Zc, APc, ubc, ordc);
+        if (g_ubfr) v = F3boundTight<K, V>(d, Zc, APc, ubc, ordc);
+      } else
+        v = F3pruned<K, V>(d);
       __atomic_store_n(slot, v, __ATOMIC_RELAXED);
       Q4CNT(g_lazyfill, 1);
       return v;
@@ -390,7 +398,7 @@ struct SolverLM {
         g_ubstates.fetch_add(1, memory_order_relaxed);
         return;
       }
-      if (g_ubtop == 3 && r == 4 && m == S - 1 && m + r == N) {
+      if ((g_ubtop == 3 || g_ubtop == 4 || g_ubtop == 5) && r == 4 && m == S - 1 && m + r == N) {
         // as mode 2, one full statistics computation per move: the growing child's statistics are in this state's
         // scale (factor 1), the shrinking child's are 3*(Z0, AP0) - (Z1, AP1) (factor 2 included).
         V Z0u[K], APu[P][K], ubu[P];
@@ -419,6 +427,46 @@ struct SolverLM {
           d[p] = (int8_t)old;
           g_ubchild.fetch_add(1, memory_order_relaxed);
           V u1 = 0, u2 = 0;
+          if (g_ubtop == 5) {
+            // growing child: tightened bound from its exact statistics; shrinking child (old != 0): exact stored value
+            int8_t d1[P];
+            memcpy(d1, d, P);
+            d1[p] = (int8_t)(old + sg);
+            V ub1[P];
+            int o1[P];
+            F3bounds<K, V>(d1, Z1, AP1, ub1, o1);
+            u1 = F3boundTight<K, V>(d1, Z1, AP1, ub1, o1);
+            if (old != 0) {
+              d[p] = (int8_t)(old - sg);
+              u2 = (V)(2 * childVal(d, m - 1, r - 1));
+              d[p] = (int8_t)old;
+            } else {
+              V Z2c[K], AP2c[P][K], ub2[P];
+              int o2[P];
+              for (int x = 0; x < K; x++) Z2c[x] = 3 * Z0u[x] - Z1[x];
+              for (int q = 0; q < P; q++)
+                for (int x = 0; x < K; x++) AP2c[q][x] = 3 * APu[q][x] - AP1[q][x];
+              int8_t d2[P];
+              memcpy(d2, d, P);
+              d2[p] = (int8_t)(old - sg);
+              F3bounds<K, V>(d2, Z2c, AP2c, ub2, o2);
+              u2 = F3boundTight<K, V>(d2, Z2c, AP2c, ub2, o2);
+            }
+          } else if (g_ubtop == 4) {
+            // each child: max_q min(VB(.,2)+VB(.,2), Frechet bound), from its exact statistics
+            V Z2c[K], AP2c[P][K], ub1[P], ub2[P];
+            int o1[P], o2[P];
+            for (int x = 0; x < K; x++) Z2c[x] = 3 * Z0u[x] - Z1[x];
+            for (int q = 0; q < P; q++)
+              for (int x = 0; x < K; x++) AP2c[q][x] = 3 * APu[q][x] - AP1[q][x];
+            int8_t d1[P], d2[P];
+            memcpy(d1, d, P); memcpy(d2, d, P);
+            d1[p] = (int8_t)(old + sg); d2[p] = (int8_t)(old - sg);
+            F3bounds<K, V>(d1, Z1, AP1, ub1, o1);
+            F3bounds<K, V>(d2, Z2c, AP2c, ub2, o2);
+            u1 = F3boundTight<K, V>(d1, Z1, AP1, ub1, o1);
+            u2 = F3boundTight<K, V>(d2, Z2c, AP2c, ub2, o2);
+          } else
           for (int q = 0; q < P; q++) {
             V a1[K], b1[K], a2[K], b2[K];
             for (int x = 0; x < K; x++) {
@@ -492,6 +540,13 @@ struct SolverLM {
               statsParent<K, V>(cd[t], cZ[t], cAP[t]);
               Q4CNT(g_t2stats, 1);
               ubc[t] = F3bounds<K, V>(cd[t], cZ[t], cAP[t], cub[t], cord[t]);
+              if (g_ublazy) {
+                // upper-bound mode: the child's F3 bound is its stored value
+                if (g_ubfr) ubc[t] = F3boundTight<K, V>(cd[t], cZ[t], cAP[t], cub[t], cord[t]);
+                if constexpr (sizeof(V) == 8) __atomic_store_n(slot[t], ubc[t], __ATOMIC_RELAXED);
+                ex[t] = ubc[t];
+                continue;
+              }
               pend[t] = true;
               havestats[t] = true;
             } else {
@@ -685,6 +740,8 @@ int main(int argc, char** argv) {
   if (getenv("Q4_LAZY")) g_lazy = atoi(getenv("Q4_LAZY")) != 0;
   if (getenv("Q4_UBTOP")) g_ubtop = atoi(getenv("Q4_UBTOP"));
   if (getenv("Q4_UBPRUNE")) g_ubprune = atoi(getenv("Q4_UBPRUNE")) != 0;
+  if (getenv("Q4_UBLAZY")) g_ublazy = atoi(getenv("Q4_UBLAZY")) != 0;
+  if (getenv("Q4_UBFR")) g_ubfr = atoi(getenv("Q4_UBFR")) != 0;
   if (getenv("Q4_PRUNE4")) g_prune4 = atoi(getenv("Q4_PRUNE4")) != 0;
   if (getenv("Q4_FRECHET")) g_frechet = atoi(getenv("Q4_FRECHET")) != 0;
   if (getenv("Q4_LANES")) g_lanes = atoi(getenv("Q4_LANES")) != 0;
