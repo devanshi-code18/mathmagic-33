@@ -469,7 +469,7 @@
    "place": "plain",
    "width": "0.9",
    "label": "fig:curves",
-   "caption": "Optimal success probability against the number of games $N$ at $p=2/3$, verified values only, shown up to $N=40$. (a) Ranking: the ceiling $(4/3)^N/K!$ of Theorem~\\ref{thm:bound} for $K=2,\\dots,8$ (dotted); the exact optimum for $K=2,3$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}) and for $K=4,\\dots,7$ in the ranges of Theorems~\\ref{thm:friedmanR},~\\ref{thm:ext},~\\ref{thm:vbattained} and~\\ref{thm:ubcert}; and on the ceiling up to $N=g(K)$ for every $K$ (Theorems~\\ref{thm:bound},~\\ref{thm:gvalues}); circles mark $N=g(K)$. (b) Winner: $K=2,\\dots,8$ in the ranges of Theorems~\\ref{thm:k2},~\\ref{thm:friedmanW} and~\\ref{thm:ext}. Isolated verified values (for example the winner with $K=5$ at $N=21,23,25$) are drawn as points without connecting lines."
+   "caption": "Optimal success probability against the number of games $N$ at $p=2/3$, verified values only, shown up to $N=40$. (a) Ranking: the ceiling $(4/3)^N/K!$ of Theorem~\\ref{thm:bound} for $K=2,\\dots,8$ (dotted); the exact optimum for $K=2,3$ (Theorems~\\ref{thm:k2},~\\ref{thm:k3exact}) and for $K=4,\\dots,7$ in the ranges of Theorems~\\ref{thm:friedmanR},~\\ref{thm:ext},~\\ref{thm:vbattained} and~\\ref{thm:ubcert}; and on the ceiling up to $N=g(K)$ for every $K$ (Theorems~\\ref{thm:bound},~\\ref{thm:gvalues}); circles mark $N=g(K)$. (b) Winner: $K=2,\\dots,8$ in the ranges of Theorems~\\ref{thm:k2},~\\ref{thm:friedmanW} and~\\ref{thm:ext}. Isolated verified values (for example the winner with $K=4$ at odd $N>40$) are drawn as points without connecting lines."
   },
   {
    "file": "fig3_liar.pdf",
