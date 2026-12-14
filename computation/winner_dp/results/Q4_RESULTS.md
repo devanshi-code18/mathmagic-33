@@ -83,6 +83,10 @@ root completely for s = 43 and s = 55 (all additive games refuted at every expan
 about 1 h each on one core). Commands:
 `VBT_H=1 VBT_SEED=43 VBT_NOISE=350 VBT_LDS=60 VBT_XDUMP=P.txt mmr R 10 26 vbt` (writes the refuted proof set),
 then `VBT_MINPROOF=P.txt VBT_XDUMP=Pmin.txt mmr R 10 26 vbt` (re-extracts a smaller proof set).
+Proof set: `computation/bounds/q4/proofs/R_10_26.refuted.txt.gz` (170,267 refuted states, lines `r d_0 .. d_44`, M5
+canonical form and pair order; sha256 of the uncompressed file starts 11e67d2124b8d84b). Every state in it has, for every
+game that keeps VB additive, a child in the set, and the root is in it, so with the state volume bound outside the set
+the root value is below VB (the P4 `verifyU_sound` route). The seed-43 run gives an independent set of 170,272 states.
 Lean: the P4 checker (`scripts/gen_ubd.py 10 26 0 6 <par> <set>`) is too slow at K = 10 for a proof set of this size:
 a 2-state certificate at N = 26 did not finish in 16 min (single thread); at K = 9 a 169-state certificate (R(9,23))
 builds in 4.6 min.
