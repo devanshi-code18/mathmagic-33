@@ -26,6 +26,11 @@ The chain is truth-free. Each step plays the minimum adjacent pair: its score go
 - A balanced rise of the three adjacent piles has first-passage weight s³ per level; a fall has s^{−3} per level. So rise-then-fall is critical (weight 1 per height), which is the C_{1/4} rate.
 - The error-sustaining class is a 3-cycle on three consecutive positions, with the fourth player's pile growing (3 natural : 1 against = the C_{1/4} tilt).
 
+**CHECKED, K = 4: LE against the exact optimum** at p = 2/3 (`src/q3_le_vs_opt_k4.py`). This uses LE's exact Bayes error from the π-relative chain (the error is summed as non-best likelihood terms, no subtraction) and the optimum 1 − R(4,N) from `computation/ranking_dp/results/R_K4.tsv`.
+- LE is exactly optimal for N ≤ 3 and suboptimal from N = 4.
+- Ratio LE error / optimal error: 1.0095 (N = 4), 1.0130 (5), 1.0022 (6), 1.0150 (7), 1.0095 (10), 1.0125 (20), 1.0158 (30), 1.0187 (40), 1.0218 (50), 1.0251 (60), 1.0284 (70), 1.0302 (77).
+- So LE stays within about 3% of the optimum through N = 77, but the ratio is still creeping up (about 3·10⁻⁴ per game). This range does not settle whether the ratio stays bounded, which is what (a) + (b) would prove.
+
 ## What did not close, and why
 
 1. **(a) is open.** The K = 3 Lean proof (`k3_error_upper`) ran on LD's D-process. That is a relaxation whose reachable states satisfy b − c ≤ 2, not LE's own dynamics.
