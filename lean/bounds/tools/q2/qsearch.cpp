@@ -276,8 +276,59 @@ static int tryOrder = 0;  // 0: most balanced first
 
 struct Cand { int a, b; cnt_t mn; };
 
+
+// ---------------- series decomposition (Theorem A) ----------------
+static int DECOMP = 0; static u64 decompCalls = 0;
+static int series_comps(const Pos &q, msk *out) {
+  int ord[NMAX]; for (int i = 0; i < NN; i++) ord[i] = i;
+  sort(ord, ord + NN, [&](int a, int b) { return __builtin_popcount(q.dn[a]) < __builtin_popcount(q.dn[b]); });
+  msk S = 0, C = 0; int nc = 0;
+  for (int k = 0; k < NN; k++) {
+    S |= 1u << ord[k]; C |= 1u << ord[k];
+    msk rest = FULL & ~S; bool cut = true;
+    if (rest) { for (msk m = S; m; m &= m - 1) { int x = __builtin_ctz(m); if ((q.up[x] & rest) != rest) { cut = false; break; } } }
+    if (cut) { out[nc++] = C; C = 0; }
+  }
+  return nc;
+}
+// C (+) chain: keep the relations inside C, all other elements form a chain above C
+static Pos pad_component(const Pos &q, msk C) {
+  Pos r; memset(&r, 0, sizeof r);
+  msk rest = FULL & ~C;
+  int others[NMAX], no = 0; for (msk m = rest; m; m &= m - 1) others[no++] = __builtin_ctz(m);
+  for (msk m = C; m; m &= m - 1) { int x = __builtin_ctz(m); r.up[x] = (q.up[x] & C) | rest; r.dn[x] = q.dn[x] & C; }
+  for (int i = 0; i < no; i++) {
+    msk u = 0, d = C; for (int j = 0; j < no; j++) { if (j > i) u |= 1u << others[j]; if (j < i) d |= 1u << others[j]; }
+    r.up[others[i]] = u; r.dn[others[i]] = d;
+  }
+  return r;
+}
+static bool solve(const Pos &p0, int t);
+static int exactf_cap(const Pos &p, int cap) {
+  cnt_t e = count_pairs(p, nullptr);
+  int t = flog2(e); if (t > cap) t = cap;
+  while (t > 0 && !solve(p, t)) t--;
+  return t;
+}
+
 static bool solve(const Pos &p0, int t) {
   if (t <= 0) return true;
+  if (DECOMP) {
+    msk cm[NMAX]; int nc = series_comps(p0, cm);
+    int nt = 0, big = -1, bigsz = 0; msk nontriv[NMAX];
+    for (int i = 0; i < nc; i++) if (__builtin_popcount(cm[i]) >= 2) { nontriv[nt] = cm[i]; if (__builtin_popcount(cm[i]) > bigsz) { bigsz = __builtin_popcount(cm[i]); big = nt; } nt++; }
+    if (nt == 0) return false;
+    if (!(nt == 1 && cm[0] == nontriv[0])) {
+      decompCalls++;
+      int need = t;
+      for (int i = 0; i < nt; i++) if (i != big) {
+        Pos Q = pad_component(p0, nontriv[i]);
+        need -= exactf_cap(Q, need);
+        if (need <= 0) return true;
+      }
+      return solve(pad_component(p0, nontriv[big]), need);
+    }
+  }
   CanonOut co = canon(p0);
   Pos q = relabel(p0, co.perm);
   Ent *E = lookup(co.key, true);
@@ -353,6 +404,7 @@ static string posstr(const Pos &q) {
 static string permstr(const int *perm) {
   string s; for (int i = 0; i < NN; i++) { s += "0123456789abcdefghijklmnopqrstuv"[perm[i]]; } return s;
 }
+static string ROOTPERMFILE = "/dev/null";
 struct KT { Key k; int t; bool operator<(const KT &o) const { return k < o.k || (k == o.k && t < o.t); } };
 
 // positive: entries "P id t poset a b c1 perm1 c2 perm2" ; c = -1 if t-1 <= 1
@@ -361,14 +413,28 @@ static void dump_pos(const Pos &root, int t, FILE *out) {
   CanonOut co = canon(root);
   Pos q = relabel(root, co.perm);
   id[{co.key, t}] = 0; todo.push_back({q, t});
+  { FILE *pf = fopen(ROOTPERMFILE.c_str(), "w"); if (pf) { fprintf(pf, "%s\n", permstr(co.perm).c_str()); fclose(pf); } }
   fprintf(out, "K %d ROOT %d T %d\n", NN, 0, t);
   for (size_t i = 0; i < todo.size(); i++) {
     Pos p = todo[i].first; int tt = todo[i].second;
     CanonOut cp = canon(p);
     Ent *E = lookup(cp.key, false);
-    if (!E || E->lb < tt) { solve(p, tt); E = lookup(cp.key, false); }
-    if (!E || E->lb < tt) { fprintf(stderr, "dump_pos: missing success\n"); exit(2); }
-    int a = E->pa, b = E->pb;
+    int a = -1, b = -1;
+    if (E && E->lb >= tt && E->pa < NN && E->pb < NN) { a = E->pa; b = E->pb; }
+    else {
+      cnt_t Nab[NMAX][NMAX]; cnt_t e = count_pairs(p, Nab);
+      vector<Cand> cs;
+      for (int x = 0; x < NN; x++) for (msk m = incm(p, x) & ~((2u << x) - 1); m; m &= m - 1) {
+        int y = __builtin_ctz(m); cnt_t v = Nab[x][y]; cs.push_back({x, y, v < e - v ? v : e - v}); }
+      stable_sort(cs.begin(), cs.end(), [](const Cand &u, const Cand &v) { return u.mn > v.mn; });
+      for (auto &c : cs) {
+        if (tt - 1 <= 1) { if (tt - 1 == 0 || c.mn >= 2) { a = c.a; b = c.b; break; } continue; }
+        if (c.mn < (((cnt_t)1) << (tt - 1))) break;
+        Pos c1 = p, c2 = p; addrel(c1, c.a, c.b); addrel(c2, c.b, c.a);
+        if (solve(c1, tt - 1) && solve(c2, tt - 1)) { a = c.a; b = c.b; break; }
+      }
+    }
+    if (a < 0) { fprintf(stderr, "dump_pos: missing success\n"); exit(2); }
     Pos c[2] = {p, p}; addrel(c[0], a, b); addrel(c[1], b, a);
     string line = "P " + to_string(i) + " " + to_string(tt) + " " + posstr(p) + " " + to_string(a) + " " + to_string(b);
     for (int k = 0; k < 2; k++) {
@@ -465,6 +531,7 @@ static int solve_mode(int argc, char **argv) {
   stampv = (uint32_t *)calloc((size_t)1 << NN, 4); dsl = (uint32_t *)malloc((size_t)4 << NN);
   int tbits = atoi(argv[3]); TCAP = 1ull << tbits; TMASK = TCAP - 1; Tab = (Ent *)calloc(TCAP, sizeof(Ent));
   int t = atoi(argv[4]);
+  if (getenv("DECOMP")) DECOMP = 1;
   Pos p; memset(&p, 0, sizeof p);
   string r = argv[6]; size_t pos = 0;
   while (pos < r.size()) { int x, y, k; if (sscanf(r.c_str() + pos, "%d<%d%n", &x, &y, &k) != 2) break; addrel(p, x, y); pos += k; if (pos < r.size() && r[pos] == ',') pos++; }
@@ -475,6 +542,7 @@ static int solve_mode(int argc, char **argv) {
   printf("SOLVE n=%d e=%.0f t=%d : %s nodes=%llu table=%llu full=%d time=%.1fs\n", NN, (double)e, t, ok ? "TRUE" : "FALSE", nodes, tcount, (int)tableFull, el);
   fflush(stdout);
   if (argc > 7) {
+    ROOTPERMFILE = string(argv[7]) + ".rootperm";
     string fn = string(argv[7]) + (ok ? ".pos" : ".neg");
     FILE *out = fopen(fn.c_str(), "w");
     if (ok) dump_pos(p, t, out); else dump_neg(p, t, out);
