@@ -1,0 +1,17 @@
+s=3 theta=0.95 window [24,36) states 10670 basis 1536: status 0
+  lambda 1e+05
+  C2 slack 0 on 0 states
+  C3 slack 0.00576 on 3 states
+  C4 slack 0.734 on 3 states
+  top C2 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+   classes {}
+  top C3 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+    0.00548 dep 34 [8, 1, 1, 8, 2, 2] | [2, 8, 8] | Y=4
+    0.000174 dep 34 [8, 0, 1, 8, 2, 1] | [1, 8, 8] | Y=3
+    0.000112 dep 35 [8, 1, 1, 8, 2, 1] | [1, 8, 8] | Y=4
+   classes {'bulk': 3}
+  top C4 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+    0.307 dep 35 [7, 1, 1, 7, 3, 0] | [0, 7, 7] | Y=5
+    0.213 dep 35 [8, 1, 0, 8, 2, 0] | [0, 8, 8] | Y=3
+    0.213 dep 35 [8, 0, 1, 8, 2, 0] | [0, 8, 8] | Y=3
+   classes {'zero': 3}

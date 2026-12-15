@@ -1,0 +1,11 @@
+s=3 theta=0.6 window [24,36) states 10670 basis 1536: status 0
+  mu 1e+05
+  H1 slack 0 on 0 states
+  H2 slack 0 on 0 states
+  H3 slack 0 on 0 states
+  top H1 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+   classes {}
+  top H2 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+   classes {}
+  top H3 slack states (scores 01,02,03,12,13,23 | sorted adj | Y):
+   classes {}

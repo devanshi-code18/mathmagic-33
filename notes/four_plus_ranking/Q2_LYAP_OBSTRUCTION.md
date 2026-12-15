@@ -62,3 +62,44 @@ D-process bound; this is presumably the same phenomenon (HYPOTHESIS, not checked
 - A dominating relaxation of the chain without the climb-and-fall trap (K = 4 analogue of the D-process).
   Resetting all nonadjacent scores to 0 is NOT one: it lowers B_100(root) from 21903 to 12.3 (s = 3), and
   B_n is not monotone in the nonadjacent scores.
+
+## 5. Route (i): space-time ansatz that is not excluded (work in progress, 2026-12-15)
+Ansatz V(x, t) = P(x) + t Q(x) + theta^t S(x), with S allowed to be NEGATIVE, theta = 2s/(s^2+1).
+V(., t) >= Kt V(., t-1) for all t >= 1 and V(., 0) >= 1 follow from (PROVED, linear in y = theta^{t-1}):
+  (C1) Kt Q <= Q, Q >= 0;  (C2) Kt P <= P + Kt Q;  (C3) Kt V0 <= theta V0 + (1 - theta) P + Kt Q with V0 = P + S;
+  (C4) V0 >= 1.  Then B_N(root) <= P(root) + N Q(root) + theta^N S(root).
+P need not be >= 1 (it can vanish at fallen zero states), so section 1 does not apply to it; if S >= 0 everywhere
+the ansatz collapses to a classical pair (V0, Q) and is excluded, so negative S is essential.
+Exact facts used for building blocks (PROVED by direct substitution, s-generic):
+- theta is the local decay rate near zero states: s^{2 m_1} and m_1 s^{2 m_1} satisfy Kt f = theta f in the bulk,
+  and s^{2 m_1} also at zero states whose two children both have minimum 1.
+- psi = s^{2 m_1 - 2 m_2 - 2 m_3} satisfies Kt psi = theta psi at every state of the adjacent dynamics (bulk, tie,
+  triple tie); it fails only at zero-state swaps that bring a small nonadjacent score into adjacency.
+- W_A = s^{3 m_1 - m_2 - m_3} is exactly harmonic on the adjacent dynamics and is s^m on triple ties T_m: the natural
+  P (plateau) term; s^{3 m_1 - 2 m_2} is harmonic in bulk and strictly superharmonic at ties (ratio (s+1)/(s^2+1)).
+- On the 2-pile system, theta-eigenfunctions (a(m_2) + b(m_2) m_1) s^{2 m_1} with a = 1 exist (b from the tie
+  recursion 1 + m b(m+1) = s^{-2}(1 + b(m)(m+1)) + ..., b(m) ~ -1/m): equal to 1 at all zero states.
+Next: LP over these blocks (P, Q, S coefficients) on depths 24..80 at s = 3, exact check if feasible.
+
+## 6. Why theta = 2s/(s^2+1) fails in the ansatz (ladder-climb argument, PROVED sketch, s = 3 numbers)
+Fallen ladder: states (j, k, k), j = 0..k, top child T_k. C3 + C4 on the ladder with small sources force
+g(j) = V0(j)/s^{2j} to be (almost) concave with g(0) >= 1, so V0(k-1, k, k) >= s^{2k-2}/k (gambler's-ruin profile).
+Climb T_k -> (k,k,k+1) -> (k,k+1,k+1) -> T_{k+1} has weights u, u, d, so C3 gives
+V0(T_k) >= (u^2 d / theta^3) V0(T_{k+1}) - sources, and with V0(T_{k+1}) ~ s^{2k+2}/(k+1) the factor per level is
+u^2 d s^2 / theta^3 = 10.1 at s = 3: V0(T_k) = infinity unless P or Q grow like s^{2m} on triple ties, which C2/C1 forbid
+(their climb factor u^2 d s^2 = 2.19 > 1). This matches the LP: C4 residual at fallen [0, k, k] states.
+Fix: use a slower rate theta' in (theta, 1). On the ladder the profile becomes r1^{m1} with d r1 + u/r1 = theta'
+(r1 -> s as theta' -> 1) and the climb factor u^2 d r1 / theta'^3 drops below 1 for theta' > ~0.93 (0.907 at 0.95).
+
+## 7. LP results
+s = 3 unless noted; basis: s^{a m1 + b m2 + c m3 + e Y + f inc} x {1, zero, tie, triple, zero-with-incoming-0, min-pair-middle},
+1536 terms; inc = nonadjacent score the swap brings next to the min pair; U or Q = mu * (Q4's exact W)). Logs in q2_lyap/st/.
+Route (i), V = P + tQ + theta'^t S, total slack:
+  depths 24-35: theta' = 0.6: 3.41 (positional) / 65 (Y only); 0.9: 1.11; 0.95: 0.74; 0.98: 0.60 (3 edge states).
+  depths 24-43, theta' = 0.98: ~825 (C2 6.6, C3 393 on 1895 states, C4 426 on 1276), interior: bulk [1,2,2] with
+  Y = 18-20, near-tie zero states [1,k,k]. s = 2, depths 24-35: 0 (but Q4's W is not exact at s = 2).
+Route (ii), V >= 1, Kt V <= V + W, Kt W <= W + mu U: depths 24-35: 0; depths 24-43: 166 (H1 33.5 at middle zero
+  states with an incoming 0, e.g. [1,10,1,0,0,10]; H2 45 at large-Y zero states [0,2,2]; H3 87.7 at fallen [0,k,k]).
+Multipliers sit at their caps in every run. Conclusion (COMPUTED): neither route closes with this generic basis;
+both fail on the same three structures (fallen ladders [0,k,k], middle zero states with incoming 0, large-Y near
+triple ties), so a structured construction on the adjacent dynamics is needed rather than a larger basis.
