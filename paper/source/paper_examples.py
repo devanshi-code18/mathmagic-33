@@ -124,11 +124,11 @@ assert 0.69 <= i9[0] and i9[1] <= 1.39 and 1.44 <= i13[0] and i13[1] <= 2.90 and
 print('Theorem 14: c in (%.4f, %.4f] and (%.4f, %.4f]: disjoint' % (*i9, *i13))
 
 # Theorem 12 / Open question 4: g(K) versus floor(log2 K!)
-g = {2: 1, 3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21, 11: 24, 12: 28, 13: 31, 14: 35, 15: 39}
+g = {2: 1, 3: 2, 4: 4, 5: 6, 6: 9, 7: 11, 8: 14, 9: 18, 10: 21, 11: 24, 12: 28, 13: 31, 14: 35, 15: 39, 16: 43, 17: 47}
 fl = {K: floor(log2(factorial(K))) for K in g}
 assert all(fl[K] - g[K] in (0, 1) for K in g)
-assert sorted(K for K in g if fl[K] - g[K] == 1) == [7, 8, 11, 13, 14, 15]
-assert 2 ** 43 <= factorial(16) and factorial(17) < 2 ** 49
+assert sorted(K for K in g if fl[K] - g[K] == 1) == [7, 8, 11, 13, 14, 15, 16, 17]
+assert 2 ** 43 <= factorial(16) and factorial(17) < 2 ** 49 and abs(log2(factorial(17)) - 48.34) < 0.01
 print('Theorem 12: floor(log2 K!) - g(K) =', {K: fl[K] - g[K] for K in g})
 
 # Theorem 31: ceil(log2 K!) = 1, 3, 5, 7, 10, 13, 16 for K = 2..8

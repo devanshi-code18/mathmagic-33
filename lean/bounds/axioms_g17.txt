@@ -1,0 +1,15 @@
+#print axioms NoisyTournament.LB.G17.g17_eq   (G17M/Data/G17sh/AxFinal.lean, run by tools/shard/assemble.py, 2026-12-15)
+Full output (107,434 axioms, 11.1 MB): certs/g17sh/axioms_final.txt.xz, sha256 of the uncompressed log in
+certs/g17sh/axioms_final.sha256. Summary:
+
+'NoisyTournament.LB.G17.g17_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.G17M.Data.G15PosM.0.NoisyTournament.LB.G17.g15_pos_checkM._native.native_decide.ax_1_1,
+ _private.G17M.Data.G17sh.M<g>.0.NoisyTournament.LB.G17.g17shS<k>_head._native.native_decide.ax_1_1,   (k = 0..53713, 53,714 axioms)
+ _private.G17M.Data.G17sh.M<g>.0.NoisyTournament.LB.G17.g17shS<k>_part._native.native_decide.ax_1_1,   (k = 0..53713, 53,714 axioms)
+ _private.G17M.Data.G17sh.Main.0.NoisyTournament.LB.G17.g17sh_head._native.native_decide.ax_1_1,
+ _private.G17M.Data.G17sh.Main.0.NoisyTournament.LB.G17.g17sh_top._native.native_decide.ax_1_1]
+
+Checked: 3 standard axioms + 107,431 native_decide axioms = 2 per shard (head, part) for all 53,714 shards,
+Main's 2 top-table runs, 1 g(15) positive check. No sorryAx.

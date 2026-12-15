@@ -1,0 +1,17 @@
+'NoisyTournament.LB.GCert.g17shS1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g17shS1_head._native.native_decide.ax_1_1,
+ g17shS1_part._native.native_decide.ax_1_1]
+'NoisyTournament.LB.GCert.g17shU1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g17shU1_head._native.native_decide.ax_1_1,
+ g17shU1_part._native.native_decide.ax_1_1]
+'NoisyTournament.LB.GCert.shard_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.gNR_lt_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.split_sound_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.cntU_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.countU_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.shard_soundU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyTournament.LB.GCert.gNR_lt_of_topU' depends on axioms: [propext, Classical.choice, Quot.sound]

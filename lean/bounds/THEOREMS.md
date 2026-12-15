@@ -1,8 +1,8 @@
 # Agent P3: g(K) values and the poset theory (Math Magic #33)
 
-Model: LA's shared `NoisyTournaments/Defs.lean` (namespace `NoisyTournament`, artifact 1193356093368443) and
+Model: LA's shared `NoisyTournaments/Defs.lean` (namespace `NoisyTournament`) and
 LB's `canReach` / `gNR` (`MM33LB/Bound.lean`; `gNR_eq_notes`: `gNR K` is the notes' g(K)). This repo extends
-LB's final bundle (1873635406977882; LB's own theorems: `THEOREMS_LB.md`, `AXIOMS_LB.txt`, `reproduce_LB.sh`).
+LB's final bundle (LB's own theorems: `THEOREMS_LB.md`, `AXIOMS_LB.txt`, `reproduce_LB.sh`).
 Toolchain: Lean v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 `bash reproduce.sh` prepares missing inputs and builds in bounded batches (default `JOBS=4`).
 `axioms.txt` records the poset proofs, split-checker regression, and the bounds and values stated in the paper. The full script also prints additional diagnostics and compares the LB results with `AXIOMS_LB.txt`.
@@ -35,6 +35,7 @@ No `sorry`, no new axioms. "kernel" = axioms
 | g(17) bounds | `g17_bounds` | MM33P3/G1415.lean | `g15_pos_check` | L4 + counting |
 | g(16) < 44 | `NoisyTournament.LB.GCert.g16_lt_split` | MM33P3/Data/G16SNeg.lean, MM33P3/Data/G16S/*.lean | `g16_split_head`, `g16_part_j` (j = 0..39) | native_decide (split checker, soundness kernel) |
 | g(16) | `g16_eq` | MM33P3/GValues.lean | `g15_pos_check`, `g16_split_head`, `g16_part_j` | native_decide |
+| g(17) | `NoisyTournament.LB.G17.g17_eq` (`g17sh_lt`, `g17_eq_of`) | G17M/Data/G17sh/Final.lean; generated `Main`, `M<g>`, `X<h>`, `T` (tools/shard/genshardm.py); G17M/Data/G17Lower.lean | 107,431 runs: `g17shS<k>_head`, `g17shS<k>_part` (k = 0..53,713), `g17sh_head`, `g17sh_top`, `g15_pos_checkM` (certs/g17sh/axioms_final.txt.xz) | native_decide (sharded all-pairs checker, soundness kernel) |
 | g(2..16) | `gValues_2_16` | MM33P3/GValues.lean | 75 certificate runs: LB's 20 (K ≤ 13) + P3's 55 (see axioms.txt) | native_decide |
 | no constant c | `no_constant_c` | MM33P3/GValues.lean | `g9_pos_check`, `g13_pos_check`, `g13_neg_chunk_r` (r = 0..5) | native_decide |
 | formulas | `g_eq_floor_log_sub`, `g_succ_formula`, `log2_factorial_values`, `log2_values` | MM33P3/GValues.lean | as gValues_2_16 (log values: kernel) | native_decide |
@@ -68,7 +69,15 @@ No `sorry`, no new axioms. "kernel" = axioms
   (`gNR_lt_of_factorial`). `g(17) = 47` (T4's computation, two hash seeds) has no certificate: T4's
   search needs ~1.36e9 table entries; at Lean's ~8 ms per entry (K = 16, `tools/NegBench.lean`) a
   certificate check would take ~2000 CPU hours, and T4's series-decomposition search (`gsearch3`)
-  gives no real reduction (K = 13, t = 32: 5.76M vs 6.2M nodes). Out of reach.
+  gives no real reduction (K = 13, t = 32: 5.76M vs 6.2M nodes). Out of reach as one certificate; closed by
+  the sharded run below.
+* `g17_eq : gNR 17 = 47`. `g17_eq_of`: `g(15) ≥ 39` (module copy of the g15 positive check) and L4 twice give
+  `g(17) ≥ 47`; `g17sh_lt : gNR 17 < 48` refutes `g(17) ≥ 48` with a sharded certificate: a top table of 60,477
+  entries whose leaves are 53,714 independent shard refutations (2,655,892,736 entries in total), checked in
+  3,045 Lean modules (≤ 1M entries, ≤ 400 shards each) by the all-pairs counter (`gNR_lt_of_topA`,
+  `shard_soundA`, `pairTab_le`: kernel). Modules keep their certificate data private, so `Main` imports only
+  their public `.olean`s. Run 12/15: 68 worker boxes (32 GiB), 3,045/3,045 modules ok, 1,488 core-h, assembly 118 s,
+  3.9 GB (G17_RUN.md).
 
 ## P3(b): poset theory (all kernel)
 

@@ -17,7 +17,7 @@ precompileModules = true
 
 [[lean_lib]]
 name = "P3Core"
-roots = ["P3Core.Split"]
+roots = ["P3Core.Split", "P3Core.Shard", "P3Core.CountU", "P3Core.ShardU", "P3Core.AllPairs"]
 precompileModules = true
 
 [[lean_lib]]
@@ -65,3 +65,22 @@ precompileModules = true
 
 [[lean_lib]]
 name = "Q2"
+
+[[lean_exe]]
+name = "shardbench"
+root = "tools.ShardBench"
+
+[[lean_exe]]
+name = "allpairsproto"
+root = "tools.AllPairsProto"
+
+[[lean_lib]]
+name = "G17MCore"
+roots = ["G17MCore.Checker", "G17MCore.Split", "G17MCore.Shard", "G17MCore.CountU", "G17MCore.ShardU", "G17MCore.AllPairs"]
+globs = ["G17MCore.+"]
+precompileModules = true
+
+[[lean_lib]]
+name = "G17M"
+roots = ["G17M.AllPairs", "G17M.PosetSum"]
+globs = ["G17M.+"]

@@ -207,7 +207,7 @@ L = []
 if 'friedman' in verified_ids or V.get('friedman_all'): L.append("all 118 entries of your two tables are optimal.")
 elif 'friedmanR' in verified_ids: L.append("all 40 entries of your ranking table are optimal.")
 if 'k2' in verified_ids: L.append("2 players: best of N is optimal for every N and p.")
-if 'bound' in verified_ids and 'gvalues' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, attained exactly up to g(K) games (the most games that never compare two players already ordered by earlier results), g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31, 35, 39, 43 for K = 2..16.")
+if 'bound' in verified_ids and 'gvalues' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, attained exactly up to g(K) games (the most games that never compare two players already ordered by earlier results), g = 1, 2, 4, 6, 9, 11, 14, 18, 21, 24, 28, 31, 35, 39, 43, 47 for K = 2..17.")
 elif 'bound' in verified_ids: L.append("ranking: success is at most (2p)^N/K!, with equality exactly up to g(K) games (the most games that can all stay informative).")
 if 'k3' in verified_ids and 'k3exact' in verified_ids: L.append("3-player ranking is fully solved: one simple rule is optimal for every N and every p, with exact values for every N (one polynomial in p), e.g. 29792/59049 (about 50.5%) with 9 games.")
 elif 'k3' in verified_ids: L.append("3-player ranking is fully solved: one simple rule is optimal for every N and every p.")
